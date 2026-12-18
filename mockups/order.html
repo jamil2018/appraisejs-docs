@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AppraiseJS — Generate tests that you trust</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="order.css?v=22" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><img src="/logo.svg" alt="" />AppraiseJS</a
+      ><a href="/getting-started/overview/">Docs</a
+      ><a href="/getting-started/quick-start/" class="start">Quick start ↗</a>
+    </header>
+    <main>
+      <section class="opening centered arrival">
+        <div class="lede">
+          <canvas hidden class="drift" aria-hidden="true"></canvas>
+          <div class="hero-mark"><img src="/logo.svg" alt="" width="64" height="64" />AppraiseJS</div>
+          <h1 class="hero-title"><span>Generate tests</span> <span>that you trust</span></h1>
+          <p>
+            Appraise is a quality engineering operating system. Ask your agent
+            for a test in Chat, review what it checks and see exactly why it
+            failed.
+          </p>
+          <a class="start" href="/getting-started/installation/"
+            >Install AppraiseJS ↗</a
+          >
+          <a class="watch" href="#acme-demo">Watch the Journey
+            <span aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2.5v11m-4.5-4.5L8 13.5 12.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span></a>
+        </div>
+        <figure class="journey" id="acme-demo">
+          <div class="static-review">
+          <figcaption>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="5" cy="5" r="3" />
+              <circle cx="19" cy="19" r="3" />
+              <path d="M8 5h8a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h8" />
+            </svg>
+            Quality Journey <span>/</span> Checkout <small>Example</small>
+          </figcaption>
+          <div class="question">Does checkout show the right order?</div>
+          <div class="app-surface journey-chat-surface">
+            <div class="flex flex-col gap-2 p-4 pb-3">
+              <div class="font-semibold tracking-tight text-base">
+                <h2 class="app-focus w-fit rounded-md" tabindex="-1">
+                  Acceptance criteria
+                </h2>
+              </div>
+              <div class="text-sm leading-relaxed text-muted-foreground">
+                Version 2. Changes compared with version 1.
+              </div>
+            </div>
+            <div class="space-y-5 p-4 pt-0">
+              <section
+                aria-label="Acceptance criteria review"
+                class="space-y-6"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-semibold">Core</h3>
+                    <span
+                      aria-hidden="true"
+                      class="text-xs tabular-nums text-muted-foreground"
+                      >(1)</span
+                    >
+                    <div class="ms-1 h-px flex-1 bg-border"></div>
+                  </div>
+                  <ol
+                    aria-label="Core"
+                    start="1"
+                    class="list-decimal space-y-4 ps-6 marker:text-sm marker:font-medium marker:text-muted-foreground"
+                  >
+                    <li class="space-y-2 [overflow-wrap:anywhere]">
+                      <div class="flex items-start gap-2">
+                        <div class="min-w-0 flex-1">
+                          <div class="flex items-start gap-2">
+                            <p class="min-w-0 text-sm font-medium leading-6">
+                              Confirm the order number on the receipt.
+                            </p>
+                            <div
+                              class="inline-flex items-center app-focus rounded-lg border px-2 py-1 text-xs font-medium transition-colors text-foreground"
+                            >
+                              Changed
+                            </div>
+                          </div>
+                          <ul
+                            aria-label="Expected results"
+                            class="mt-1 space-y-1 text-sm leading-5 text-muted-foreground"
+                          >
+                            <li class="flex items-start gap-2">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="lucide lucide-corner-down-right mt-0.5 size-3.5 shrink-0"
+                                aria-hidden="true"
+                              >
+                                <polyline points="15 10 20 15 15 20"></polyline>
+                                <path d="M4 4v7a4 4 0 0 0 4 4h12"></path></svg
+                              ><span>Page title is “Order confirmed”.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="lucide lucide-corner-down-right mt-0.5 size-3.5 shrink-0"
+                                aria-hidden="true"
+                              >
+                                <polyline points="15 10 20 15 15 20"></polyline>
+                                <path d="M4 4v7a4 4 0 0 0 4 4h12"></path></svg
+                              ><span>Receipt contains “Order #1042”.</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      <p
+                        class="border-l-2 border-primary/30 pl-3 text-sm text-muted-foreground"
+                      >
+                        Your previous feedback: The title alone could pass for
+                        the wrong order.
+                      </p>
+                    </li>
+                  </ol>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="finding">
+            <strong>× &nbsp;Receipt check failed</strong>
+            <p>
+              The title passed. The receipt showed <b>#1047</b> instead of
+              <b>#1042</b>.
+            </p>
+          </div>
+          </div>
+          <div class="acme" hidden>
+            <div class="film-heading">
+              <span>Acme · Journey demo</span>
+              <button type="button" class="playback">Play</button>
+              <button type="button" class="restart">Replay</button>
+            </div>
+            <video muted playsinline preload="none" aria-label="Illustrative Acme checkout Journey" aria-describedby="acme-description"></video>
+            <span class="sr-only" id="acme-description">Illustration. A reviewer submits “Evaluate the checkout flow of Acme project”, accepts the requirements, opens the receipt test to inspect the steps and expected order number, then chooses Run tests. The confirmation title passes. The receipt check fails because it shows order 1047 instead of 1042.</span>
+          </div>
+          <script src="arrival.js?v=22" defer></script>
+          <script src="acme.js" defer></script>
+        </figure>
+      </section>
+      <section class="accounts">
+        <h2>Bring your own subscription.</h2>
+        <ul>
+          <li>ChatGPT<small>Browser authorization</small></li>
+          <li>Claude Code<small>CLI · Anthropic sign-in</small></li>
+          <li>Grok Build<small>Verified CLI on Mac</small></li>
+        </ul>
+        <p>
+          Use an eligible account. Provider plans are separate. Journey access
+          depends on your setup.
+        </p>
+      </section>
+      <section class="spread">
+        <div class="intro">
+          <h2>What does <em>“the right order”</em> mean?</h2>
+          <p>
+            The first draft only checked the page title. A reviewer asked for
+            the order number too. After approval, that extra check becomes the
+            same assertion in both exports.
+          </p>
+        </div>
+        <blockquote>Receipt contains <mark>“Order #1042”</mark>.</blockquote>
+        <div class="sources">
+          <figure>
+            <figcaption>Playwright</figcaption>
+            <div>
+              <span>109</span
+              ><code
+                >const result = <i>await</i> page.evaluate(probe,
+                selector)</code
+              >
+            </div>
+            <div>
+              <span>135</span
+              ><code>const actual = <i>await</i> page.title()</code>
+            </div>
+            <div>
+              <span>139</span
+              ><code
+                >const expected = <mark>&quot;Order #1042&quot;</mark></code
+              >
+            </div>
+            <div>
+              <span>140</span
+              ><code
+                >const snapshot =
+                <i>await</i> readSingleText(&quot;#receipt&quot;)</code
+              >
+            </div>
+            <div>
+              <span>142</span
+              ><code>const contains = snapshot.value.includes(expected)</code>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Selenium</figcaption>
+            <div>
+              <span>115</span
+              ><code
+                >const result = <i>await</i> driver.executeScript(probe,
+                selector)</code
+              >
+            </div>
+            <div>
+              <span>141</span
+              ><code>const actual = <i>await</i> driver.getTitle()</code>
+            </div>
+            <div>
+              <span>145</span
+              ><code
+                >const expected = <mark>&quot;Order #1042&quot;</mark></code
+              >
+            </div>
+            <div>
+              <span>146</span
+              ><code
+                >const snapshot =
+                <i>await</i> readSingleText(&quot;#receipt&quot;)</code
+              >
+            </div>
+            <div>
+              <span>148</span
+              ><code>const contains = snapshot.value.includes(expected)</code>
+            </div>
+          </figure>
+        </div>
+        <div class="note">
+          <p>
+            Selected lines from two generated scripts. Both share plan
+            <code>01146890a4d0…</code>. We ran the Playwright version locally
+            and compiled the Selenium version.
+          </p>
+          <p>
+            Prepared source export requires a compatible scenario, direct human
+            approval and a credential-free loopback environment.
+          </p>
+        </div>
+      </section>
+      <section class="shipping">
+        <div class="patch">
+          <figure>
+            <figcaption>
+              Changes <span>/</span> confirmation.html <small>Sample PR</small>
+            </figcaption>
+            <div class="branch">receipt-check &nbsp; → &nbsp; main</div>
+            <div class="min-w-0 overflow-hidden rounded-md border">
+              <div
+                data-diff-scroll=""
+                role="group"
+                aria-label="Replacement at line 18"
+                class="app-focus min-w-0 max-w-full overflow-auto font-mono text-xs [--diff-gutter:4.25rem] focus-visible:[outline-offset:-2px] max-h-72"
+              >
+                <ol class="grid w-max min-w-full">
+                  <li
+                    class="flex min-w-full items-stretch leading-5 bg-danger-surface/40 text-danger"
+                  >
+                    <span
+                      class="sticky left-0 z-[1] min-h-7 w-[var(--diff-gutter)] shrink-0 border-r bg-card border-border/50 px-1.5 py-1 text-right font-mono text-[11px] tabular-nums text-muted-foreground"
+                      >18</span
+                    ><span
+                      data-diff-marker="-"
+                      class="sticky left-[var(--diff-gutter)] z-[1] w-5 shrink-0 select-none bg-card py-1 text-center"
+                      ><span aria-hidden="true">-</span
+                      ><span class="sr-only">Removed</span></span
+                    ><code class="whitespace-pre py-1 pr-3 text-foreground"
+                      >&lt;p id=&quot;receipt&quot;&gt;Order
+                      #1047&lt;/p&gt;</code
+                    >
+                  </li>
+                  <li
+                    class="flex min-w-full items-stretch leading-5 bg-success-surface/50 text-success"
+                  >
+                    <span
+                      class="sticky left-0 z-[1] min-h-7 w-[var(--diff-gutter)] shrink-0 border-r bg-card border-border/50 px-1.5 py-1 text-right font-mono text-[11px] tabular-nums text-muted-foreground"
+                      >18</span
+                    ><span
+                      data-diff-marker="+"
+                      class="sticky left-[var(--diff-gutter)] z-[1] w-5 shrink-0 select-none bg-card py-1 text-center"
+                      ><span aria-hidden="true">+</span
+                      ><span class="sr-only">Added</span></span
+                    ><code class="whitespace-pre py-1 pr-3 text-foreground"
+                      >&lt;p id=&quot;receipt&quot;&gt;Order
+                      #1042&lt;/p&gt;</code
+                    >
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </figure>
+          <figure class="ci">
+            <figcaption>
+              Test Runs <span>/</span> GitHub Actions status
+              <small>Example</small>
+            </figcaption>
+            <dl>
+              <dt>Workflow</dt>
+              <dd>Appraise Playwright</dd>
+              <dt>Trigger</dt>
+              <dd>Manual on GitHub</dd>
+              <dt>Attempt 1</dt>
+              <dd>Completed · Success</dd>
+            </dl>
+          </figure>
+        </div>
+        <div class="review">
+          <h2>Read the diff.<br />Check the run.</h2>
+          <p>
+            Review the proposed change in Appraise. This sample pull request
+            corrects the number in the checkout fixture.
+          </p>
+          <p>
+            For CI, review the separate Playwright project and workflow in
+            <strong>Export &amp; CI</strong>. Set
+            <code>APPRAISE_BASE_URL</code> and dispatch the workflow on GitHub.
+          </p>
+          <p>
+            Appraise shows the status. Open the exact GitHub Actions attempt to
+            inspect its artifacts.
+          </p>
+          <a href="/run-and-analyze/test-runs/">Read about test runs ↗</a>
+        </div>
+      </section>
+      <aside>
+        <div>
+          <h2>Journey Studio <small>Preview</small></h2>
+          <p>
+            Duplicate a template, add a published stage before execution or
+            after results, and preview its decision with sample data.
+          </p>
+        </div>
+        <div class="stages">
+          <span>Scenario design</span><span>Checklist</span
+          ><span>Run tests</span>
+        </div>
+      </aside>
+      <section class="ending">
+        <h2>Which receipt <em>failed</em>?</h2>
+        <p>
+          Both pages said “Order confirmed”. Only one showed the order the
+          customer placed. Here’s what the same Playwright test recorded on two
+          local fixtures.
+        </p>
+        <table>
+          <caption>
+            Checkout &nbsp; / &nbsp; Order confirmation
+            <span>Local Chrome · Playwright</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Approved check</th>
+              <th scope="col">Receipt <b>#1047</b></th>
+              <th scope="col">Receipt <b>#1042</b></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Title is “Order confirmed”</th>
+              <td>Matched</td>
+              <td>Matched</td>
+            </tr>
+            <tr>
+              <th scope="row">Receipt contains <mark>“Order #1042”</mark></th>
+              <td class="bad">× Failed</td>
+              <td>Matched</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="verdict">
+          <div>
+            <strong>Hold the release.</strong> The first run caught a receipt
+            for the wrong order.
+          </div>
+          <a href="/getting-started/viewing-reports/">Read a report ↗</a>
+        </div>
+        <small
+          >Fixture numbers identify the input pages. The runner recorded a text
+          mismatch. This evidence came from local execution, independent of the
+          illustrated GitHub workflow.</small
+        >
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/logo.svg" alt="" />AppraiseJS</a
+      ><a href="/getting-started/installation/">Install</a
+      ><a href="/build-tests/test-cases/">Test cases</a
+      ><a href="/run-and-analyze/reports/">Reports</a
+      ><a href="/getting-started/quick-start/">Quick start ↗</a>
+    </footer>
+  </body>
+</html>

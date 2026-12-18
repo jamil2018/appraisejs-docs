@@ -1,0 +1,50 @@
+[
+  {
+    "version": 1,
+    "target": "playwright",
+    "planHash": "sha256:01146890a4d014707c697ee5997c5a2024f2b91cf99ae3ecac96b22b278f7a3d",
+    "status": "FAILED",
+    "steps": [
+      {
+        "stepId": "open",
+        "status": "PASSED"
+      },
+      {
+        "stepId": "title",
+        "status": "PASSED",
+        "expected": "Order confirmed",
+        "observed": "Order confirmed"
+      },
+      {
+        "stepId": "reference",
+        "status": "FAILED",
+        "expected": "Order #1042",
+        "observed": "Target text did not contain the expected value."
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "target": "playwright",
+    "planHash": "sha256:01146890a4d014707c697ee5997c5a2024f2b91cf99ae3ecac96b22b278f7a3d",
+    "status": "PASSED",
+    "steps": [
+      {
+        "stepId": "open",
+        "status": "PASSED"
+      },
+      {
+        "stepId": "title",
+        "status": "PASSED",
+        "expected": "Order confirmed",
+        "observed": "Order confirmed"
+      },
+      {
+        "stepId": "reference",
+        "status": "PASSED",
+        "expected": "Order #1042",
+        "observed": "Target text contained the expected value."
+      }
+    ]
+  }
+]
