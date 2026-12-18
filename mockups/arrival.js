@@ -13,6 +13,56 @@
   );
   revealObserver.observe(demo);
 
+  // Highlight the untyped range so wrapping and accessible text stay intact.
+  if (!reduce.matches && CSS.highlights && window.Highlight) {
+    const heading = document.querySelector(".product-intro h2");
+    const parts = [...heading.querySelectorAll("span")].map((el) => el.firstChild);
+    const pending = document.createRange();
+    pending.selectNodeContents(heading);
+    CSS.highlights.set("intro-pending", new Highlight(pending));
+    const caret = document.createElement("i");
+    caret.className = "intro-caret";
+    caret.setAttribute("aria-hidden", "true");
+    let frame;
+    function finishIntro() {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      CSS.highlights.delete("intro-pending");
+      // Anchor the caret to the last word so it follows line wrapping.
+      caret.removeAttribute("style");
+      parts.at(-1).after(caret);
+      reduce.removeEventListener("change", finishIntro);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.2) return;
+      observer.disconnect();
+      let start;
+      heading.append(caret);
+      function typeIntro(now) {
+        start ??= now;
+        let offset = Math.floor((now - start) / 23);
+        for (const part of parts) {
+          if (offset < part.length) {
+            pending.setStart(part, offset);
+            const next = pending.getClientRects()[0];
+            const box = heading.getBoundingClientRect();
+            if (next) {
+              caret.style.left = (next.left - box.left) + "px";
+              caret.style.top = (next.top + next.height / 2 - box.top) + "px";
+            }
+            frame = requestAnimationFrame(typeIntro);
+            return;
+          }
+          offset -= part.length;
+        }
+        finishIntro();
+      }
+      frame = requestAnimationFrame(typeIntro);
+    }, { threshold: 0.2 });
+    reduce.addEventListener("change", finishIntro);
+    observer.observe(heading);
+  }
+
   // Preserve the complete, accessible heading and its final line widths.
   if (!reduce.matches && !location.hash) {
     const lines = [...lead.querySelectorAll(".hero-title span")];
@@ -56,25 +106,7 @@
   }
 
   let width, height, frame, points, previous;
-  let age = 0,
-    paused = false;
-  const toggle = document.createElement("button");
-  toggle.className = "motion-toggle";
-  toggle.type = "button";
-  lead.append(toggle);
-  function syncToggle() {
-    lead.classList.toggle("motion-paused", paused);
-    toggle.hidden = reduce.matches;
-    toggle.textContent = paused ? "▶" : "Ⅱ";
-    toggle.title = paused ? "Resume hero motion" : "Pause hero motion";
-    toggle.setAttribute("aria-label", toggle.title);
-  }
-  toggle.onclick = () => {
-    paused = !paused;
-    previous = undefined;
-    syncToggle();
-    update();
-  };
+  let age = 0;
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const shades = [
     "#4298fa",
@@ -124,7 +156,7 @@
       previous = undefined;
       return;
     }
-    const moving = !paused && !reduce.matches;
+    const moving = !reduce.matches;
     if (moving && previous !== undefined)
       age += Math.min(80, now - previous) / 1000;
     previous = now;
@@ -157,13 +189,9 @@
   function update() {
     if (!frame) frame = requestAnimationFrame(paint);
   }
-  syncToggle();
   layout();
   window.addEventListener("resize", layout);
   window.addEventListener("scroll", update, { passive: true });
-  reduce.addEventListener("change", () => {
-    syncToggle();
-    update();
-  });
+  reduce.addEventListener("change", update);
   document.addEventListener("visibilitychange", update);
 })();
