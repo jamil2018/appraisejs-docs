@@ -1,3 +1,4 @@
+import { unified } from "@astrojs/markdown-remark";
 import type { StarlightPlugin } from "@astrojs/starlight/types";
 import remarkNomnoml from "./remark-nomnoml";
 
@@ -12,7 +13,7 @@ export default function starlightNomnoml(): StarlightPlugin {
             "astro:config:setup"({ updateConfig }) {
               updateConfig({
                 markdown: {
-                  remarkPlugins: [remarkNomnoml],
+                  processor: unified({ remarkPlugins: [remarkNomnoml] }),
                 },
               });
             },

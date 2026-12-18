@@ -36,7 +36,7 @@ Starlight renders every `.md` or `.mdx` file in `src/content/docs/` as a route b
 
 ## Getting Started
 
-Requires Node.js and npm. Run all commands from the repository root.
+Requires Node.js 22.23.4 or newer and npm 9.6.5 or newer. Run all commands from the repository root.
 
 ```bash
 npm install
