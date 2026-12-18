@@ -1,16 +1,13 @@
-// Run from the isolated checkout with Playwright on NODE_PATH, Chrome and ffmpeg.
-const { chromium } = require("playwright");
+// Canvas scene and shared encoder for the landing page demos.
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const fs = require("node:fs");
-const fps = 30,
-  duration = 15.4;
-async function setup({ w, h }) {
+const fps = 30;
+async function setup({ w, h, density, chat }) {
   await document.fonts.load("500 18px Geist");
   await document.fonts.load("400 18px Geist");
   const canvas = document.createElement("canvas");
   // Match the expanded film at 2x desktop and 3x phone pixel density.
-  const density = w < 400 ? 3 : 4;
   canvas.width = w * density;
   canvas.height = h * density;
   const c = canvas.getContext("2d"),
@@ -178,6 +175,37 @@ async function setup({ w, h }) {
     }
     function press(at) {
       return p(at - 0.1, at) * (1 - p(at, at + 0.15));
+    }
+    if (chat) {
+      t = seconds;
+      window.drawChat({
+        t,
+        w,
+        h,
+        c,
+        white,
+        muted,
+        line,
+        blue,
+        green,
+        red,
+        bg,
+        card,
+        clamp,
+        text,
+        box,
+        path,
+        tick,
+        cross,
+        p,
+        layer,
+        spring,
+        transform,
+        pop,
+        dots,
+        press,
+      });
+      return canvas.toDataURL("image/png").split(",")[1];
     }
     function gate(label, y, at, until) {
       const width = label === "Run tests" ? 108 : 180;
@@ -593,15 +621,21 @@ async function setup({ w, h }) {
     return canvas.toDataURL("image/png").split(",")[1];
   };
 }
-async function render(browser, name, w, h) {
+async function render(browser, dest, { w, h, density, install, length }) {
   const page = await browser.newPage();
-  await page.goto("http://127.0.0.1:48617/studies/order.html");
-  await page.evaluate(setup, { w, h });
-  const dest = "mockups/acme/" + name;
+  const fonts = [400, 500].map((weight) => {
+    const data = fs.readFileSync(
+      `node_modules/@fontsource/geist-sans/files/geist-sans-latin-${weight}-normal.woff2`,
+    );
+    return `@font-face{font-family:Geist;font-weight:${weight};src:url(data:font/woff2;base64,${data.toString("base64")})}`;
+  });
+  await page.setContent(`<style>${fonts.join("")}</style>`);
+  if (install) await page.evaluate(install);
+  await page.evaluate(setup, { w, h, density, chat: Boolean(install) });
   const get = async (t) =>
     Buffer.from(await page.evaluate((t) => window.frame(t), t), "base64");
   fs.writeFileSync(dest + "-opening.png", await get(0));
-  fs.writeFileSync(dest + ".png", await get(duration));
+  fs.writeFileSync(dest + ".png", await get(length));
   const ff = spawn(
     "ffmpeg",
     [
@@ -630,7 +664,7 @@ async function render(browser, name, w, h) {
     { stdio: ["pipe", "inherit", "inherit"] },
   );
   const exit = once(ff, "close");
-  for (let i = 0; i < duration * fps; i++) {
+  for (let i = 0; i < length * fps; i++) {
     const buf = await get(i / fps);
     if (!ff.stdin.write(buf)) await once(ff.stdin, "drain");
   }
@@ -638,14 +672,4 @@ async function render(browser, name, w, h) {
   if ((await exit)[0]) throw Error("encode failed");
   await page.close();
 }
-(async () => {
-  const browser = await chromium.launch({ channel: "chrome" });
-  try {
-    await Promise.all([
-      render(browser, "wide", 540, 366),
-      render(browser, "phone", 350, 362),
-    ]);
-  } finally {
-    await browser.close();
-  }
-})();
+module.exports = { render, fps };

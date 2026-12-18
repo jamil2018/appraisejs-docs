@@ -28,6 +28,13 @@ Run all commands from the repository root.
 
 There is no dedicated `npm test` script. Verify affected pages in dev mode and run `npm run build` before submitting.
 
+## Landing page demo videos
+
+- Follow [the video workflow](mockups/README.md#rendering-the-demos) for the Journey and Chat mockups. Edit the timed Canvas scenes in `mockups/render-acme.cjs` and `mockups/render-chat.cjs`. Reuse the hero’s Geist fonts, colors, spring transitions and typing indicators. Show actions through changes in the interface without animating a mouse pointer or clicks.
+- Render with `npm run video:render -- chat` or `npm run video:render -- journey`. Review the frame sheets and playback in `mockups/.video-review/`. Use the same command with `--write` to update the corresponding MP4 and both PNG posters together. Render all variants when changing shared helpers.
+- Keep demo data illustrative and separate from measured test results. Update the accessible description and playback logic when the story changes. Preserve reduced motion, keyboard playback and the existing scroll sequence.
+- Run `npm run video:check` and `npm run build`. Verify the mockup on desktop and phone via `sh mockups/preview.sh`. Keep generated review files and `dist/` out of commits.
+
 ## Adding or Editing Docs
 
 - Create pages under `src/content/docs/` with lowercase kebab-case filenames (for example `quick-start.mdx`). The file path determines the route.

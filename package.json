@@ -7,6 +7,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "video:render": "node mockups/video.cjs render",
+    "video:check": "node mockups/video.cjs check",
     "astro": "astro"
   },
   "dependencies": {
@@ -38,6 +40,7 @@
     "uuid": "^11.1.0"
   },
   "devDependencies": {
+    "playwright": "1.61.1",
     "prettier": "3.8.1",
     "prettier-plugin-astro": "0.14.1"
   }
