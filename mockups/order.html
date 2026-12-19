@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>AppraiseJS — Generate tests that you trust</title>
     <link rel="icon" href="/logo.svg" />
-    <link rel="stylesheet" href="order.css?v=42" />
+    <link rel="stylesheet" href="order.css?v=43" />
   </head>
   <body>
     <header>
@@ -215,13 +215,16 @@
           <script src="chat-demo.js?v=11" defer></script>
         </div>
         <div class="export-demo">
-          <img
-            src="acme/export.svg?v=7"
+          <object
+            data="acme/export.svg?v=10"
+            type="image/svg+xml"
             width="540"
             height="520"
-            loading="lazy"
-            alt="Open the confirmation page, check its title and verify Order #1042 on the receipt. The diagram connects the AppraiseJS compiler to Playwright, Selenium and Cypress."
-          />
+            role="img"
+            tabindex="-1"
+            aria-label="The approved order confirmation test sends its three steps to the AppraiseJS compiler, which outputs Playwright, Selenium and Cypress in sequence."
+          ></object>
+          <script src="export-demo.js" defer></script>
           <div>
             <h2>Export your tests to <em>Playwright, Selenium, or Cypress.</em></h2>
             <p>

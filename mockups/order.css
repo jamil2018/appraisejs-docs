@@ -384,7 +384,10 @@ aside h2 {
 .export-demo {
   margin-top: clamp(72px, 10vw, 156px);
 }
-.export-demo img {
+.export-demo object {
+  color-scheme: light;
+  pointer-events: none;
+  aspect-ratio: 540 / 520;
   width: min(100%, 470px);
   justify-self: center;
   height: auto;
@@ -615,7 +618,7 @@ thead th:not(:first-child) {
     align-items: flex-start;
     gap: 32px;
   }
-  .export-demo img {
+  .export-demo object {
     align-self: center;
   }
   .shipping {

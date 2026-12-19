@@ -6,7 +6,7 @@ Scroll past the heading to reveal the silent Acme walkthrough. Reduced motion ke
 
 The walkthrough and GitHub Actions status are illustrative. The lower comparison uses local Playwright results from disposable checkout fixtures in [receipt-results.json](receipt-results.json). The AppraiseJS compiler at core revision c054c351 generated Playwright and Selenium source. Only the Playwright output was executed.
 
-The static [export diagram](acme/export.svg) shows the intended release targets with equal prominence. Playwright and Selenium are implemented in the reviewed compiler. Cypress support is planned before release. Verify it against the release build before publishing. Framework icons come from [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0/icons) under the [MIT license](acme/devicon-LICENSE.txt).
+The [export diagram](acme/export.svg) animates the intended release targets in sequence on scroll. Reduced motion and no-script previews show the complete diagram. Playwright and Selenium are implemented in the reviewed compiler. Cypress support is planned before release. Verify it against the release build before publishing. Framework icons come from [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0/icons) under the [MIT license](acme/devicon-LICENSE.txt).
 
 ## Rendering the demos
 
