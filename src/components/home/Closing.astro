@@ -21,9 +21,15 @@ const resources = [
 <section id="start" class="close">
   <div class="burst" aria-hidden="true">
     {
-      Array.from({ length: 90 }, (_, i) => (
+      Array.from({ length: 132 }, (_, i) => (
         <i
-          style={"--angle:" + i * 137 + "deg;--delay:-" + (i % 31) / 6 + "s"}
+          style={
+            "--angle:" +
+            i * 137.508 +
+            "deg;--delay:-" +
+            ((i * 31) % 131) / 19 +
+            "s"
+          }
         />
       ))
     }
@@ -86,18 +92,15 @@ const resources = [
     <text x="-46" y="216" textLength="668" lengthAdjust="spacingAndGlyphs"
       >Appra</text
     >
-    <path d="M642 68h37v148h-37z"></path><circle
-      cx="660.5"
-      cy="30"
-      r="27"
-      fill="#66afff"></circle><path
-      d="m647 30 10 10 18-21"
-      fill="none"
-      stroke="#141414"
-      stroke-width="6"
-      stroke-linecap="round"
-      stroke-linejoin="round"></path>
-    <text x="694" y="216" textLength="545" lengthAdjust="spacingAndGlyphs"
+    <path d="M642 68h37v148h-37z"></path><g class="seal"
+      ><circle cx="660.5" cy="30" r="27" fill="#66afff"></circle><path
+        d="m647 30 10 10 18-21"
+        fill="none"
+        stroke="#141414"
+        stroke-width="6"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </g><text x="694" y="216" textLength="545" lengthAdjust="spacingAndGlyphs"
       >seJS</text
     >
   </svg>
@@ -150,18 +153,22 @@ const resources = [
   button {
     position: absolute;
     right: 0;
-    bottom: 12px;
+    bottom: 24px;
     border: 1px solid var(--line);
     color: white;
     background: transparent;
     border-radius: 50%;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     cursor: pointer;
   }
   .burst {
     position: absolute;
     inset: 0;
+    width: 100cqw;
+    left: 50%;
+    transform: translateX(-50%);
+    mask-image: radial-gradient(ellipse, transparent 36%, black 76%);
     overflow: clip;
     z-index: -1;
   }
@@ -170,25 +177,71 @@ const resources = [
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 6px;
+      width: clamp(5px, 1.28vw, 20px);
       height: 2px;
       background: var(--blue);
-      animation: burst 5.2s linear var(--delay) infinite;
+      animation: burst 3.8s ease-in var(--delay) infinite;
+    }
+    i:nth-child(even) {
+      animation-duration: 2.8s;
+      height: 1px;
+    }
+    i:nth-child(3n) {
+      background: #a3ecdf;
+    }
+    i:nth-child(4n) {
+      background: #ff957f;
+    }
+    i:nth-child(5n) {
+      background: #ad91fb;
     }
     .paused i {
       animation-play-state: paused;
     }
     @keyframes burst {
       0% {
-        transform: rotate(var(--angle)) translateX(120px);
+        transform: rotate(var(--angle)) translateX(95px);
         opacity: 0;
       }
       50% {
-        opacity: 0.75;
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.8;
       }
       100% {
-        transform: rotate(var(--angle)) translateX(52vw);
+        transform: rotate(var(--angle)) translateX(max(56vw, 330px));
         opacity: 0;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-entering .seal {
+      transform-origin: 660.5px 30px;
+      animation: stamp 0.7s ease-out both;
+    }
+    .demo-entering svg path:last-child {
+      stroke-dasharray: 38;
+      animation: sign 0.65s ease-out both;
+    }
+    .demo-entering h2 {
+      animation: demo-reveal 0.8s ease-out both;
+    }
+    .close.demo-entering,
+    .signature.demo-entering {
+      animation: none;
+    }
+    @keyframes stamp {
+      0% {
+        transform: scale(0.2);
+      }
+      70% {
+        transform: scale(1.15);
+      }
+    }
+    @keyframes sign {
+      from {
+        stroke-dashoffset: 38;
       }
     }
   }
@@ -268,7 +321,7 @@ const resources = [
       align-items: center;
     }
     .signoff p {
-      font-size: clamp(26px, 8vw, 32px);
+      font-size: 32px;
     }
     .signoff a {
       margin: 0;
@@ -276,9 +329,15 @@ const resources = [
       gap: 6px;
       white-space: nowrap;
     }
+    nav h2 {
+      margin-bottom: 8px;
+    }
     nav a {
       font-size: clamp(14px, 3.8vw, 16px);
       padding: 8px 0;
+    }
+    .burst i:nth-child(n + 61) {
+      display: none;
     }
     .actions {
       gap: 8px;
@@ -294,6 +353,11 @@ const resources = [
     .close p a:last-child {
       display: block;
       margin-top: 12px;
+    }
+  }
+  @media (max-width: 370px) {
+    .signoff p {
+      font-size: 26px;
     }
   }
 </style>

@@ -42,12 +42,20 @@ const providers = [
             style={`--delay:-${i}s;transform-origin:${anchor}px 322px`}
           >
             <path
-              d={`M${x} ${y + 65} Q${x - 20} 260 ${anchor} 322`}
+              d={`M${x} ${y + 65} Q${x + (i === 0 ? 19 : -20)} 260 ${anchor} 322`}
               fill="none"
               stroke="#929aa5"
               stroke-width="1.5"
             />
             <circle cx={x} cy={y} r="65" stroke="#777d84" fill="url(#glass)" />
+            <path
+              d={`M${x - 48} ${y - 32} q12 -19 35 -24`}
+              stroke="#ffffff30"
+              stroke-width="3"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <circle cx={x} cy={y + 65} r="4" fill="#25282d" stroke="#b2b8bf" />
             <image
               href={iconSource(icon)}
               x={x - 24}
@@ -110,12 +118,20 @@ const providers = [
     .balloon {
       animation: sway 3.6s ease-in-out var(--delay) infinite alternate;
     }
+    .balloon:nth-of-type(2) {
+      animation-duration: 4.2s;
+      animation-delay: -3s;
+    }
+    .balloon:nth-of-type(3) {
+      animation-duration: 3.2s;
+      animation-delay: -1s;
+    }
     @keyframes sway {
       from {
-        transform: rotate(-3deg);
+        transform: rotate(-4deg) scale(0.97);
       }
       to {
-        transform: rotate(3deg);
+        transform: rotate(4deg) scale(1.03);
       }
     }
   }

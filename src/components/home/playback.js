@@ -21,7 +21,9 @@ const reveal = new IntersectionObserver(
   { rootMargin: "0px 0px -18%" },
 );
 document
-  .querySelectorAll(".product-intro h2,.spread p,.review-film p,.providers svg")
+  .querySelectorAll(
+    ".product-intro h2,.spread p,.review-film p,.providers svg,.close,.signature",
+  )
   .forEach((el) => reveal.observe(el));
 
 // A visitor's pause takes precedence over automatic playback on scroll.
@@ -30,47 +32,89 @@ for (const demo of document.querySelectorAll(".intro figure,[data-sequence]")) {
   const video = demo.querySelector("video");
   const poster = video?.poster;
   const frames = [...demo.querySelectorAll("[data-frame]")];
-  let index = 0,
-    timer,
-    automatic = true,
+  let automatic = true,
     playing = false;
-  const duration = 3200;
-  let remaining = duration,
-    deadline;
+  const tracks = [];
+  let elapsed = 0,
+    startedAt = 0;
   function label(text) {
     button.textContent = text;
   }
   function stop() {
-    if (playing && !video)
-      remaining = Math.max(1, deadline - performance.now());
-    demo.classList.remove("running");
+    if (playing && !video) {
+      elapsed = document.timeline.currentTime - startedAt;
+      for (const track of tracks) {
+        track.pause();
+        track.currentTime = elapsed;
+      }
+    }
     playing = false;
-    clearTimeout(timer);
     video?.pause();
     label("Play");
   }
   function finish() {
-    stop();
-    remaining = duration;
+    playing = false;
     automatic = false;
-    index = 0;
     label("Replay");
   }
-  function advance() {
-    if (index === frames.length) {
-      finish();
-      return;
+  // Each SVG scene declares its duration and local reveal times in milliseconds.
+  // Use a shared document timeline so pause and resume preserve every cue.
+  function prepare() {
+    let start = 0;
+    for (const [i, frame] of frames.entries()) {
+      const duration = Number(frame.dataset.frame);
+
+      const scene = frame.animate(
+        [
+          { opacity: i === 0 ? 1 : 0 },
+          { opacity: 1, offset: Math.min(0.08, 160 / duration) },
+          { opacity: 1 },
+        ],
+        {
+          delay: start,
+          duration,
+          fill: i === frames.length - 1 ? "both" : "backwards",
+        },
+      );
+      tracks.push(scene);
+      if (i === frames.length - 1) scene.onfinish = finish;
+      for (const part of frame.querySelectorAll(
+        "[data-at],[data-until],[data-slide]",
+      )) {
+        const at = Number(part.dataset.at || 0);
+        const length = Number(part.dataset.until || duration) - at;
+        const effect = part.hasAttribute("data-slide")
+          ? { transform: ["translateX(90%)", "translateX(0)"] }
+          : part.dataset.type
+            ? { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }
+            : { opacity: [0, 1] };
+        const time = Number(
+          part.dataset.type || (part.hasAttribute("data-slide") ? 220 : 110),
+        );
+        tracks.push(
+          part.animate(effect, {
+            delay: start + at,
+            duration: time,
+            endDelay: Math.max(0, length - time),
+            easing: part.dataset.type ? "steps(37)" : "ease-out",
+            fill: "both",
+          }),
+        );
+        if (part.dataset.until)
+          tracks.push(
+            part.animate(
+              { visibility: ["hidden", "hidden"] },
+              { delay: start + at + length, duration: 1, fill: "forwards" },
+            ),
+          );
+      }
+      start += duration;
+    }
+    for (const track of tracks) {
+      track.pause();
+      track.currentTime = 0;
     }
     demo.classList.add("enhanced");
-    frames.forEach((el, i) => {
-      el.hidden = i !== index;
-    });
-    index++;
-    schedule(duration);
-  }
-  function schedule(delay) {
-    deadline = performance.now() + delay;
-    timer = setTimeout(advance, delay);
   }
   function play() {
     playing = true;
@@ -81,9 +125,11 @@ for (const demo of document.querySelectorAll(".intro figure,[data-sequence]")) {
         stop();
       });
     else {
-      demo.classList.add("running");
-      if (index) schedule(remaining);
-      else advance();
+      if (!tracks.length) prepare();
+      // Anchor every cue to the same instant, including after a long pause
+      // off screen. WebKit can otherwise count the time since preparation.
+      startedAt = document.timeline.currentTime - elapsed;
+      for (const track of tracks) track.startTime = startedAt;
     }
   }
   function sync() {
@@ -98,17 +144,16 @@ for (const demo of document.querySelectorAll(".intro figure,[data-sequence]")) {
   }
   function reset() {
     stop();
-    index = 0;
+    elapsed = 0;
+    tracks.splice(0).forEach((track) => track.cancel());
+    demo.classList.remove("enhanced");
     if (video) {
       video.poster = reduce.matches
         ? poster
         : poster.replace(".png", "-opening.png");
       video.load();
     }
-    demo.classList.toggle("enhanced", !reduce.matches);
-    frames.forEach((el, i) => {
-      el.hidden = !reduce.matches && i !== 0;
-    });
+    if (!video && !reduce.matches) prepare();
     sync();
   }
   if (video) {
@@ -117,6 +162,7 @@ for (const demo of document.querySelectorAll(".intro figure,[data-sequence]")) {
   }
   button.hidden = false;
   button.onclick = () => {
+    if (!video && tracks.at(-1)?.playState === "finished") elapsed = 0;
     automatic = !playing;
     playing ? stop() : play();
   };

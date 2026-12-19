@@ -346,7 +346,7 @@ aside h2 {
     max-width: 620px;
   }
 }
-.spread > div + div {
+.spread > div ~ div {
   margin-top: clamp(72px, 10vw, 156px);
 }
 .export-demo object {

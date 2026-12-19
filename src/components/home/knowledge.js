@@ -9,6 +9,8 @@ function setup(figure) {
   const cards = [...board.querySelectorAll(".event")];
   const rows = [...board.querySelectorAll(".memory div")];
   const packets = board.querySelectorAll(".packet");
+  const mind = board.querySelector(".mind");
+  const tracks = board.querySelectorAll(".tracks polyline");
   const routes = board.querySelectorAll(".mind .pulse");
   const reads = board.querySelectorAll(".reads path");
   const agent = board.querySelector(".agent");
@@ -26,6 +28,21 @@ function setup(figure) {
   // Keep the return paths outside the text, even when a record wraps.
   function layout() {
     const rect = board.getBoundingClientRect();
+    // Keep square SVG units and land the four wires on the card centers.
+    const { width, height } = mind.getBoundingClientRect();
+    if (!width || !height) return;
+    const units = (400 * height) / width;
+    mind.setAttribute("viewBox", `0 ${110 - units / 2} 400 ${units}`);
+    const compact = matchMedia("(max-width:760px)").matches;
+    for (const i of [0, 1]) {
+      const level = 110 + ((i ? 1 : -1) * units) / 4;
+      const input = `0,${level} ${compact ? 26 : 40},${level} 90,110`;
+      const output = `${compact ? 349 : 344},110 364,${level} 400,${level}`;
+      tracks[i].setAttribute("points", input + " 140,110");
+      routes[i].setAttribute("points", input + " 200,110");
+      for (const line of [tracks[i + 3], routes[i + 3]])
+        line.setAttribute("points", output);
+    }
     const icon = agent.querySelector("circle").getBoundingClientRect();
     const x = icon.right - rect.left,
       y = icon.top - rect.top + icon.height / 2;
@@ -38,23 +55,19 @@ function setup(figure) {
         "d",
         `M${edge} ${box.top - rect.top + box.height / 2} h7 V${bend} H${x + 4} V${y} H${x - 5}`,
       );
-      // A responsive SVG and the HTML callout share a coordinate system here.
-      const path = routes[i];
-      const matrix = path.getScreenCTM();
-      const points = Array.from({ length: 21 }, (_, n) => {
-        const pt = path
-          .getPointAtLength((path.getTotalLength() * n) / 20)
-          .matrixTransform(matrix);
-        return [pt.x - rect.left, pt.y - rect.top].join(" ");
+      // Project the actual bends into board pixels. The SVG scales uniformly,
+      // so equal percentages on both paths stay aligned through each turn.
+      const route = routes[i];
+      const matrix = route.getScreenCTM();
+      const points = Array.from(route.points, (point) => {
+        const { x, y } = point.matrixTransform(matrix);
+        return [x - rect.left, y - rect.top].join(" ");
       });
-      const packet = packets[i];
-      packet.style.offsetPath = 'path("M' + points.join(" L") + '")';
-      packet.style.offsetAnchor = i ? "0% 0%" : "0% 100%";
-      packet.style.offsetRotate = "0deg";
+      packets[i].style.offsetPath = 'path("M' + points.join(" L") + '")';
     });
   }
   const resize = new ResizeObserver(layout);
-  [board, ...rows].forEach((el) => resize.observe(el));
+  [board, mind, ...rows].forEach((el) => resize.observe(el));
 
   function reset() {
     animations.forEach((animation) => animation.cancel());
@@ -96,13 +109,22 @@ function setup(figure) {
       reveal(el.querySelector("b"), at);
       return reveal(el.querySelector("div"), at + 120);
     }
-    function pulse(path, at, duration) {
+    function pulse(path, at, duration, packet) {
+      // Center the 15-unit dash on the label anchor throughout its 100-unit trip.
+      const half = packet ? 7.5 : 15;
       cue(path, at, duration, [
-        { opacity: 0, strokeDashoffset: "15" },
+        { opacity: 0, strokeDashoffset: String(half) },
         { opacity: 1, offset: 0.1 },
         { opacity: 1, offset: 0.9 },
-        { opacity: 0, strokeDashoffset: "-100" },
+        { opacity: 0, strokeDashoffset: String(packet ? half - 100 : -100) },
       ]);
+      if (packet)
+        cue(packet, at, duration, [
+          { opacity: 0, offsetDistance: "0%", transform: "scale(.85)" },
+          { opacity: 1, transform: "scale(1)", offset: 0.12 },
+          { opacity: 1, transform: "scale(1)", offset: 0.64 },
+          { opacity: 0, offsetDistance: "100%", transform: "scale(.1)" },
+        ]);
     }
     function flash(el, at) {
       cue(el, at, 480, [
@@ -115,16 +137,12 @@ function setup(figure) {
     rows.forEach((row, i) => {
       const at = i * 2580;
       card(i, at);
-      pulse(routes[i], at + 760, 1370);
-      cue(packets[i], at + 760, 1370, [
-        { opacity: 0, offsetDistance: "0%", scale: 0.8 },
-        { opacity: 1, scale: 1, offset: 0.12 },
-        { opacity: 1, scale: 1, offset: 0.64 },
-        { opacity: 0, offsetDistance: "100%", scale: 0.1 },
-      ]);
+      reveal(tracks[i], at + 380);
+      pulse(routes[i], at + 760, 1370, packets[i]);
       flash(board.querySelector(".mind"), at + 1940);
       reveal(row, at + 2160);
     });
+    reveal(tracks[2], 5220);
     reveal(agent, 5220);
     pulse(routes[2], 5510, 430);
     rows.forEach((row, i) => {
@@ -142,6 +160,8 @@ function setup(figure) {
       pulse(reads[i], at + 160, 750);
       flash(agent, at + 740);
     });
+    reveal(tracks[3], 8370);
+    reveal(tracks[4], 9810);
     pulse(routes[3], 8370, 450);
     card(2, 8745);
     pulse(routes[4], 9810, 450);
@@ -154,7 +174,9 @@ function setup(figure) {
     };
     label("Pause");
   }
+  let elapsed;
   function pause() {
+    elapsed = animations.at(-1).currentTime;
     for (const animation of animations)
       if (animation.playState === "running") animation.pause();
     label("Resume");
@@ -162,7 +184,8 @@ function setup(figure) {
   function play() {
     if (state !== "Resume") return start();
     for (const animation of animations)
-      if (animation.playState === "paused") animation.play();
+      if (animation.playState === "paused")
+        animation.startTime = document.timeline.currentTime - elapsed;
     label("Pause");
   }
   button.onclick = () => {
