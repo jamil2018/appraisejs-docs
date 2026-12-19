@@ -70,7 +70,9 @@ const events = [
           {
             [1, -1].map((side) => (
               <g
-                transform={"translate(200 35) scale(.8) scale(" + side + " 1)"}
+                transform={
+                  "translate(200 33.2) scale(.8) scale(" + side + " 1)"
+                }
               >
                 <path
                   d="M3 25C5 0 37 0 42 24Q68 23 68 53Q89 63 82 93Q98 122 76 138Q76 160 54 162Q30 196 3 168Z"
@@ -270,6 +272,10 @@ const events = [
     }
   }
   @media (min-width: 761px) {
+    .event {
+      align-self: stretch;
+      margin-block: 7px;
+    }
     .event > div {
       font-size: 0.93em;
       line-height: 1.5;
@@ -363,7 +369,7 @@ const events = [
     }
     .circuit {
       grid-template-columns: 21% 58% 21%;
-      grid-template-rows: 92px 92px auto;
+      grid-template-rows: repeat(2, max(106px, calc(14cqw + 50px))) auto;
       font-size: 14px;
       padding-top: 0;
     }
@@ -476,6 +482,8 @@ const events = [
   }
   /* The packet origin is the center of the moving dash. Only the text is offset. */
   .packet {
+    --stem: 16px;
+    z-index: 1;
     position: absolute;
     pointer-events: none;
     opacity: 0;
@@ -489,8 +497,8 @@ const events = [
   }
   .packet span {
     position: absolute;
-    left: -22px;
-    width: min(174px, 48vw);
+    transform: translateX(-50%);
+    width: min(174px, 16cqw);
     text-align: center;
     text-wrap: balance;
     padding: 5px 8px;
@@ -509,7 +517,7 @@ const events = [
   }
   .packet::before {
     width: 2px;
-    height: 11px;
+    height: calc(var(--stem) + 1px);
     left: -1px;
   }
   .packet::after {
@@ -527,14 +535,17 @@ const events = [
     top: 0;
   }
   .above span {
-    bottom: 10px;
+    bottom: var(--stem);
   }
   .below span {
-    top: 10px;
+    top: var(--stem);
   }
   @media (max-width: 760px) {
+    .packet {
+      --stem: 14cqw;
+    }
     .packet span {
-      left: -36px;
+      width: min(174px, 52cqw);
       font-size: 12px;
       padding: 4px 6px;
     }

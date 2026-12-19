@@ -14,6 +14,8 @@ function setup(figure) {
   const routes = board.querySelectorAll(".mind .pulse");
   const reads = board.querySelectorAll(".reads path");
   const agent = board.querySelector(".agent");
+  const flights = [];
+  const stopsByRoute = [];
   let animations = [],
     state = "Play",
     inView = false,
@@ -63,6 +65,17 @@ function setup(figure) {
         const { x, y } = point.matrixTransform(matrix);
         return [x - rect.left, y - rect.top].join(" ");
       });
+      // Stop in the gap between the desktop cards and the brain. Phones
+      // have room directly above and below the center of the diagram.
+      const stop = compact ? 184 : 67;
+      const [a, b, c] = Array.from(route.points);
+      const length = Math.hypot(c.x - b.x, c.y - b.y);
+      const distance =
+        b.x +
+        length * Math.min(1, (stop - b.x) / (c.x - b.x)) +
+        Math.max(0, stop - c.x);
+      stopsByRoute[i] = (100 * distance) / route.getTotalLength();
+      flights[i]?.();
       packets[i].style.offsetPath = 'path("M' + points.join(" L") + '")';
     });
   }
@@ -72,6 +85,7 @@ function setup(figure) {
   function reset() {
     animations.forEach((animation) => animation.cancel());
     animations = [];
+    flights.length = 0;
     figure.classList.toggle("waiting", auto && !motion.matches);
     button.hidden = motion.matches;
     label("Play");
@@ -80,12 +94,19 @@ function setup(figure) {
     reset();
     figure.classList.remove("waiting");
     layout();
-    function cue(element, delay, duration, frames, fill = "none") {
+    function cue(
+      element,
+      delay,
+      duration,
+      frames,
+      fill = "none",
+      easing = "ease-in-out",
+    ) {
       const animation = element.animate(frames, {
         delay,
         duration,
         fill,
-        easing: "ease-in-out",
+        easing,
       });
       animations.push(animation);
       return animation;
@@ -109,22 +130,50 @@ function setup(figure) {
       reveal(el.querySelector("b"), at);
       return reveal(el.querySelector("div"), at + 120);
     }
-    function pulse(path, at, duration, packet) {
-      // Center the 15-unit dash on the label anchor throughout its 100-unit trip.
-      const half = packet ? 7.5 : 15;
+    function pulse(path, at, duration) {
       cue(path, at, duration, [
-        { opacity: 0, strokeDashoffset: String(half) },
+        { opacity: 0, strokeDashoffset: "15" },
         { opacity: 1, offset: 0.1 },
         { opacity: 1, offset: 0.9 },
-        { opacity: 0, strokeDashoffset: String(packet ? half - 100 : -100) },
+        { opacity: 0, strokeDashoffset: "-100" },
       ]);
-      if (packet)
-        cue(packet, at, duration, [
-          { opacity: 0, offsetDistance: "0%", transform: "scale(.85)" },
-          { opacity: 1, transform: "scale(1)", offset: 0.12 },
-          { opacity: 1, transform: "scale(1)", offset: 0.64 },
-          { opacity: 0, offsetDistance: "100%", transform: "scale(.1)" },
-        ]);
+    }
+    // One set of distances drives both the 15-unit dash and its pointer.
+    // Hold the text still at full size before the second leg of each trip.
+    function deliver(i, at, hold) {
+      const duration = hold + 2400;
+      const signal = cue(routes[i], at, duration, [], "none", "linear");
+      const message = cue(packets[i], at, duration, [], "none", "linear");
+      flights[i] = () => {
+        const stop = stopsByRoute[i];
+        // Fade at rest so neither message crosses another piece of text.
+        const stops = [
+          [0, 0, 0, 0],
+          [900, stop, 1, 0],
+          [1100, stop, 1, 1],
+          [1100 + hold, stop, 1, 1],
+          [1300 + hold, stop, 1, 0],
+          [duration, 100, 0, 0],
+        ];
+        signal.effect.setKeyframes(
+          stops.map(([ms, d, opacity]) => ({
+            offset: ms / duration,
+            opacity,
+            strokeDashoffset: String(7.5 - d),
+            easing: "ease-in-out",
+          })),
+        );
+        message.effect.setKeyframes(
+          stops.map(([ms, d, , opacity]) => ({
+            offset: ms / duration,
+            opacity,
+            offsetDistance: d + "%",
+            easing: "ease-in-out",
+          })),
+        );
+      };
+      flights[i]();
+      return at + duration;
     }
     function flash(el, at) {
       cue(el, at, 480, [
@@ -133,39 +182,43 @@ function setup(figure) {
         { filter: "none" },
       ]);
     }
-
+    let next = 0;
     rows.forEach((row, i) => {
-      const at = i * 2580;
-      card(i, at);
-      reveal(tracks[i], at + 380);
-      pulse(routes[i], at + 760, 1370, packets[i]);
-      flash(board.querySelector(".mind"), at + 1940);
-      reveal(row, at + 2160);
+      card(i, next);
+      reveal(tracks[i], next + 380);
+      const arrival = deliver(i, next + 760, i === 0 ? 2600 : 3400);
+      flash(mind, arrival - 190);
+      reveal(row, arrival);
+      next = arrival + 600;
     });
-    reveal(tracks[2], 5220);
-    reveal(agent, 5220);
-    pulse(routes[2], 5510, 430);
+    reveal(tracks[2], next);
+    reveal(agent, next);
+    pulse(routes[2], next + 350, 850);
+    const readStart = next + 1250;
+    const readTime = 1850;
     rows.forEach((row, i) => {
-      const at = 5960 + i * 1200;
+      const at = readStart + i * readTime;
       const highlight = {
         backgroundColor: "#163d34",
         borderLeftColor: "#78f1ca",
       };
-      cue(row, at, 1110, [
+      cue(row, at, 1700, [
         {},
         { ...highlight, offset: 0.15 },
         { ...highlight, offset: 0.8 },
         {},
       ]);
-      pulse(reads[i], at + 160, 750);
-      flash(agent, at + 740);
+      pulse(reads[i], at + 200, 1250);
+      flash(agent, at + 1210);
     });
-    reveal(tracks[3], 8370);
-    reveal(tracks[4], 9810);
-    pulse(routes[3], 8370, 450);
-    card(2, 8745);
-    pulse(routes[4], 9810, 450);
-    const last = card(3, 10185);
+    const reply = readStart + rows.length * readTime;
+    function send(index, at) {
+      reveal(tracks[index + 1], at);
+      pulse(routes[index + 1], at, 900);
+      return card(index, at + 800);
+    }
+    send(2, reply);
+    const last = send(3, reply + 3200);
     last.onfinish = () => {
       if (animations.includes(last)) {
         auto = false;
