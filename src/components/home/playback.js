@@ -29,14 +29,12 @@ for (const demo of document.querySelectorAll(".intro figure,[data-sequence]")) {
   const button = demo.querySelector("button");
   const video = demo.querySelector("video");
   const poster = video?.poster;
-  const frames = [...demo.querySelectorAll("[data-frame],[data-step]")].sort(
-    (a, b) => Number(a.dataset.step) - Number(b.dataset.step),
-  );
+  const frames = [...demo.querySelectorAll("[data-frame]")];
   let index = 0,
     timer,
     automatic = true,
     playing = false;
-  const duration = demo.querySelector("[data-frame]") ? 3200 : 2000;
+  const duration = 3200;
   let remaining = duration,
     deadline;
   function label(text) {
@@ -59,21 +57,13 @@ for (const demo of document.querySelectorAll(".intro figure,[data-sequence]")) {
     label("Replay");
   }
   function advance() {
-    while (
-      index < frames.length &&
-      frames[index].hasAttribute("data-step") &&
-      !frames[index].getClientRects().length
-    )
-      index++;
     if (index === frames.length) {
-      frames.forEach((el) => el.classList.remove("active"));
       finish();
       return;
     }
     demo.classList.add("enhanced");
     frames.forEach((el, i) => {
-      if (el.hasAttribute("data-frame")) el.hidden = i !== index;
-      else el.classList.toggle("active", i === index);
+      el.hidden = i !== index;
     });
     index++;
     schedule(duration);
@@ -117,8 +107,7 @@ for (const demo of document.querySelectorAll(".intro figure,[data-sequence]")) {
     }
     demo.classList.toggle("enhanced", !reduce.matches);
     frames.forEach((el, i) => {
-      el.hidden = !reduce.matches && el.hasAttribute("data-frame") && i !== 0;
-      el.classList.remove("active");
+      el.hidden = !reduce.matches && i !== 0;
     });
     sync();
   }

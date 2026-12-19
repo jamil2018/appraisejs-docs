@@ -1,3 +1,20 @@
+---
+import claude from "@lobehub/icons-static-svg/icons/claude-color.svg?raw";
+import openai from "@lobehub/icons-static-svg/icons/openai.svg?raw";
+import grok from "@lobehub/icons-static-svg/icons/grok.svg?raw";
+
+// SVG images do not inherit currentColor from the surrounding page.
+const iconSource = (svg: string) =>
+  "data:image/svg+xml," +
+  encodeURIComponent(svg.replaceAll("currentColor", "white"));
+
+const providers = [
+  { name: "Claude", icon: claude, x: 86, y: 149, anchor: 168 },
+  { name: "Codex", icon: openai, x: 240, y: 83, anchor: 240 },
+  { name: "Grok", icon: grok, x: 394, y: 161, anchor: 312 },
+];
+---
+
 <section class="spread">
   <div id="subscriptions" class="providers">
     <div>
@@ -17,42 +34,64 @@
           ></stop></radialGradient
         ></defs
       >
+
       {
-        ["Claude", "Codex", "Grok"].map((name, i) => (
-          <g style={"--delay:-" + i + "s"}>
+        providers.map(({ name, icon, x, y, anchor }, i) => (
+          <g
+            class="balloon"
+            style={`--delay:-${i}s;transform-origin:${anchor}px 322px`}
+          >
             <path
-              d={
-                "M" +
-                (84 + i * 156) +
-                " " +
-                (i === 1 ? 74 : 146) +
-                " Q240 280 240 342"
-              }
+              d={`M${x} ${y + 65} Q${x - 20} 260 ${anchor} 322`}
               fill="none"
               stroke="#929aa5"
+              stroke-width="1.5"
             />
-            <circle
-              cx={84 + i * 156}
-              cy={i === 1 ? 74 : 146}
-              r="65"
-              stroke="#777d84"
-              fill="url(#glass)"
+            <circle cx={x} cy={y} r="65" stroke="#777d84" fill="url(#glass)" />
+            <image
+              href={iconSource(icon)}
+              x={x - 24}
+              y={y - 38}
+              width="48"
+              height="48"
             />
-            <text x={84 + i * 156} y={i === 1 ? 81 : 153}>
+            <text x={x} y={y + 38} font-size="16">
               {name}
             </text>
           </g>
         ))
       }
-      <image
-        href="/logo.svg"
-        x="195"
-        y="302"
-        width="90"
-        height="90"
-        style="filter:grayscale(1) brightness(2.6)"
-      />
-      <text x="240" y="406">AppraiseJS</text>
+      <path
+        d="M132 322H348L338 382Q336 396 322 396H158Q144 396 142 382Z"
+        fill="url(#glass)"
+        stroke="#777d84"></path>
+      <rect
+        x="124"
+        y="316"
+        width="232"
+        height="12"
+        rx="6"
+        fill="#33363a"
+        stroke="#777d84"></rect>
+      {
+        providers.map(({ anchor }) => (
+          <circle cx={anchor} cy="322" r="4" fill="#66afff" stroke="#17202c" />
+        ))
+      }
+      <g
+        transform="translate(151 334) scale(.422)"
+        stroke="white"
+        stroke-linecap="round"
+        fill="none"
+      >
+        <path d="M14 64H62" stroke-width="4.5"></path>
+        <circle cx="16" cy="64" r="8" fill="white"></circle>
+        <circle cx="42" cy="64" r="10" fill="white"></circle>
+        <circle cx="88" cy="64" r="26" stroke-width="7"></circle>
+        <path d="M76 66L85 76L102 54" stroke-width="6.5" stroke-linejoin="round"
+        ></path>
+      </g>
+      <text x="267" y="369" letter-spacing="-1">AppraiseJS</text>
     </svg>
   </div>
 </section>
@@ -66,9 +105,9 @@
     font-size: 22px;
     font-weight: 500;
   }
+
   @media (prefers-reduced-motion: no-preference) {
-    g {
-      transform-origin: 240px 342px;
+    .balloon {
       animation: sway 3.6s ease-in-out var(--delay) infinite alternate;
     }
     @keyframes sway {

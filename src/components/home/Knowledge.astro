@@ -24,7 +24,7 @@ const events = [
       >
     </p>
   </div>
-  <figure data-sequence>
+  <figure>
     <figcaption class="film-heading">
       <span>Acme <span>checkout </span>· Illustrative agent recall</span><button
         hidden
@@ -48,7 +48,7 @@ const events = [
               </svg>
               {source}
             </b>
-            <div data-source={source} data-step={i < 2 ? i : i + 2}>
+            <div data-source={source}>
               <span>
                 {note}
                 {i === 3 && <em>Proposed check</em>}
@@ -90,22 +90,46 @@ const events = [
             </g>
           ))
         }
-        <circle cx="328" cy="110" r="16" fill="#1e2c3b" stroke="#85b9ee"
-        ></circle>
-        <text x="328" y="117" text-anchor="middle" fill="#91ccff" font-size="17"
-          >✦</text
-        >
-        <text x="328" y="147" text-anchor="middle" fill="white" font-size="13"
-          >Agent</text
-        >
+        <g class="agent"
+          ><circle cx="328" cy="110" r="16" fill="#1e2c3b" stroke="#85b9ee"
+          ></circle>
+          <text
+            x="328"
+            y="117"
+            text-anchor="middle"
+            fill="#91ccff"
+            font-size="17">✦</text
+          >
+          <text x="328" y="147" text-anchor="middle" fill="white" font-size="13"
+            >Agent</text
+          >
+        </g>
+        {
+          [
+            "M0 55H36L90 110H200",
+            "M0 165H36L90 110H200",
+            "M310 110H200",
+            "M344 110L364 55H400",
+            "M344 110L364 165H400",
+          ].map((d) => <path class="pulse" pathLength="100" d={d} />)
+        }
       </svg>
+      <svg class="reads" aria-hidden="true"
+        ><path class="pulse" pathLength="100"></path><path
+          class="pulse"
+          pathLength="100"></path></svg
+      >
+      <span class="packet" aria-hidden="true">Wrong order on the receipt.</span>
+      <span class="packet" aria-hidden="true"
+        >The receipt must show the order just placed.</span
+      >
       <div class="memory">
         <h3>Project Knowledge</h3>
-        <div data-step="2">
+        <div>
           <b>Chat <small>Observation</small></b>The receipt showed the wrong
           order.
         </div>
-        <div data-step="3">
+        <div>
           <b>Journey review <small>Reviewed rule</small></b>The receipt must
           show the order just placed.
         </div>
@@ -189,10 +213,6 @@ const events = [
   .memory b {
     color: var(--blue);
   }
-  .active {
-    box-shadow: 0 0 14px #489afa88;
-    outline: 1px solid var(--blue);
-  }
   @media (min-width: 761px) {
     .event > div {
       font-size: 16px;
@@ -234,7 +254,7 @@ const events = [
     }
   }
   @media (max-width: 760px) {
-    .mind text:last-child {
+    .agent text:last-child {
       font-size: 23px;
       transform: translateY(12px);
     }
@@ -330,18 +350,60 @@ const events = [
       font-size: 12px;
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .enhanced .mind path {
-      animation: signal 1.6s ease-in-out infinite alternate;
+
+  .circuit {
+    position: relative;
+  }
+  .pulse {
+    opacity: 0;
+    fill: none;
+    stroke: #7fcaff;
+    stroke-width: 4px;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-dasharray: 15 110;
+    filter: drop-shadow(0 0 5px #349aff);
+  }
+  .reads {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .reads .pulse {
+    stroke: #78f1ca;
+    filter: drop-shadow(0 0 4px #3ab691);
+  }
+  .packet {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    left: 0;
+    top: 0;
+    width: min(220px, 64%);
+    padding: 8px 12px;
+    border: 1px solid #599ef1;
+    border-radius: 10px;
+    background: #112840;
+    color: #e9f6ff;
+    font-size: 15px;
+    line-height: 1.35;
+    transform-origin: 0 50%;
+  }
+  @media (max-width: 760px) {
+    .packet {
+      font-size: 14px;
     }
-    .enhanced:not(.running) .mind path {
-      animation-play-state: paused;
-    }
-    @keyframes signal {
-      to {
-        stroke: var(--blue);
-        filter: drop-shadow(0 0 4px #399aff);
-      }
+    .memory {
+      width: 94%;
     }
   }
+  .waiting :is(.event, .event b, .event > div, .memory div, .agent) {
+    opacity: 0;
+  }
 </style>
+<script>
+  import "./knowledge.js";
+</script>
