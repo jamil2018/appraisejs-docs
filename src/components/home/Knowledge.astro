@@ -1,0 +1,347 @@
+---
+const events = [
+  ["Chat", "“The title passed, but the receipt showed the wrong order.”"],
+  ["Journey review", "A reviewer approves the order number check."],
+  [
+    "Later chat",
+    "“Is the title enough?”",
+    "No. Match the receipt to the new order number.",
+  ],
+  [
+    "Next Journey",
+    "Guest checkout · Order #1086",
+    "Does the receipt show #1086?",
+  ],
+];
+---
+
+<div class="insight" id="insight">
+  <div>
+    <h2>Structured intelligence <em>from your work.</em></h2>
+    <p>
+      Chat flags a failure. A reviewer decides what the test should check. <span
+        >See how an agent could use both insights in the next checkout Journey.</span
+      >
+    </p>
+  </div>
+  <figure data-sequence>
+    <figcaption class="film-heading">
+      <span>Acme <span>checkout </span>· Illustrative agent recall</span><button
+        hidden
+        type="button">Play</button
+      >
+    </figcaption>
+    <div class="circuit">
+      {
+        events.map(([source, note, response], i) => (
+          <div
+            class="event"
+            style={"--column:" + (i < 2 ? 1 : 3) + ";--row:" + ((i % 2) + 1)}
+          >
+            <b>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {i % 2 ? (
+                  <path d="M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10a3 3 0 1 0 6 0 3 3 0 1 0-6 0" />
+                ) : (
+                  <path d="M3 3H21V17H8L3 21Z M7 8h10M7 12h6" />
+                )}
+              </svg>
+              {source}
+            </b>
+            <div data-source={source} data-step={i < 2 ? i : i + 2}>
+              <span>
+                {note}
+                {i === 3 && <em>Proposed check</em>}
+                {response && <span>{response}</span>}
+              </span>
+            </div>
+          </div>
+        ))
+      }
+      <svg class="mind" viewBox="0 0 400 220" aria-hidden="true">
+        <path
+          d="M0 55H36L90 110H310L364 55H400M0 165H36L90 110M310 110L364 165H400"
+          fill="none"
+          stroke="#89aaca"
+          stroke-width="2"></path>
+        {
+          [1, -1].map((side) => (
+            <g transform={"translate(200 35) scale(.8) scale(" + side + " 1)"}>
+              <path
+                d="M3 25C5 0 37 0 42 24Q68 23 68 53Q89 63 82 93Q98 122 76 138Q76 160 54 162Q30 196 3 168Z"
+                fill="#233043"
+                stroke="#afc8de"
+                stroke-width="2"
+              />
+              <path
+                d="M3 96H20L38 114V143L24 157M42 24V52L20 74V86M68 53L48 73V94L65 111V129M82 93H62"
+                fill="none"
+                stroke="#85b9ee"
+                stroke-width="2.2"
+              />
+              {[
+                [24, 157],
+                [20, 86],
+                [65, 129],
+                [38, 114],
+              ].map(([cx, cy]) => (
+                <circle cx={cx} cy={cy} r="4" fill="#91ccff" />
+              ))}
+            </g>
+          ))
+        }
+        <circle cx="328" cy="110" r="16" fill="#1e2c3b" stroke="#85b9ee"
+        ></circle>
+        <text x="328" y="117" text-anchor="middle" fill="#91ccff" font-size="17"
+          >✦</text
+        >
+        <text x="328" y="147" text-anchor="middle" fill="white" font-size="13"
+          >Agent</text
+        >
+      </svg>
+      <div class="memory">
+        <h3>Project Knowledge</h3>
+        <div data-step="2">
+          <b>Chat <small>Observation</small></b>The receipt showed the wrong
+          order.
+        </div>
+        <div data-step="3">
+          <b>Journey review <small>Reviewed rule</small></b>The receipt must
+          show the order just placed.
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>
+<style>
+  .insight {
+    display: block;
+    padding-block: clamp(46px, 6vw, 88px);
+  }
+  .insight > div {
+    text-align: center;
+  }
+  .insight p {
+    margin: 18px auto 0;
+    max-width: 640px;
+  }
+  figure {
+    margin: clamp(28px, 4vw, 54px) auto 0;
+    max-width: 1130px;
+  }
+  figcaption {
+    min-height: 44px;
+    border-bottom: 1px solid var(--line);
+  }
+  .circuit {
+    display: grid;
+    grid-template-columns: 24% 52% 24%;
+    grid-template-rows: repeat(2, minmax(148px, 1fr)) auto;
+    align-items: center;
+    font-size: clamp(15px, 1.35vw, 18px);
+  }
+  .event {
+    grid-area: var(--row) / var(--column);
+    border: 1px solid #484c52;
+    border-radius: 13px;
+    background: linear-gradient(#292a2d, #1b1c1f);
+    padding: 14px 17px;
+  }
+  .event b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .event svg {
+    width: 24px;
+    stroke: var(--blue);
+    fill: none;
+    stroke-width: 1.6;
+  }
+  .event span,
+  .event em,
+  small {
+    display: block;
+  }
+  .mind {
+    grid-area: 1/2/3;
+    width: 100%;
+    background: radial-gradient(#828e9e44 1px, transparent 1px) center/14px 14px;
+  }
+  .memory {
+    grid-area: 3/1/4/-1;
+    width: min(100%, 552px);
+    margin: auto;
+  }
+  h3 {
+    text-align: center;
+    margin: 8px 0;
+  }
+  .memory div {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    background: #1d232b;
+    border-left: 2px solid var(--blue);
+    margin: 6px 0;
+    padding: 10px;
+  }
+  .memory b {
+    color: var(--blue);
+  }
+  .active {
+    box-shadow: 0 0 14px #489afa88;
+    outline: 1px solid var(--blue);
+  }
+  @media (min-width: 761px) {
+    .event > div {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #ddd;
+    }
+    .memory div {
+      font-size: 14px;
+      align-items: center;
+      margin: 4px 0;
+      padding: 8px 14px;
+    }
+    .memory small {
+      font-size: 12px;
+    }
+    h3 {
+      font-size: 18px;
+    }
+    .mind {
+      max-height: 320px;
+    }
+  }
+
+  @media (min-width: 761px) and (max-height: 800px) {
+    .insight {
+      padding-block: 28px;
+    }
+    .insight p {
+      margin-top: 12px;
+    }
+    figure {
+      margin-top: 16px;
+    }
+    .circuit {
+      grid-template-rows: repeat(2, minmax(160px, 1fr)) auto;
+    }
+    .memory div {
+      padding-block: 8px;
+    }
+  }
+  @media (max-width: 760px) {
+    .mind text:last-child {
+      font-size: 23px;
+      transform: translateY(12px);
+    }
+    .mind circle[cx="328"] {
+      r: 21px;
+    }
+    .mind text:first-of-type {
+      font-size: 22px;
+    }
+
+    figure {
+      margin-top: 10px;
+    }
+    .insight p {
+      margin: 10px 0 0;
+    }
+    figcaption.film-heading {
+      font-size: 13px;
+    }
+    .memory div {
+      padding: 7px 8px;
+    }
+    .memory b {
+      font-size: 13px;
+    }
+
+    .insight {
+      padding-block: 22px;
+    }
+    .insight > div {
+      text-align: left;
+    }
+    .insight p span,
+    figcaption span span,
+    .event:nth-child(-n + 2) > div {
+      display: none;
+    }
+    .circuit {
+      grid-template-columns: 21% 58% 21%;
+      grid-template-rows: 92px 92px auto;
+      font-size: 14px;
+      padding-top: 0;
+    }
+    .event {
+      display: contents;
+    }
+    .event b {
+      grid-area: var(--row) / var(--column);
+      flex-direction: column;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      text-align: center;
+    }
+    .event > div {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: 30% 1fr;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .event > div:before {
+      content: attr(data-source);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .memory {
+      margin-bottom: 8px;
+    }
+    .memory small {
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (max-width: 359px) {
+    .insight {
+      padding-top: 14px;
+    }
+    figure {
+      margin-top: 4px;
+    }
+    .memory div,
+    .event > div {
+      line-height: 1.27;
+    }
+    .event > div {
+      padding-block: 7px;
+    }
+    .memory div {
+      grid-template-columns: 38% 1fr;
+    }
+    .memory b,
+    .memory small {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .enhanced .mind path {
+      animation: signal 1.6s ease-in-out infinite alternate;
+    }
+    .enhanced:not(.running) .mind path {
+      animation-play-state: paused;
+    }
+    @keyframes signal {
+      to {
+        stroke: var(--blue);
+        filter: drop-shadow(0 0 4px #399aff);
+      }
+    }
+  }
+</style>

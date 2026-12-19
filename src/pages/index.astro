@@ -1,0 +1,120 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import Journey from "../components/home/Journey.astro";
+import Chat from "../components/home/Chat.astro";
+import Knowledge from "../components/home/Knowledge.astro";
+import Results from "../components/home/Results.astro";
+import Providers from "../components/home/Providers.astro";
+import Walkthrough from "../components/home/Walkthrough.astro";
+import Closing from "../components/home/Closing.astro";
+import "../components/home/home.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AppraiseJS — Generate tests that you trust</title>
+    <meta
+      name="description"
+      content="Analyze risks, review test steps and run browser tests with AppraiseJS. Follow an Acme checkout Journey from a failing receipt to local Playwright results."
+    />
+    <link rel="canonical" href={new URL("/", Astro.site)} />
+    <link rel="icon" href="/logo.svg" />
+    <Analytics /><SpeedInsights />
+  </head>
+  <body id="top">
+    <header id="landing-navbar">
+      <a class="brand" href="/"><img src="/logo.svg" alt="" />AppraiseJS</a>
+      <a href="/getting-started/overview/">Docs</a>
+      <a class="start" href="/getting-started/quick-start/">Quick start ↗</a>
+    </header>
+    <main data-pagefind-body>
+      <Journey />
+      <section class="product-intro" id="how-it-works">
+        <h2>
+          <span>AppraiseJS is the operating system for quality engineers.</span
+          >{" "}
+          <span
+            >Analyze risks, build and run tests, and verify that they catch the
+            failures that matter.</span
+          >
+        </h2>
+      </section>
+      <section class="spread" id="features">
+        <Chat />
+        <Knowledge />
+        <div id="compiler" class="export-demo">
+          <object
+            data="/home/export.svg"
+            type="image/svg+xml"
+            width="540"
+            height="520"
+            role="img"
+            tabindex="-1"
+            aria-label="The compiler turns three approved order confirmation steps into Playwright and Selenium tests."
+          ></object>
+          <div id="generated-output">
+            <h2>Export to <em>Playwright or Selenium.</em></h2>
+            <p>
+              AppraiseJS compiles the approved steps into test code. Both
+              exports check for Order #1042. We ran the Playwright version on
+              two local fixtures.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="review" id="review">
+        <div class="review-film">
+          <div>
+            <h2>Built-in code review <em>and CI.</em></h2>
+            <p>
+              Open a pull request in Appraise and leave feedback on the exact
+              line that fixes the receipt. The approved test stays unchanged.
+            </p>
+            <p>
+              After merge, a maintainer starts the Playwright workflow in GitHub
+              Actions. Follow that run in Appraise under Test Runs.
+            </p>
+          </div>
+          <Walkthrough kind="review" />
+        </div>
+        <p class="origin">
+          The demo illustrates a GitHub workflow. These case results come from
+          two local Playwright runs.
+        </p>
+        <details>
+          <summary>Compare local results for #1047 and #1042</summary>
+          <Results />
+          <p class="origin">
+            The numbers identify the fixtures. The runner reported a text
+            mismatch.
+          </p>
+          <a href="/home/receipt-results.json">Open both run records (JSON) ↗</a
+          >
+        </details>
+      </section>
+      <Providers />
+      <aside id="studio" class="studio">
+        <div>
+          <h2>Journey Studio <small>Preview</small></h2>
+          <p>
+            Add an evidence review after results. Try a failed sample to see
+            when the stage puts the Journey on hold, then preview the changes
+            before saving your template.
+          </p>
+        </div>
+        <Walkthrough kind="studio" />
+      </aside>
+    </main>
+    <Closing />
+    <script>
+      import "../components/home/arrival.js";
+      import "../components/home/journey.js";
+      import "../components/home/compiler.js";
+      import "../components/home/playback.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<section class="spread">
+  <div id="subscriptions" class="providers">
+    <div>
+      <h2>Bring your own <em>subscription.</em></h2>
+      <p>
+        Use your existing Claude, Codex or Grok subscription with AppraiseJS
+        1.0. You pay your provider directly. AppraiseJS doesn’t sell
+        subscriptions.
+      </p>
+    </div>
+    <svg viewBox="0 0 480 420" aria-hidden="true">
+      <defs
+        ><radialGradient id="glass" cx="38%" cy="24%" r="78%"
+          ><stop stop-color="#37393d"></stop><stop
+            offset=".85"
+            stop-color="#1c1d20"></stop><stop offset="1" stop-color="#303338"
+          ></stop></radialGradient
+        ></defs
+      >
+      {
+        ["Claude", "Codex", "Grok"].map((name, i) => (
+          <g style={"--delay:-" + i + "s"}>
+            <path
+              d={
+                "M" +
+                (84 + i * 156) +
+                " " +
+                (i === 1 ? 74 : 146) +
+                " Q240 280 240 342"
+              }
+              fill="none"
+              stroke="#929aa5"
+            />
+            <circle
+              cx={84 + i * 156}
+              cy={i === 1 ? 74 : 146}
+              r="65"
+              stroke="#777d84"
+              fill="url(#glass)"
+            />
+            <text x={84 + i * 156} y={i === 1 ? 81 : 153}>
+              {name}
+            </text>
+          </g>
+        ))
+      }
+      <image
+        href="/logo.svg"
+        x="195"
+        y="302"
+        width="90"
+        height="90"
+        style="filter:grayscale(1) brightness(2.6)"
+      />
+      <text x="240" y="406">AppraiseJS</text>
+    </svg>
+  </div>
+</section>
+<style>
+  svg {
+    display: block;
+    width: min(100%, 480px);
+    margin: auto;
+    fill: white;
+    text-anchor: middle;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    g {
+      transform-origin: 240px 342px;
+      animation: sway 3.6s ease-in-out var(--delay) infinite alternate;
+    }
+    @keyframes sway {
+      from {
+        transform: rotate(-3deg);
+      }
+      to {
+        transform: rotate(3deg);
+      }
+    }
+  }
+  @media (max-width: 850px) {
+    svg {
+      margin-top: 32px;
+    }
+  }
+</style>

@@ -1,0 +1,166 @@
+---
+interface Props {
+  kind: "review" | "studio";
+}
+const review = Astro.props.kind === "review";
+const steps = review
+  ? [
+      [
+        "GitHub pull request",
+        "Receipt check failed",
+        "Expected Order #1042",
+        "Received Order #1047",
+        "Open pull request #18",
+      ],
+      [
+        "#18 · receipt.ts",
+        "Review changes",
+        "− previousOrder.id",
+        "+ currentOrder.id",
+        "Draft note · Use the order just placed.",
+      ],
+      [
+        "GitHub Actions",
+        "Pull request merged",
+        "Playwright · main",
+        "A maintainer starts the workflow.",
+        "Run #286 · Attempt 1",
+      ],
+      [
+        "Test Runs",
+        "GitHub Actions",
+        "Playwright · Run #286",
+        "Attempt 1",
+        "Rechecked · Succeeded",
+      ],
+    ]
+  : [
+      [
+        "Acme checkout · Draft",
+        "Journey Studio",
+        "Results",
+        "Add stage",
+        "Review evidence v1",
+      ],
+      [
+        "Review evidence v1",
+        "Try a sample",
+        "Passing sample",
+        "Evidence available",
+        "Decision · Allow",
+      ],
+      [
+        "Review evidence v1",
+        "Try a sample",
+        "Failed sample",
+        "Review required",
+        "Decision · Hold",
+      ],
+      [
+        "Preview flow",
+        "Acme checkout",
+        "Standard · Results",
+        "Draft · Results → Review evidence",
+        "1 stage added",
+      ],
+    ];
+---
+
+<figure class:list={["chat-demo", Astro.props.kind + "-demo"]} data-sequence>
+  <figcaption class="film-heading">
+    <span
+      >Acme · {review ? "Illustrative review and CI" : "Sample template"}</span
+    ><button hidden type="button">Play</button>
+  </figcaption>
+  <span class="sr-only"
+    >{steps.map((parts) => parts.join(". ")).join(". ")}</span
+  >
+  <div class="frames" aria-hidden="true">
+    {
+      steps.map(([area, title, first, second, status]) => (
+        <div data-frame>
+          <small>{area}</small>
+          <h3>{title}</h3>
+          <div class="lines">
+            {first}
+            <br />
+            {second}
+          </div>
+          <strong>{status}</strong>
+        </div>
+      ))
+    }
+  </div>
+</figure>
+<style>
+  figure.chat-demo {
+    width: 100%;
+    max-width: 620px;
+    justify-self: end;
+  }
+  figure.studio-demo {
+    max-width: 490px;
+    justify-self: center;
+  }
+  figcaption {
+    border-bottom: 1px solid var(--line);
+  }
+  .frames {
+    container-type: inline-size;
+  }
+  [data-frame] {
+    padding: 4%;
+    font-size: clamp(14px, 4cqw, 22px);
+    border-bottom: 1px solid var(--line);
+  }
+  [data-frame]:last-child {
+    border: none;
+  }
+  .enhanced [data-frame] {
+    aspect-ratio: 1.27;
+    border: none;
+  }
+  .review-demo.enhanced [data-frame] {
+    aspect-ratio: 1.15;
+  }
+  small {
+    display: block;
+    padding-bottom: 4%;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    margin: 4% 0;
+    font-size: 1.3em;
+  }
+  .lines {
+    padding: 5%;
+    border-radius: 12px;
+    background: #20252c;
+    line-height: 1.8;
+  }
+  .review-demo [data-frame]:first-child .lines {
+    color: #ffb0b0;
+    background: #2c2022;
+  }
+  strong {
+    display: block;
+    color: var(--blue);
+    margin-top: 7%;
+  }
+  @media (max-width: 420px) {
+    figcaption.film-heading {
+      font-size: 12px;
+      margin-inline: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .enhanced [data-frame] {
+      animation: demo-reveal 0.4s ease-out;
+    }
+  }
+  @media (max-width: 359px) {
+    [data-frame] {
+      font-size: 13px;
+    }
+  }
+</style>
