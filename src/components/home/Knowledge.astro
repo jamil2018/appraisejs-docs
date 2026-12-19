@@ -1,0 +1,566 @@
+---
+const events = [
+  ["Chat", "“The title passed, but the receipt showed the wrong order.”"],
+  ["Journey review", "A reviewer approves the order number check."],
+  [
+    "Later chat",
+    "“Is the title enough?”",
+    "No. Match the receipt to the new order number.",
+  ],
+  [
+    "Next Journey",
+    "Guest checkout · Order #1086",
+    "Does the receipt show #1086?",
+  ],
+];
+---
+
+<div class="insight" id="insight">
+  <div>
+    <h2>Structured intelligence <em>from your work.</em></h2>
+    <p>
+      Chat flags a failure. A reviewer decides what the test should check. <span
+        >See how an agent could use both insights in the next checkout Journey.</span
+      >
+    </p>
+  </div>
+  <figure>
+    <figcaption class="film-heading">
+      <span>Acme <span>checkout </span>· Illustrative agent recall</span><button
+        hidden
+        type="button">Play</button
+      >
+    </figcaption>
+    <div class="circuit">
+      {
+        events.map(([source, note, response], i) => (
+          <div
+            class="event"
+            style={"--column:" + (i < 2 ? 1 : 3) + ";--row:" + ((i % 2) + 1)}
+          >
+            <b>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {i % 2 ? (
+                  <path d="M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10a3 3 0 1 0 6 0 3 3 0 1 0-6 0" />
+                ) : (
+                  <path d="M3 3H21V17H8L3 21Z M7 8h10M7 12h6" />
+                )}
+              </svg>
+              {source}
+            </b>
+            <div data-source={source}>
+              <span>
+                {note}
+                {i === 3 && <em>Proposed check</em>}
+                {response && <span>{response}</span>}
+              </span>
+            </div>
+          </div>
+        ))
+      }
+      <svg class="mind" viewBox="0 0 400 220" aria-hidden="true">
+        <g class="tracks" fill="none" stroke="#8899ab" stroke-width="1.4">
+          <polyline points="0,55 40,55 100,110 140,110"></polyline>
+          <polyline points="0,165 40,165 100,110 140,110"></polyline>
+          <polyline points="310,110 260,110"></polyline>
+          <polyline points="344,110 364,55 400,55"></polyline>
+          <polyline points="344,110 364,165 400,165"></polyline>
+        </g>
+        <g class="lobes">
+          {
+            [1, -1].map((side) => (
+              <g
+                transform={
+                  "translate(200 33.2) scale(.8) scale(" + side + " 1)"
+                }
+              >
+                <path
+                  d="M3 25C5 0 37 0 42 24Q68 23 68 53Q89 63 82 93Q98 122 76 138Q76 160 54 162Q30 196 3 168Z"
+                  fill="#233043"
+                  stroke="#afc8de"
+                  stroke-width="2"
+                />
+                <path
+                  d="M3 96H20L38 114V143L24 157M3 96L17 111H31L46 96H85M42 24V52L20 74V86M68 53L48 73V94L65 111V129M82 93H62M3 46L24 65M12 106V128H23M63 149H49L38 140M19 31V41M76 120H65M42 52L56 40"
+                  fill="none"
+                  stroke="#85b9ee"
+                  stroke-width="2.2"
+                />
+                {[
+                  [19, 31],
+                  [56, 40],
+                  [23, 128],
+                  [38, 114],
+                  [24, 157],
+                  [20, 86],
+                  [65, 129],
+                  [76, 120],
+                ].map(([cx, cy]) => (
+                  <circle cx={cx} cy={cy} r="4" fill="#91ccff" />
+                ))}
+              </g>
+            ))
+          }
+        </g><g class="agent"
+          ><circle cx="328" cy="110" r="16" fill="#1e2c3b" stroke="#85b9ee"
+          ></circle>
+          <text
+            x="328"
+            y="117"
+            text-anchor="middle"
+            fill="#91ccff"
+            font-size="17">✦</text
+          >
+          <text x="328" y="147" text-anchor="middle" fill="white" font-size="13"
+            >Agent</text
+          >
+        </g>
+        <polyline
+          class="pulse inbound"
+          pathLength="100"
+          points="0,55 36,55 90,110 200,110"></polyline>
+        <polyline
+          class="pulse inbound"
+          pathLength="100"
+          points="0,165 36,165 90,110 200,110"></polyline>
+        <polyline class="pulse" pathLength="100" points="310,110 200,110"
+        ></polyline>
+        <polyline class="pulse" pathLength="100" points="344,110 364,55 400,55"
+        ></polyline>
+        <polyline
+          class="pulse"
+          pathLength="100"
+          points="344,110 364,165 400,165"></polyline>
+      </svg>
+      <svg class="reads" aria-hidden="true"
+        ><path class="pulse" pathLength="100"></path><path
+          class="pulse"
+          pathLength="100"></path></svg
+      >
+      <span class="packet above" aria-hidden="true"
+        ><span>Wrong order on the receipt.</span></span
+      >
+      <span class="packet below" aria-hidden="true"
+        ><span>The receipt must show the order just placed.</span></span
+      >
+      <div class="memory">
+        <h3>Project Knowledge</h3>
+        <div>
+          <b>Chat <small>Observation</small></b>The receipt showed the wrong
+          order.
+        </div>
+        <div>
+          <b>Journey review <small>Reviewed rule</small></b>The receipt must
+          show the order just placed.
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>
+<style>
+  .insight {
+    display: block;
+    padding-block: clamp(46px, 6vw, 88px);
+  }
+  .insight > div {
+    text-align: center;
+  }
+  .insight p {
+    margin: 18px auto 0;
+    max-width: 640px;
+  }
+  figure {
+    margin: clamp(28px, 4vw, 54px) auto 0;
+    max-width: 1130px;
+    container-type: inline-size;
+  }
+  figcaption {
+    min-height: 44px;
+    border-bottom: 1px solid var(--line);
+  }
+  .circuit {
+    display: grid;
+    grid-template-columns: 24% 52% 24%;
+    grid-template-rows: repeat(2, minmax(max(148px, 16cqw), 1fr)) auto;
+    align-items: center;
+    font-size: clamp(15px, 1.35vw, 18px);
+  }
+  .event {
+    grid-area: var(--row) / var(--column);
+    border: 1px solid #484c52;
+    border-radius: 13px;
+    background: linear-gradient(#292a2d, #1b1c1f);
+    padding: 14px 17px;
+  }
+  .event b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    letter-spacing: -0.02em;
+  }
+  .event svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--blue);
+    fill: none;
+    stroke-width: 1.6;
+  }
+  .event span,
+  .event em,
+  small {
+    display: block;
+  }
+  .mind {
+    grid-area: 1/2/3;
+    width: 100%;
+    /* Keep the responsive viewBox from setting the grid’s row height on resize. */
+    height: 0;
+    min-height: 100%;
+    overflow: visible;
+    align-self: stretch;
+  }
+  .lobes {
+    transform: scale(0.94, 0.89);
+    transform-origin: 200px 110px;
+  }
+  .memory {
+    grid-area: 3/1/4/-1;
+    width: 48.88%;
+    margin: auto;
+  }
+  h3 {
+    text-align: center;
+    margin: 0 0 12px;
+  }
+  .memory div {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    background: #1d232b;
+    border-left: 2px solid var(--blue);
+    margin: 5px 0 0;
+    align-items: center;
+    line-height: 1.32;
+    gap: 8px;
+    padding: 10px;
+  }
+  .memory b {
+    color: #a0cfff;
+    font-size: 14px;
+  }
+  .memory small {
+    margin-top: 3px;
+  }
+  .event em {
+    margin-top: 6px;
+  }
+  .circuit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(#828e9e44 1px, transparent 1px) center/14px 14px;
+    mask-image: radial-gradient(ellipse, #000 16%, transparent 74%);
+    z-index: -1;
+  }
+  .circuit {
+    isolation: isolate;
+  }
+  @media (max-width: 950px) {
+    .event {
+      padding: 10px;
+    }
+  }
+  @media (min-width: 761px) {
+    .event {
+      align-self: stretch;
+      margin-block: 7px;
+    }
+    .event > div {
+      font-size: 0.93em;
+      line-height: 1.5;
+      color: #ddd;
+    }
+    .memory div {
+      font-size: clamp(14px, 1.15vw, 16px);
+      grid-template-columns: 32% 1fr;
+      padding: 11px 14px;
+    }
+    .memory small {
+      font-size: 12px;
+    }
+    h3 {
+      font-size: 18px;
+    }
+  }
+
+  @media (min-width: 761px) and (max-height: 800px) {
+    .insight {
+      padding-block: 28px;
+    }
+    .insight p {
+      margin-top: 12px;
+    }
+    figure {
+      margin-top: 16px;
+    }
+    .circuit {
+      grid-template-rows: repeat(2, minmax(160px, 1fr)) auto;
+    }
+    h3 {
+      margin-bottom: 8px;
+    }
+    .memory div {
+      padding-block: 8px;
+    }
+  }
+  @media (max-width: 760px) {
+    .circuit::before {
+      height: 195px;
+    }
+    h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .lobes {
+      transform-origin: 200px 110px;
+      transform: scale(1.33, 1.25);
+    }
+    .tracks {
+      stroke-width: 3;
+    }
+    .agent text:last-child {
+      font-size: 23px;
+      transform: translateY(12px);
+    }
+    .mind circle[cx="328"] {
+      r: 21px;
+    }
+    .mind text:first-of-type {
+      font-size: 22px;
+    }
+
+    figure {
+      margin-top: 10px;
+    }
+    .insight p {
+      margin: 10px 0 0;
+    }
+    figcaption.film-heading {
+      font-size: 13px;
+    }
+    .memory div {
+      padding: 7px 8px;
+    }
+    .memory b {
+      font-size: 13px;
+    }
+
+    .insight {
+      padding-block: 22px;
+    }
+    .insight > div {
+      text-align: left;
+    }
+    .insight p span,
+    figcaption span span,
+    .event:nth-child(-n + 2) > div {
+      display: none;
+    }
+    .circuit {
+      grid-template-columns: 21% 58% 21%;
+      grid-template-rows: repeat(2, max(106px, calc(14cqw + 50px))) auto;
+      font-size: 14px;
+      padding-top: 0;
+    }
+    .event {
+      display: contents;
+    }
+    .event b {
+      grid-area: var(--row) / var(--column);
+      flex-direction: column;
+      height: 28px;
+      line-height: 1.2;
+      gap: 4px;
+      position: relative;
+      margin: 0;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      text-align: center;
+    }
+    .event b svg {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      background: #22262b;
+      padding: 4px;
+      border-radius: 7px;
+    }
+    .event b::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      height: 2px;
+      width: calc(50% - 13px);
+      background: #8899ab;
+      right: 0;
+    }
+    .event:nth-child(n + 3) b::before {
+      left: 0;
+    }
+    .event > div {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: 30% 1fr;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .event > div:before {
+      content: attr(data-source);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .memory {
+      margin: 0 0 8px;
+    }
+    .memory small {
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (max-width: 359px) {
+    .insight {
+      padding-top: 14px;
+    }
+    figure {
+      margin-top: 4px;
+    }
+    .memory div,
+    .event > div {
+      line-height: 1.27;
+    }
+    .event > div {
+      padding-block: 7px;
+    }
+    .memory div {
+      grid-template-columns: 38% 1fr;
+    }
+    .memory b,
+    .memory small {
+      font-size: 12px;
+    }
+  }
+
+  .circuit {
+    position: relative;
+  }
+  .pulse {
+    opacity: 0;
+    fill: none;
+    stroke: #7fcaff;
+    stroke-width: 4px;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-dasharray: 15 110;
+    filter: drop-shadow(0 0 5px #349aff);
+  }
+  .reads {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .reads .pulse {
+    stroke: #78f1ca;
+    filter: drop-shadow(0 0 4px #3ab691);
+  }
+  .inbound {
+    vector-effect: none;
+    stroke-width: 3;
+  }
+  /* The packet origin is the center of the moving dash. Only the text is offset. */
+  .packet {
+    --stem: 16px;
+    z-index: 1;
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    offset-anchor: 0 0;
+    offset-rotate: 0deg;
+    transform-origin: 0 0;
+  }
+  .packet span {
+    position: absolute;
+    transform: translateX(-50%);
+    width: min(174px, 16cqw);
+    text-align: center;
+    text-wrap: balance;
+    padding: 5px 8px;
+    border: 1px solid #599ef1;
+    border-radius: 7px;
+    background: #112840;
+    color: #e9f6ff;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .packet::before,
+  .packet::after {
+    content: "";
+    position: absolute;
+    background: #b5e3ff;
+  }
+  .packet::before {
+    width: 2px;
+    height: calc(var(--stem) + 1px);
+    left: -1px;
+  }
+  .packet::after {
+    width: 6px;
+    height: 6px;
+    top: -3px;
+    left: -3px;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #419fff;
+  }
+  .above::before {
+    bottom: 0;
+  }
+  .below::before {
+    top: 0;
+  }
+  .above span {
+    bottom: var(--stem);
+  }
+  .below span {
+    top: var(--stem);
+  }
+  @media (max-width: 760px) {
+    .packet {
+      --stem: 14cqw;
+    }
+    .packet span {
+      width: min(174px, 52cqw);
+      font-size: 12px;
+      padding: 4px 6px;
+    }
+    .inbound {
+      stroke-width: 5;
+    }
+    .memory {
+      width: 94%;
+    }
+  }
+  .waiting .tracks,
+  .waiting :is(.event, .event b, .event > div, .memory div, .agent) {
+    opacity: 0;
+  }
+</style>
+<script>
+  import "./knowledge.js";
+</script>

@@ -1,0 +1,63 @@
+---
+import Review from "./Review.astro";
+import Studio from "./Studio.astro";
+interface Props {
+  kind: "review" | "studio";
+}
+const { kind } = Astro.props;
+const review = kind === "review";
+---
+
+<figure class:list={["chat-demo", kind + "-demo"]} data-sequence>
+  <figcaption class="film-heading">
+    <span
+      >Acme · {review ? "Illustrative review and CI" : "Sample template"}</span
+    >
+    <button hidden type="button">Play</button>
+  </figcaption>
+  <span class="sr-only"
+    >{
+      review
+        ? "The receipt showed order 1047 instead of 1042. In pull request 18, the reviewer drafts feedback on line 41 of receipt.ts. After merge, a maintainer starts the Playwright workflow in GitHub. Rechecking run 286, attempt 1, shows success."
+        : "In the Acme checkout draft, the reviewer adds Review evidence v1 after Results. The passing sample is allowed and the failed sample is held. Preview flow compares the draft with the standard template."
+    }</span
+  >
+  <div aria-hidden="true">{review ? <Review /> : <Studio />}</div>
+</figure>
+<style>
+  figure.chat-demo {
+    width: 100%;
+    max-width: 620px;
+    justify-self: end;
+  }
+  figure.studio-demo {
+    max-width: 490px;
+    justify-self: center;
+  }
+  figcaption {
+    border-bottom: 1px solid var(--line);
+  }
+  figure :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    font:
+      16px Geist,
+      sans-serif;
+    fill: #f5f5f5;
+    letter-spacing: 0;
+  }
+  figure:not(.enhanced) :global([data-frame]:not(:last-child)),
+  figure:not(.enhanced) :global([data-until]) {
+    display: none;
+  }
+  figure.enhanced :global([data-frame]) {
+    opacity: 0;
+  }
+  @media (max-width: 420px) {
+    figcaption.film-heading {
+      font-size: 12px;
+      margin-inline: 4px;
+    }
+  }
+</style>

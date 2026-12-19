@@ -1,0 +1,363 @@
+---
+const product = [
+  ["Quality Journey", "#acme-demo"],
+  ["Chat", "#chat"],
+  ["Project Knowledge", "#insight"],
+  ["Test compiler", "#compiler"],
+  ["Code review & CI", "#review"],
+  ["Journey Studio", "#studio"],
+];
+const github = "https://github.com/jamil2018/appraisejs-core";
+const resources = [
+  ["Documentation", "/getting-started/overview/"],
+  ["Installation", "/getting-started/installation/"],
+  ["Quick start", "/getting-started/quick-start/"],
+  ["Test cases", "/build-tests/test-cases/"],
+  ["Reports", "/run-and-analyze/reports/"],
+  ["GitHub ↗", github],
+];
+---
+
+<section id="start" class="close">
+  <div class="burst" aria-hidden="true">
+    {
+      Array.from({ length: 132 }, (_, i) => (
+        <i
+          style={
+            "--angle:" +
+            i * 137.508 +
+            "deg;--delay:-" +
+            ((i * 31) % 131) / 19 +
+            "s"
+          }
+        />
+      ))
+    }
+  </div>
+  <svg
+    viewBox="0 0 124 60"
+    width="96"
+    height="48"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-width="5"
+    aria-hidden="true"
+  >
+    <path d="M11 30h57"></path><circle cx="10" cy="30" r="6" fill="currentColor"
+    ></circle><circle cx="39" cy="30" r="8" fill="currentColor"></circle><circle
+      cx="94"
+      cy="30"
+      r="26"></circle><path d="M81 30l10 11 17-23"></path>
+  </svg>
+  <h2>Generate your first test.</h2>
+  <div class="actions">
+    <a class="start" href="/getting-started/installation/"
+      >Install AppraiseJS ↗</a
+    ><a href="/getting-started/quick-start/">Quick start →</a>
+  </div>
+  <p>
+    AppraiseJS is open source under the <a href={github + "/blob/main/LICENSE"}
+      >Apache 2.0 license</a
+    >. <a href={github}>View on GitHub ↗</a>
+  </p>
+  <button type="button" hidden aria-label="Pause particles">Ⅱ</button>
+</section>
+<footer id="footer">
+  <div class="directory">
+    <div class="signoff">
+      <p>Generate tests<br />that you trust.</p><a href="#top"
+        >Back to top <span aria-hidden="true">↑</span></a
+      >
+    </div>
+    {
+      Object.entries({ Product: product, Resources: resources }).map(
+        ([title, links]) => (
+          <nav aria-label={title}>
+            <h2>{title}</h2>
+            {links.map(([name, href]) => (
+              <a href={href}>{name}</a>
+            ))}
+          </nav>
+        ),
+      )
+    }
+  </div>
+  <svg
+    class="signature"
+    viewBox="-47 -2 1290 288"
+    role="img"
+    aria-label="AppraiseJS"
+  >
+    <text x="-46" y="216" textLength="668" lengthAdjust="spacingAndGlyphs"
+      >Appra</text
+    >
+    <path d="M642 68h37v148h-37z"></path><g class="seal"
+      ><circle cx="660.5" cy="30" r="27" fill="#66afff"></circle><path
+        d="m647 30 10 10 18-21"
+        fill="none"
+        stroke="#141414"
+        stroke-width="6"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </g><text x="694" y="216" textLength="545" lengthAdjust="spacingAndGlyphs"
+      >seJS</text
+    >
+  </svg>
+</footer>
+<style>
+  .close {
+    width: min(1240px, 90%);
+    margin: auto;
+    text-align: center;
+    padding-block: clamp(90px, 11vw, 164px);
+    position: relative;
+    isolation: isolate;
+  }
+  .close svg {
+    display: block;
+    margin: 0 auto 28px;
+    color: var(--blue);
+  }
+  .close h2 {
+    font-size: clamp(44px, 6.2vw, 88px);
+    line-height: 1.05;
+  }
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 34px 0 24px;
+    flex-wrap: wrap;
+  }
+  .actions a {
+    padding: 12px 19px;
+    border-radius: 7px;
+    background: #2a2a2b;
+    color: white;
+  }
+  .actions .start {
+    background: #1968cf;
+  }
+  .close p {
+    font-size: 15px;
+    text-wrap: balance;
+  }
+  .close p a:first-child {
+    text-decoration: underline;
+  }
+  .close p a:last-child {
+    display: inline-block;
+    color: var(--blue);
+  }
+  button {
+    position: absolute;
+    right: 0;
+    bottom: 24px;
+    border: 1px solid var(--line);
+    color: white;
+    background: transparent;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+  }
+  .burst {
+    position: absolute;
+    inset: 0;
+    width: 100cqw;
+    left: 50%;
+    transform: translateX(-50%);
+    mask-image: radial-gradient(ellipse, transparent 36%, black 76%);
+    overflow: clip;
+    z-index: -1;
+  }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    i {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(5px, 1.28vw, 20px);
+      height: 2px;
+      background: var(--blue);
+      animation: burst 3.8s ease-in var(--delay) infinite;
+    }
+    i:nth-child(even) {
+      animation-duration: 2.8s;
+      height: 1px;
+    }
+    i:nth-child(3n) {
+      background: #a3ecdf;
+    }
+    i:nth-child(4n) {
+      background: #ff957f;
+    }
+    i:nth-child(5n) {
+      background: #ad91fb;
+    }
+    .paused i {
+      animation-play-state: paused;
+    }
+    @keyframes burst {
+      0% {
+        transform: rotate(var(--angle)) translateX(95px);
+        opacity: 0;
+      }
+      50% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: rotate(var(--angle)) translateX(max(56vw, 330px));
+        opacity: 0;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-entering .seal {
+      transform-origin: 660.5px 30px;
+      animation: stamp 0.7s ease-out both;
+    }
+    .demo-entering svg path:last-child {
+      stroke-dasharray: 38;
+      animation: sign 0.65s ease-out both;
+    }
+    .demo-entering h2 {
+      animation: demo-reveal 0.8s ease-out both;
+    }
+    .close.demo-entering,
+    .signature.demo-entering {
+      animation: none;
+    }
+    @keyframes stamp {
+      0% {
+        transform: scale(0.2);
+      }
+      70% {
+        transform: scale(1.15);
+      }
+    }
+    @keyframes sign {
+      from {
+        stroke-dashoffset: 38;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      display: none;
+    }
+  }
+  footer {
+    border: 0;
+    width: min(1240px, 90%);
+  }
+  .directory {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: clamp(52px, 6vw, 96px);
+  }
+  .signoff p {
+    font-size: clamp(32px, 3.4vw, 52px);
+    line-height: 1.04;
+    color: white;
+    letter-spacing: -0.055em;
+  }
+  .signoff a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin-top: 28px;
+    color: var(--muted);
+  }
+  .signoff span {
+    color: var(--blue);
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #4c637e;
+    border-radius: 50%;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav h2 {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  nav a {
+    padding: 5px 0;
+    font-weight: 400;
+  }
+  .signature {
+    width: 94cqw;
+    margin-inline: calc(50% - 47cqw);
+    display: block;
+    fill: #f4f4f5;
+    font:
+      500 280px Geist,
+      sans-serif;
+    letter-spacing: -0.034em;
+  }
+  @media (max-width: 700px) {
+    .directory {
+      grid-template-columns: 1fr 1fr;
+      gap: 34px 12px;
+    }
+    .signoff {
+      grid-column: 1/-1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .signoff p {
+      font-size: 32px;
+    }
+    .signoff a {
+      margin: 0;
+      font-size: 13px;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    nav h2 {
+      margin-bottom: 8px;
+    }
+    nav a {
+      font-size: clamp(14px, 3.8vw, 16px);
+      padding: 8px 0;
+    }
+    .burst i:nth-child(n + 61) {
+      display: none;
+    }
+    .actions {
+      gap: 8px;
+    }
+    .actions a {
+      font-size: 15px;
+      padding: 12px;
+    }
+    .close p {
+      max-width: 290px;
+      margin: auto;
+    }
+    .close p a:last-child {
+      display: block;
+      margin-top: 12px;
+    }
+  }
+  @media (max-width: 370px) {
+    .signoff p {
+      font-size: 26px;
+    }
+  }
+</style>

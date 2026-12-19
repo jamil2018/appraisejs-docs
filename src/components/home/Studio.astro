@@ -1,0 +1,226 @@
+---
+const options = [
+  ["None", "Review evidence v1"],
+  ["Passing result", "Failed result", "Evidence unavailable"],
+];
+---
+
+<svg viewBox="0 0 420 332">
+  {
+    [700, 3600, 750, 1550].map((duration, i) => (
+      <g data-frame={duration}>
+        {i !== 3 && (
+          <text x="18" y="29" fill="#ccc">
+            Template draft
+          </text>
+        )}
+        <text x="18" y={i === 3 ? 46 : 59} font-size="23" font-weight="500">
+          Acme checkout
+        </text>
+        <path d="M18 76H402" stroke="#39393b" />
+        <g transform={i === 3 ? "translate(0 -92)" : undefined}>
+          <path
+            d={i === 3 ? "M34 170V196" : "M34 102V196"}
+            stroke="#414144"
+            stroke-width="2"
+          />
+          {["Run", "Results", "After results"].map(
+            (name, j) =>
+              (i !== 3 || j === 2) && (
+                <g fill={j === 2 ? "white" : "#ccc"}>
+                  <circle
+                    cx="34"
+                    cy={102 + j * 45}
+                    r="5"
+                    fill={j === 2 ? "#66afff" : "#ccc"}
+                  />
+                  <text
+                    x="53"
+                    y={108 + j * 45}
+                    font-size="17"
+                    font-weight="500"
+                  >
+                    {name}
+                  </text>
+                </g>
+              ),
+          )}
+          {i >= 2 && (
+            <g>
+              <rect
+                x="50"
+                y="201"
+                width="168"
+                height="28"
+                rx="7"
+                fill="#162a41"
+              />
+              <text x="59" y="221" fill="#66afff">
+                Review evidence v1
+              </text>
+            </g>
+          )}
+          <>
+            <rect
+              x="269"
+              y="174"
+              width="133"
+              height="36"
+              rx="7"
+              class="field"
+            />
+            <text x="335" y="198" text-anchor="middle">
+              {i >= 2 ? "Inspect stage" : "Add stage"}
+            </text>
+          </>
+          <>
+            <rect x="18" y="251" width="146" height="36" rx="7" />
+            <text
+              x="91"
+              y="275"
+              text-anchor="middle"
+              fill="#141414"
+              font-weight="500"
+            >
+              Preview flow
+            </text>
+          </>
+          <text x="187" y="275" fill="#ccc">
+            Discard draft
+          </text>
+        </g>
+        {i === 1 && (
+          <>
+            <rect width="420" height="332" fill="#0009" />
+            <g data-slide>
+              <rect
+                x="54"
+                width="392"
+                height="332"
+                rx="12"
+                fill="#202022"
+                stroke="#39393b"
+              />
+              <text x="74" y="36" font-size="21">
+                After results
+              </text>
+              <text x="377" y="36" font-size="23">
+                ×
+              </text>
+              {["Published stage version", "Preview fixture"].map(
+                (label, k) => (
+                  <g data-at={k ? 1010 : 0}>
+                    <text x="74" y={76 + 80 * k} fill="#ccc">
+                      {label}
+                    </text>
+                    <rect
+                      x="74"
+                      y={87 + 80 * k}
+                      width="328"
+                      height="40"
+                      rx="7"
+                      class="field"
+                    />
+                    <text x="375" y={113 + 80 * k}>
+                      ⌄
+                    </text>
+                    <text x="88" y={113 + 80 * k} data-until={k ? 2420 : 980}>
+                      {options[k][0]}
+                    </text>
+                    <text x="88" y={113 + 80 * k} data-at={k ? 2420 : 980}>
+                      {options[k][1]}
+                    </text>
+                  </g>
+                ),
+              )}
+              {[false, true].map((failed) => (
+                <g
+                  data-at={failed ? 2460 : 1120}
+                  data-until={failed ? undefined : 2420}
+                >
+                  <rect
+                    x="74"
+                    y="222"
+                    width="328"
+                    height="84"
+                    rx="10"
+                    fill={failed ? "#34281e" : "#152f27"}
+                  />
+                  <text
+                    x="90"
+                    y="253"
+                    font-size="18"
+                    fill={failed ? "#ffcb83" : "#89e4b4"}
+                  >
+                    {failed ? "Ⅱ　Decision · Hold" : "✓　Decision · Allow"}
+                  </text>
+                  <text x="90" y="284">
+                    {failed
+                      ? "The recorded test failed."
+                      : "The recorded test passed."}
+                  </text>
+                </g>
+              ))}
+              {options.map((labels, k) => (
+                <g data-at={k ? 1810 : 410} data-until={k ? 2420 : 980}>
+                  <rect
+                    x="74"
+                    y={129 + k * 79}
+                    width="328"
+                    height={labels.length * 36 + 8}
+                    rx="8"
+                    class="field"
+                  />
+                  <rect
+                    x="80"
+                    y={169 + k * 79}
+                    width="316"
+                    height="34"
+                    rx="6"
+                    fill="#214e80"
+                  />
+                  {labels.map((name, j) => (
+                    <text x="88" y={157 + k * 79 + j * 36} fill="white">
+                      {name}
+                    </text>
+                  ))}
+                </g>
+              ))}
+            </g>
+          </>
+        )}
+        {i === 3 && (
+          <g data-at="100">
+            <rect
+              x="18"
+              y="211"
+              width="384"
+              height="104"
+              rx="11"
+              fill="#1e232a"
+              stroke="#354356"
+            />
+            <text x="34" y="241" font-size="18">
+              Changes from Standard
+            </text>
+            <text x="34" y="269" font-size="15" fill="#ccc">
+              After results
+            </text>
+            <text x="34" y="295" font-size="17" fill="#66afff">
+              None → Review evidence v1
+            </text>
+            <text x="364" y="296" fill="#89e4b4">
+              ✓
+            </text>
+          </g>
+        )}
+      </g>
+    ))
+  }
+</svg>
+<style>
+  .field {
+    fill: #29292b;
+    stroke: #555;
+  }
+</style>

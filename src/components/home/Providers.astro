@@ -1,0 +1,143 @@
+---
+import claude from "@lobehub/icons-static-svg/icons/claude-color.svg?raw";
+import openai from "@lobehub/icons-static-svg/icons/openai.svg?raw";
+import grok from "@lobehub/icons-static-svg/icons/grok.svg?raw";
+
+// SVG images do not inherit currentColor from the surrounding page.
+const iconSource = (svg: string) =>
+  "data:image/svg+xml," +
+  encodeURIComponent(svg.replaceAll("currentColor", "white"));
+
+const providers = [
+  { name: "Claude", icon: claude, x: 86, y: 149, anchor: 168 },
+  { name: "Codex", icon: openai, x: 240, y: 83, anchor: 240 },
+  { name: "Grok", icon: grok, x: 394, y: 161, anchor: 312 },
+];
+---
+
+<section class="spread">
+  <div id="subscriptions" class="providers">
+    <div>
+      <h2>Bring your own <em>subscription.</em></h2>
+      <p>
+        Use your existing Claude, Codex or Grok subscription with AppraiseJS
+        1.0. You pay your provider directly. AppraiseJS doesn’t sell
+        subscriptions.
+      </p>
+    </div>
+    <svg viewBox="0 0 480 420" aria-hidden="true">
+      <defs
+        ><radialGradient id="glass" cx="38%" cy="24%" r="78%"
+          ><stop stop-color="#37393d"></stop><stop
+            offset=".85"
+            stop-color="#1c1d20"></stop><stop offset="1" stop-color="#303338"
+          ></stop></radialGradient
+        ></defs
+      >
+
+      {
+        providers.map(({ name, icon, x, y, anchor }, i) => (
+          <g
+            class="balloon"
+            style={`--delay:-${i}s;transform-origin:${anchor}px 322px`}
+          >
+            <path
+              d={`M${x} ${y + 65} Q${x + (i === 0 ? 19 : -20)} 260 ${anchor} 322`}
+              fill="none"
+              stroke="#929aa5"
+              stroke-width="1.5"
+            />
+            <circle cx={x} cy={y} r="65" stroke="#777d84" fill="url(#glass)" />
+            <path
+              d={`M${x - 48} ${y - 32} q12 -19 35 -24`}
+              stroke="#ffffff30"
+              stroke-width="3"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <circle cx={x} cy={y + 65} r="4" fill="#25282d" stroke="#b2b8bf" />
+            <image
+              href={iconSource(icon)}
+              x={x - 24}
+              y={y - 38}
+              width="48"
+              height="48"
+            />
+            <text x={x} y={y + 38} font-size="16">
+              {name}
+            </text>
+          </g>
+        ))
+      }
+      <path
+        d="M132 322H348L338 382Q336 396 322 396H158Q144 396 142 382Z"
+        fill="url(#glass)"
+        stroke="#777d84"></path>
+      <rect
+        x="124"
+        y="316"
+        width="232"
+        height="12"
+        rx="6"
+        fill="#33363a"
+        stroke="#777d84"></rect>
+      {
+        providers.map(({ anchor }) => (
+          <circle cx={anchor} cy="322" r="4" fill="#66afff" stroke="#17202c" />
+        ))
+      }
+      <g
+        transform="translate(151 334) scale(.422)"
+        stroke="white"
+        stroke-linecap="round"
+        fill="none"
+      >
+        <path d="M14 64H62" stroke-width="4.5"></path>
+        <circle cx="16" cy="64" r="8" fill="white"></circle>
+        <circle cx="42" cy="64" r="10" fill="white"></circle>
+        <circle cx="88" cy="64" r="26" stroke-width="7"></circle>
+        <path d="M76 66L85 76L102 54" stroke-width="6.5" stroke-linejoin="round"
+        ></path>
+      </g>
+      <text x="267" y="369" letter-spacing="-1">AppraiseJS</text>
+    </svg>
+  </div>
+</section>
+<style>
+  svg {
+    display: block;
+    width: min(100%, 480px);
+    margin: auto;
+    fill: white;
+    text-anchor: middle;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .balloon {
+      animation: sway 3.6s ease-in-out var(--delay) infinite alternate;
+    }
+    .balloon:nth-of-type(2) {
+      animation-duration: 4.2s;
+      animation-delay: -3s;
+    }
+    .balloon:nth-of-type(3) {
+      animation-duration: 3.2s;
+      animation-delay: -1s;
+    }
+    @keyframes sway {
+      from {
+        transform: rotate(-4deg) scale(0.97);
+      }
+      to {
+        transform: rotate(4deg) scale(1.03);
+      }
+    }
+  }
+  @media (max-width: 850px) {
+    svg {
+      margin-top: 32px;
+    }
+  }
+</style>

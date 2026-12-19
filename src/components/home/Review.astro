@@ -1,0 +1,266 @@
+---
+const details = [
+  ["Repository", "acme/checkout"],
+  ["Workflow", "Appraise Playwright"],
+  ["Configured branch", "main"],
+];
+---
+
+<svg viewBox="0 0 460 400">
+  {
+    [
+      "GitHub pull request",
+      "#18   Fix the checkout receipt",
+      "Appraise Playwright",
+      "GitHub Actions status",
+    ].map((title, i) => (
+      <g data-frame={[2500, 5700, 3600, 6200][i]}>
+        <text x="20" y="31">
+          {i < 2
+            ? "Acme  /  Changes"
+            : i === 2
+              ? "GitHub  /  Actions"
+              : "Acme  /  Test Runs"}
+        </text>
+        <text x="440" y="31" text-anchor="end" font-size="15">
+          {i === 2 ? "Maintainer" : "AppraiseJS"}
+        </text>
+        <path d="M20 47H440" stroke="#39393b" />
+        <text x="20" y="86" font-size="24" font-weight="500">
+          {title}
+        </text>
+        {i === 0 && (
+          <>
+            <rect
+              class="error"
+              x="20"
+              y="110"
+              width="420"
+              height="121"
+              rx="12"
+            />
+            <text x="38" y="144" class="red" font-size="18" font-weight="500">
+              ×　Receipt check failed
+            </text>
+            <text x="38" y="181">
+              Expected
+            </text>
+            <text x="151" y="181" font-size="17">
+              Order #1042
+            </text>
+            <text x="38" y="211">
+              Received
+            </text>
+            <text x="151" y="211" class="red" font-size="17">
+              Order #1047
+            </text>
+            <text x="20" y="274">
+              Pull request number
+            </text>
+            <rect class="field" x="20" y="289" width="205" height="42" rx="7" />
+            <text x="35" y="316" font-size="19" data-at="1100">
+              1
+            </text>
+            <text x="44" y="316" font-size="19" data-at="1450">
+              8
+            </text>
+            <rect x="235" y="289" width="205" height="42" rx="7" />
+            <text
+              x="337"
+              y="316"
+              text-anchor="middle"
+              fill="#141414"
+              font-weight="500"
+            >
+              Open pull request
+            </text>
+          </>
+        )}
+        {i === 1 && (
+          <>
+            <text x="20" y="116" class="muted">
+              acme / checkout　 ·　 Open
+            </text>
+            <rect
+              class="panel"
+              x="20"
+              y="139"
+              width="420"
+              height="49"
+              rx="10"
+            />
+            <text x="35" y="170" font-size="17">
+              ⌄　src/receipt.ts
+            </text>
+            <text x="365" y="170" class="green">
+              +1
+            </text>
+            <text x="401" y="170" class="red">
+              −1
+            </text>
+            <g data-at="1100" font-family="Menlo, monospace">
+              <rect class="panel" x="20" y="184" width="420" height="117" />
+              <text x="35" y="213" class="muted">
+                @@ -41 +41 @@
+              </text>
+              <rect x="21" y="225" width="418" height="34" fill="#3a2026" />
+              <text x="34" y="248" class="red">
+                41　−　showReceipt(lastOrder.id)
+              </text>
+              <g data-at="1680">
+                <rect
+                  x="21"
+                  y="260"
+                  width="418"
+                  height="34"
+                  fill="#14352b"
+                  stroke="#66afff"
+                />
+                <text x="34" y="283" class="green">
+                  41　+　showReceipt(order.id)
+                </text>
+              </g>
+            </g>
+            <g data-at="2740">
+              <text x="21" y="328" class="muted">
+                Line feedback · 41
+              </text>
+              <text x="440" y="328" class="blue" text-anchor="end">
+                Local draft
+              </text>
+              <rect
+                class="field"
+                x="20"
+                y="338"
+                width="420"
+                height="43"
+                rx="7"
+              />
+              <text
+                data-at="3000"
+                data-type="1800"
+                x="33"
+                y="365"
+                font-size="17"
+              >
+                Uses the current order. Keep the test.
+              </text>
+            </g>
+          </>
+        )}
+        {i === 2 && (
+          <>
+            <text x="20" y="119" class="muted">
+              acme / checkout　 ·　 After merge
+            </text>
+            <path d="M20 138H440" stroke="#39393b" />
+            <g data-at="670">
+              <rect
+                class="panel"
+                x="20"
+                y="153"
+                width="420"
+                height="208"
+                rx="12"
+              />
+              <text x="38" y="198" font-size="19">
+                Run workflow
+              </text>
+              <text x="38" y="233" class="muted">
+                Use workflow from
+              </text>
+              <rect
+                x="38"
+                y="246"
+                width="380"
+                height="39"
+                rx="7"
+                class="field"
+              />
+              <text x="385" y="272">
+                ⌄
+              </text>
+              <text x="52" y="272">
+                Branch: main
+              </text>
+              <rect
+                x="38"
+                y="300"
+                width="159"
+                height="42"
+                rx="7"
+                fill="#247738"
+              />
+              <text x="58" y="327">
+                Run workflow
+              </text>
+              <text x="216" y="327" data-at="2650" class="green">
+                ✓　Run #286 queued
+              </text>
+            </g>
+          </>
+        )}
+        {i === 3 && (
+          <>
+            {details.map(([key, value], index) => (
+              <g>
+                <text class="muted" x="20" y={126 + 30 * index}>
+                  {key}
+                </text>
+                <text x="209" y={126 + 30 * index} font-size="17">
+                  {value}
+                </text>
+              </g>
+            ))}
+            <path d="M20 207H440" stroke="#39393b" />
+            <text x="20" y="239" font-size="17">
+              Run 286 · Attempt 1
+            </text>
+            <text class="blue" x="20" y="271" data-until="2800">
+              ◌　In progress
+            </text>
+            <text class="blue" x="20" y="271" data-at="2800" data-until="3440">
+              ◌　Checking attempt…
+            </text>
+            <text x="20" y="271" font-size="19" data-at="3440" class="green">
+              ✓　Success
+            </text>
+            <rect x="20" y="295" width="203" height="42" rx="7" class="field" />
+            <text x="38" y="322">
+              Recheck this attempt
+            </text>
+            <text x="20" y="368" class="blue">
+              Open exact attempt on GitHub ↗
+            </text>
+          </>
+        )}
+      </g>
+    ))
+  }
+</svg>
+<style>
+  .error {
+    fill: #2a2022;
+    stroke: #704648;
+  }
+  .red {
+    fill: #ffa6a0;
+  }
+  .field {
+    fill: #29292b;
+    stroke: #555;
+  }
+  .panel {
+    fill: #202022;
+    stroke: #39393b;
+  }
+  .green {
+    fill: #89e4b4;
+  }
+  .blue {
+    fill: #66afff;
+  }
+  .muted {
+    fill: #ccc;
+  }
+</style>
