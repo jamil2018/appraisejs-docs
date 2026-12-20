@@ -16,6 +16,59 @@
   );
   revealObserver.observe(demo);
 
+  // Highlight the untyped range so wrapping and accessible text stay intact.
+  if (!reduce.matches && CSS.highlights && window.Highlight) {
+    const heading = document.querySelector(".product-intro h2");
+    const parts = [...heading.querySelectorAll("span")].map(
+      (el) => el.firstChild,
+    );
+    const pending = document.createRange();
+    pending.selectNodeContents(heading);
+    CSS.highlights.set("intro-pending", new Highlight(pending));
+    const caret = document.createElement("i");
+    caret.className = "intro-caret";
+    caret.setAttribute("aria-hidden", "true");
+    let frame;
+    function finishIntro() {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      CSS.highlights.delete("intro-pending");
+      caret.remove();
+      reduce.removeEventListener("change", finishIntro);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.2) return;
+        observer.disconnect();
+        let start;
+        heading.append(caret);
+        function typeIntro(now) {
+          start ??= now;
+          let offset = Math.floor((now - start) / 23);
+          for (const part of parts) {
+            if (offset < part.length) {
+              pending.setStart(part, offset);
+              const next = pending.getClientRects()[0];
+              const box = heading.getBoundingClientRect();
+              if (next) {
+                caret.style.left = next.left - box.left + "px";
+                caret.style.top = next.top + next.height / 2 - box.top + "px";
+              }
+              frame = requestAnimationFrame(typeIntro);
+              return;
+            }
+            offset -= part.length;
+          }
+          finishIntro();
+        }
+        frame = requestAnimationFrame(typeIntro);
+      },
+      { threshold: 0.2 },
+    );
+    reduce.addEventListener("change", finishIntro);
+    observer.observe(heading);
+  }
+
   // Preserve the complete, accessible heading and its final line widths.
   canvas.hidden = false;
   let cancel;
