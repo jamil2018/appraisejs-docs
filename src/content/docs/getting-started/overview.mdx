@@ -8,19 +8,23 @@ import WalkthroughLink from "../../../components/WalkthroughLink.astro";
 
 AppraiseJS is an open source operating system for quality engineering.
 
-Agents can write code and tests faster than we can review them. **Would you stand behind a test that didn’t check the requirement?**
+A coding agent can build a feature and write its tests in one pass. If it misunderstands what you promised users, the feature and the tests can agree with each other and still be wrong.
 
-Ask **Chat** what’s covered. Use a **Journey** to agree on what to test, choose what runs and keep the evidence for the next change.
+Writing another test is easy. **Would you stand behind a passing test if you couldn’t say what it proved?**
+
+We built AppraiseJS so your team can agree on what users should be able to do, then review exactly how a test will check it. Before you ship, you can compare that requirement with the steps that ran and see what passed, what failed and what’s still unverified.
+
+The next time the code changes, that evidence helps you decide what to test again.
 
 <WalkthroughLink />
 
 ## How the workspace fits together
 
-A [project](/getting-started/onboarding/) keeps your requirements, conversations, tests and results in one workspace. The environment tells the browser which site to visit. When you open a report, you can check exactly where the test ran.
-
 “Which tests cover this feature, and what happened the last time they ran?”
 
-[Chat](/getting-started/chat/) helps you find the relevant tests and reports without hunting through separate screens. Local commands can look up saved records. For a question in your own words, connect a supported provider.
+The answer depends on which app you’re testing and where it ran. A [project](/getting-started/onboarding/) keeps the app’s requirements, conversations, tests and results together. Each run records the environment so you can tell which site the browser visited.
+
+You can ask that question in [Chat](/getting-started/chat/) with a supported provider and follow the answer to the relevant tests and reports. For a quick lookup, local commands can find saved records without a provider.
 
 If a saved test already checks the behavior you care about, you can run it again. If you know the exact steps, you can write them yourself.
 
