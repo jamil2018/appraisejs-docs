@@ -26,7 +26,7 @@ Wait for an element to become attached, detached, visible, or hidden
 `When the user waits for the {string} element state to be {string}`
 
 - `elementName` (locator) e.g. `"example-locator"`
-- `state` (string) e.g. `"example"`
+- `state` (string) e.g. `"visible"`
 
 Definition `browser.synchronization.wait.for.element.state@1`
 
@@ -58,7 +58,7 @@ Wait for load, domcontentloaded, or networkidle page state
 
 `When the user waits for page load state {string}`
 
-- `state` (string) e.g. `"example"`
+- `state` (string) e.g. `"domcontentloaded"`
 
 Definition `browser.synchronization.wait.for.load.state@1`
 
@@ -88,8 +88,8 @@ Wait for an HTTP response whose URL contains text and status equals the expected
 
 `When the user waits for a response url containing {string} with status {int}`
 
-- `urlPart` (string) e.g. `"example"`
-- `status` (number) e.g. `1`
+- `urlPart` (string) e.g. `"/books"`
+- `status` (number) e.g. `200`
 
 Definition `browser.synchronization.wait.for.response@1`
 
@@ -131,7 +131,7 @@ Wait for the current URL path to match a route
 
 `When the user waits for the route {string} to be loaded`
 
-- `route` (string) e.g. `"example"`
+- `route` (string) e.g. `"/books"`
 
 Definition `browser.wait.wait.for.url.route@1`
 

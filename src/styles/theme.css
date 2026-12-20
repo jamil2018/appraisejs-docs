@@ -1,5 +1,5 @@
 :root {
-  /* Shared navbar design tokens (landing + docs) */
+  /* AppraiseJS 1.0 docs. Core primary and focus colors use the HSL format expected by Starlight here. */
   --navbar-glass-bg: hsl(var(--background) / 0.72);
   --navbar-border: 1px solid hsl(var(--border) / 0.65);
   --navbar-radius: var(--radius);
@@ -10,32 +10,54 @@
   --doc-measure: 72ch;
   --doc-measure-wide: 86ch;
 
-  --background: 220 4% 8%;
-  --foreground: 210 40% 98%;
+  --background: 0 0% 7.84%;
+  --foreground: 0 0% 83.14%;
 
-  --card: 220 4% 9%;
+  --card: 0 0% 11%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 220 4% 9%;
+  --popover: 0 0% 11%;
   --popover-foreground: 210 40% 98%;
 
-  --primary: 211 95% 72%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 211.96 94.85% 61.96%; /* #4298fa */
+  --primary-foreground: var(--background);
 
-  --secondary: 220 5% 18%;
+  --secondary: 0 0% 18.43%;
   --secondary-foreground: 210 40% 98%;
 
   --muted: 220 5% 18%;
-  --muted-foreground: 215 20.2% 65.1%;
+  --muted-foreground: 0 0% 66.67%;
 
-  --accent: 211 95% 76%;
-  --accent-foreground: 160 50% 12%;
+  --accent: 211.05 100% 71.96%;
+  --accent-foreground: var(--foreground);
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
 
   --border: 220 5% 18%;
-  --ring: 211 95% 72%;
+  --ring: 211.27 100% 72.16%; /* #71b5ff */
+  --chapter-accent: #70b5ff;
+  --chapter-selected: #96ccff;
+  --chapter-tint: #163f7a;
 
   --radius: 0.75rem;
+}
+
+:root[data-theme="light"] {
+  --background: 0 0% 100%;
+  --foreground: 217.14 30.43% 13.53%;
+  --muted-foreground: 216.43 17.07% 32.16%;
+  --card: 0 0% 100%;
+  --popover: 220 100% 99.41%;
+  --secondary: 216 15% 96%;
+  --muted: 220 14% 93%;
+  --border: 213.6 35.21% 86.08%;
+  --primary: 215.14 90.05% 39.41%; /* #0a55bf */
+  --accent: 216.89 76.3% 41.37%;
+  --ring: 216.26 83.49% 42.75%; /* #125ac8 */
+  --chapter-accent: #1957ba;
+  --chapter-selected: #08479b;
+  --chapter-tint: #dae9ff;
+  --doc-surface: 215 22% 98%;
+  --doc-surface-strong: 218 18% 95%;
 }

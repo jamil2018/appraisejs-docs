@@ -5,6 +5,8 @@ description: "Limit scope by suite or tag and follow execution in the run cockpi
 
 import AppScreen from "../../../components/AppScreen.astro";
 
+For an independent run you need at least one runnable test. If you only have a draft, [follow the recorded run](/getting-started/running-tests/). To keep results attached to an approved Journey, [authorize the run inside that Journey](/getting-started/finish-journey/#give-permission-to-run).
+
 Use **Dashboard → All project runs** for the entire project, or expand a module and choose **Runs** to focus on its tests.
 
 ## Select the scope
@@ -17,7 +19,7 @@ Choose **Create run**. **By Tags** finds cases across suites. **By Test Suites**
 
 Enter a unique name, choose the environment and browser, and set the worker count. Start with one worker when debugging so cases run serially. Increase it only when tests can use independent data.
 
-Choose **Start**. Open **Run cockpit** to compare reported steps with the expected sequence. A pending or skipped step leaves its behavior unverified.
+Confirm the target and selection before choosing **Start**. Open **Run cockpit** to compare reported steps with the expected sequence. A pending or skipped step leaves its behavior unverified.
 
 ## Inspect the logs
 

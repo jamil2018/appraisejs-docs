@@ -1,0 +1,33 @@
+---
+title: "Register your app"
+description: "Choose a local or remote site, check its environment and find your way around AppraiseJS."
+---
+
+After [installation](/getting-started/installation/), open [AppraiseJS](http://127.0.0.1:3000/). **Register project** asks which website you want to test. A project holds that site’s settings, tests and run history.
+
+If you don’t have a website handy, [start the Quick start sample](/getting-started/quick-start/) and register it there. You only need one project to follow the guide.
+
+## Choose an app type
+
+Use a site you have permission to test. If a project is already open, choose the plus beside the project selector to add another.
+
+- **Local app** works for a development server on this computer. Enter a project name and the address where your site is running. You can leave the address blank and add it before testing.
+- **Remote app** works for a hosted site such as a staging deployment. Enter its address in **Remote app URL**. Give the project a name you’ll recognize in the selector.
+
+Leave **Playwright** selected and choose **Register project**. Playwright controls the browser during a test.
+
+## Check the environment
+
+A project can have several **environments**. Each supplies a base address so the same test can visit different deployments. A step that opens `/` goes to the home page of the selected environment.
+
+Open [**Settings → Manage environments**](/run-and-analyze/settings/#check-a-target). Check the address against the site you opened in your browser. If the list is empty, choose **New environment** and add the address. Use your site’s address here, even when AppraiseJS and your site run on the same computer.
+
+## Find your way around
+
+Registration can open **New journey**. Check the selected project before you begin.
+
+- **Chats → New journey** opens a guided preview for reviewing requirements and scenarios. [Connect a provider](/getting-started/chat/#connect-a-provider) before writing your brief. Starting a Journey allows exploration. Running the tests requires separate permission.
+- **Chats → New chat** lets you [look up tests and results](/getting-started/chat/) without a provider. Try `/scenarios` to count saved scenarios. A new project can have zero.
+- **Workspace** opens from the stacked layers icon in the left rail. Here you can organize scenarios into suites, inspect saved requirements in **Project knowledge**, or [draft a test manually](/build-tests/test-cases/).
+
+[Plan a Journey with the sample site](/getting-started/journey/) or [return to the guides](/guides/).

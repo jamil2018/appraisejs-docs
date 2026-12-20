@@ -1,6 +1,6 @@
 ---
 title: "Test cases"
-description: "Create a runnable scenario, inspect its steps and check suite membership."
+description: "Save a draft, inspect a scenario and check suite membership before running a test."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
@@ -9,7 +9,9 @@ A test case is a saved scenario. Each step performs an action or checks an expec
 
 ## Choose a starting point
 
-In **Dashboard**, select **Create scenario** for the manual editor. Enter the title and description, select a suite and choose **Continue**. For a rough idea, use **New scenario** inside a module and **Save draft**. Drafts stay out of runs.
+In a new project, open a [test suite](/build-tests/test-suites/) and choose **New scenario → Save draft**. The [draft guide](/getting-started/creating-tests/#save-a-draft-in-a-new-project) covers naming the scenario and adding steps. Drafts stay out of runs.
+
+**Dashboard → Create scenario** opens the manual editor. On the documented build, the final save in a fresh project fails with a [publishing error](/getting-started/troubleshooting/#publishing-error-on-the-first-test-case). If you already have a runnable case, open it under **Test scenarios** to review or edit its steps.
 
 ### Select across suites
 
@@ -19,7 +21,7 @@ Create a [tag](/build-tests/tags/) such as `@smoke` and attach it under **Filter
 
 ## Edit the flow
 
-Use **Graph** to follow connections or **Linear** to inspect order. Add a published definition with the plus control, fill its inputs and choose **Save step**. Choose **Save** for the case itself.
+Use **Graph** to follow connections or **Linear** to inspect order. Use the plus control to add a [published step](/build-tests/template-steps/). Select a [locator](/build-tests/locators/) for an element check, fill the remaining inputs and choose **Save step**. Choose **Save draft** for a draft or **Save** for an existing case.
 
 <AppScreen name="case" />
 

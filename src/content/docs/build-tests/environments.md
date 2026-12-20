@@ -3,7 +3,7 @@ title: "Environments"
 description: "Run one scenario against different base URLs."
 ---
 
-The bookstore scenario opens `/`. Its environment determines which home page the browser visits.
+An environment gives a project a base URL. When a test opens `/`, the browser visits the home page at that address.
 
 ## Add a destination
 
@@ -11,7 +11,7 @@ The bookstore scenario opens `/`. Its environment determines which home page the
 2. Choose **New environment**. Give it a recognizable name such as `Local` and enter the site’s full base URL, including the protocol and port.
 3. Choose **Save**. Open the address from the list and check that you reached the expected site.
 
-For Northstar Books, use `http://127.0.0.1:4173`. If registration already created **Local**, [check its address](/run-and-analyze/settings/) before adding another entry.
+For the [sample bookstore](/getting-started/quick-start/), use `http://127.0.0.1:4173`. If registration already created **Local**, [check its address](/run-and-analyze/settings/) before adding another entry.
 
 ## Switch targets
 

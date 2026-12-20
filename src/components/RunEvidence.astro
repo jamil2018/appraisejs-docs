@@ -1,0 +1,17 @@
+---
+import RunComparison from "./RunComparison.astro";
+import AppScreen from "./AppScreen.astro";
+---
+
+<RunComparison />
+<p>
+  Both pages loaded. Only the first heading contained the expected words. These
+  are two recorded manual runs on the sample site, independent of any
+  provider-guided Journey.
+</p>
+<AppScreen name="test-runs" />
+<details>
+  <summary>Inspect both runs step by step</summary>
+  <AppScreen name="steps" />
+  <AppScreen name="mismatch" />
+</details>

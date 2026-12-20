@@ -1,0 +1,106 @@
+---
+import type { chapterIcon } from "./overrides/sections";
+
+interface Props {
+  icon?: ReturnType<typeof chapterIcon>;
+}
+const { icon: Icon } = Astro.props;
+---
+
+<div class="chapter-art print:hidden" aria-hidden="true" data-pagefind-ignore>
+  <svg preserveAspectRatio="xMaxYMid meet" viewBox="0 0 460 240" fill="none">
+    <defs>
+      <!-- Isometric projection of the three points on the AppraiseJS mark. -->
+      <pattern
+        id="chapter-hatch"
+        width="4"
+        height="4"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(28)"
+      >
+        <line y2="4" stroke="#196cdb" stroke-width="1.5"></line>
+      </pattern>
+      <g
+        id="chapter-plate"
+        stroke="#135abd"
+        stroke-width="1.25"
+        stroke-linejoin="round"
+      >
+        <path
+          fill="#5ba6ff"
+          d="M-85 0v9q0 4 6 7l69 35q10 5 20 0l69-35q6-3 6-7V0"></path>
+        <path fill="url(#chapter-hatch)" d="M0 43v10q4 0 10-2l69-35q6-3 6-7V0Z"
+        ></path>
+        <path
+          fill="currentColor"
+          d="M-79-6l69-35q10-5 20 0L79-6Q91 0 79 6L10 41q-10 5-20 0L-79 6Q-91 0-79-6Z"
+        ></path>
+      </g>
+      <g id="chapter-point" stroke="#1660c5" stroke-width="1.5">
+        <ellipse rx="7" ry="3.8" cy="3.5" fill="#4d9aff"></ellipse>
+        <ellipse rx="7" ry="3.8" fill="#fff"></ellipse>
+      </g>
+      <g id="chapter-pin" stroke="#4483dc"><path d="M-4 0H4M0-4V4"></path></g>
+    </defs>
+    <g stroke="#4f94ea" stroke-width=".8" opacity=".64">
+      <path d="M42 175 400-4M114 247 461 73M38 71 375 240M170-4 470 146"></path>
+      <path
+        stroke-dasharray="3 5"
+        d="M63 242 459 44M101 20 461 200M276 0v240M193 43v154M359 35v171"
+      ></path>
+    </g>
+    <use href="#chapter-pin" x="101" y="20"></use><use
+      href="#chapter-pin"
+      x="410"
+      y="99"></use>
+    <use href="#chapter-pin" x="349" y="227"></use><use
+      href="#chapter-pin"
+      x="193"
+      y="99"></use>
+    <path
+      stroke="#1963c8"
+      stroke-width="2"
+      d="m20 120 103 52 84-42m115 22 90-45-33-17 83-42"></path>
+    <use href="#chapter-point" x="64" y="142"></use>
+    <use href="#chapter-point" x="412" y="107"></use>
+    <use href="#chapter-point" x="379" y="90"></use>
+    <g transform="translate(123 170) scale(.37)" color="#e9f4ff">
+      <use href="#chapter-plate"></use>
+      <path
+        d="M-41 0-11-15M-24 8 6-7M-7 16 13 6"
+        stroke="#1962c8"
+        stroke-width="6"
+        stroke-linecap="round"></path>
+    </g>
+    <g transform="translate(275 162)">
+      <use href="#chapter-plate" color="#b2d6ff"></use>
+      <use href="#chapter-plate" y="-23" color="#eff8ff"></use>
+      <path
+        stroke="#1869d2"
+        stroke-dasharray="3 3"
+        d="M-85-23v-63M85-23v-63M0 22v-61"></path>
+      <use href="#chapter-plate" y="-71" color="#f6fbff"></use>
+      {
+        Icon ? (
+          <g transform="translate(0 -71) scale(4.45 2.5) translate(-12 -12)">
+            <Icon size={24} color="#0a55bf" />
+          </g>
+        ) : (
+          <g transform="translate(0 -71) scale(1 .55)">
+            <circle r="50" fill="#0a55bf" stroke="#1251ae" stroke-width="2" />
+            <circle r="42" fill="#fff" />
+            <polyline
+              points="-23,1 -8,16 24,-19"
+              stroke="#1976ee"
+              stroke-width="12"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </g>
+        )
+      }
+    </g>
+    <path stroke="#195fc3" stroke-width="1.5" d="m154 185 53 27 32-16"></path>
+    <use href="#chapter-point" x="207" y="212"></use>
+  </svg>
+</div>

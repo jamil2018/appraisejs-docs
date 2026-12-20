@@ -1,4 +1,6 @@
 ---
+import PanelsTopLeft from "@lucide/astro/icons/panels-top-left";
+import Play from "@lucide/astro/icons/play";
 import catalog from "../../public/docs/media/getting-started/northstar/index.json";
 interface Props {
   name: keyof typeof catalog.media;
@@ -9,6 +11,7 @@ const asset = catalog.media[name];
 const { screen, route, task, alt, caption, width, height, file } = asset;
 const base = "/docs/media/getting-started/northstar/";
 const video = "poster" in asset;
+const CaptionIcon = video ? Play : PanelsTopLeft;
 ---
 
 <figure
@@ -18,31 +21,35 @@ const video = "poster" in asset;
   data-route={route}
   data-revision={catalog.revision}
 >
-  {
-    video ? (
-      <video
-        controls
-        playsinline
-        preload="none"
-        aria-label={alt}
-        aria-describedby={name + "-description"}
-        width={width}
-        height={height}
-        poster={base + asset.poster}
-        src={base + file}
-      />
-    ) : (
-      <img
-        src={base + file}
-        alt={alt}
-        width={width}
-        height={height}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-      />
-    )
-  }
+  <div class="capture">
+    <slot />
+    {
+      video ? (
+        <video
+          controls
+          playsinline
+          preload="none"
+          aria-label={alt}
+          aria-describedby={name + "-description"}
+          width={width}
+          height={height}
+          poster={base + asset.poster}
+          src={base + file}
+        />
+      ) : (
+        <img
+          src={base + file}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      )
+    }
+  </div>
   <figcaption id={video ? name + "-description" : undefined}>
+    <CaptionIcon size={15} aria-hidden="true" />
     <strong>{video ? "Video · " : ""}{screen}</strong>
     {caption}
   </figcaption>

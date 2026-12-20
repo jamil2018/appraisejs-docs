@@ -1,28 +1,31 @@
 ---
 title: "Build tests"
-description: "Find the right place to change a scenario, locator, suite or environment."
+description: "Write a browser scenario, organize related tests and reuse steps across cases."
+prev: false
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-When the bookstore changes, start with the part that changed. A new address affects the environment. A new heading affects the test.
+A [test case](/build-tests/test-cases/) describes a sequence of browser actions and the outcome you expect. Use the editor in **Workspace** to add steps, select page elements and review the order in which the browser will perform them.
 
-<AppScreen name="workspace" />
+For a new project, follow the [first test](/getting-started/quick-start/) to save a draft. The documented build blocks publishing the first runnable case in a fresh project.
 
 ## Set the scope
 
-- [Environments](/build-tests/environments/) hold addresses such as Local and Staging.
-- [Modules](/build-tests/modules/) group work by product area.
-- [Test suites](/build-tests/test-suites/) collect cases you want to run together. [Tags](/build-tests/tags/) let you select across suites.
+Check the selected project in [Settings](/run-and-analyze/settings/). An [environment](/build-tests/environments/) supplies the site address. Within the project, [modules](/build-tests/modules/) group tests by product area.
 
-## Reuse a sequence
+<AppScreen name="workspace" />
 
-Choose **Create Case Template** on the dashboard when several pages need the same steps.
-
-<AppScreen name="template-test-cases" />
+Organize cases you plan to run together into [test suites](/build-tests/test-suites/). Use [tags](/build-tests/tags/) to select cases across suites.
 
 ## Describe a behavior
 
-Find a page through its [locator group](/build-tests/locator-groups/), then [capture a locator](/build-tests/locators/) for the element you want to check. Combine published [Step Definitions](/build-tests/template-steps/) into a [test case](/build-tests/test-cases/).
+Choose a published [step definition](/build-tests/template-steps/) for each action or check. For a step that interacts with a page element, select a [locator](/build-tests/locators/). A [locator group](/build-tests/locator-groups/) keeps the elements for a page together.
 
-When several tests share a sequence, start with a [Case Template](/build-tests/template-test-cases/). For a complete example, [build the bookstore check](/getting-started/creating-tests/).
+The [step reference](/reference/#find-a-step) lists the inputs for each built-in step. To see how two steps fit together, [draft a heading check](/getting-started/creating-tests/).
+
+## Reuse a sequence
+
+When several tests share a sequence, save it as a [case template](/build-tests/template-test-cases/). Choose **Create Case Template** on the dashboard. To organize individual operations in the library, use [step categories](/build-tests/template-step-groups/).
+
+<AppScreen name="template-test-cases" />

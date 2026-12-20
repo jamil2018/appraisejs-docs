@@ -3,7 +3,7 @@ title: "Run and report records"
 description: "Distinguish the authored scenario, the case selected for a run and the result recorded in its report."
 ---
 
-The bookstore has one saved scenario and two separate results. A count of scenarios answers a different question from a count of executions.
+The [manual bookstore example](/getting-started/manual-testing/) has one saved scenario and two separate results. A count of scenarios answers a different question from a count of executions.
 
 ## Authored records
 

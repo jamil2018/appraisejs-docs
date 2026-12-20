@@ -3,7 +3,7 @@ title: "Tags"
 description: "Select a cross-section of test cases across suites."
 ---
 
-Use a tag when a run should cut across modules. For example, a smoke run might include the bookstore heading and a checkout check.
+Use a tag when a run should cut across modules. For example, a smoke run might include a bookstore’s home page heading and a checkout check.
 
 ## Create and attach a tag
 

@@ -1,0 +1,78 @@
+---
+title: "Run tests and close the Journey"
+next: false
+description: "Authorize a prepared test, verify its evidence against the requirement and review the final report."
+---
+
+import RunEvidence from "../../../components/RunEvidence.astro";
+import AppScreen from "../../../components/AppScreen.astro";
+
+Continue in the [Journey preview](/getting-started/journey/) after approving the scenario and inspecting the prepared test. The bookstore example opens a public home page and checks its main heading. A connected provider is required. The recorded comparison below comes from independent manual runs.
+
+## Give permission to run
+
+1. In the Journey chat, check **Environment** is **Local** and open **Review run permission**.
+2. Confirm the selection contains the home page check, targets port **4173** and leaves site data unchanged. If the scope has changed, review it before continuing.
+3. Choose **Allow and run these tests**. Follow progress in **Run tests**. If offered, choose **Check for results** to refresh the status.
+
+Stay in the Journey so the run stays attached to the approved requirement. **Dashboard → Create run** starts a separate, independent run.
+
+## Verify the evidence
+
+Open **Results** and expand the test. Follow the navigation step first, then the heading check. Open a finding to inspect its run. If the requirement is unverified, expand **View recorded check outcomes** when available.
+
+Look for two checks. Did the browser open the page? Did it verify the heading? If the second check was skipped, the requirement is still unverified.
+
+<RunEvidence />
+
+[Open the recorded manual report](/getting-started/viewing-reports/) to see the individual steps. Use your own Journey’s evidence for the decision below.
+
+## Review the report
+
+Compare the assistant’s report with the step evidence. A successful page load alone cannot establish that the heading was correct.
+
+<details>
+<summary>If the report or test needs correcting</summary>
+
+If the report treats a page load as proof of the heading, choose **Request report changes**, explain which check is missing and select **Request changes**.
+
+If the test targeted the wrong element, inspect any proposed correction before choosing **Approve test correction**. A corrected test needs fresh run permission. If the page itself is wrong, fix the page and verify the result again before claiming success.
+
+</details>
+
+## Close the Journey
+
+When the report is ready, review known failures and limitations. Resolve blocking items. If the evidence supports the conclusion and the review is complete, choose **Approve report and close journey**.
+
+<details>
+<summary>Review an outstanding risk</summary>
+
+If a risk remains and you’re authorized to accept it, enter a **Risk acceptance rationale**, acknowledge each listed item and choose **Accept risks and close journey**. The failed or unverified checks keep their recorded outcomes.
+
+</details>
+
+Look for **Journey closed**. Open **History** to retrace the requirement, approvals and evidence. You can now stop the sample server with **Ctrl+C**. The [recorded manual comparison](/getting-started/manual-testing/) needs no running server.
+
+## What carries forward
+
+Find the requirement revision in **Workspace → Project knowledge**. Use the saved Journey to see the decisions behind it. For an eligible check, [review the source and CI setup](/run-and-analyze/reports/#take-an-approved-check-to-ci). On the next change, [compare the affected tests with their own run history](/getting-started/chat/#decide-what-to-retest).
+
+## Reuse a Journey setup
+
+<details>
+<summary>Set up a reusable Journey in Studio</summary>
+
+**Studio** is optional and in preview. Use **Start from Standard** to customize reusable stages for this project. Publish a stage version, then review and apply it in the Journey that needs it.
+
+<AppScreen name="studio" />
+
+</details>
+
+## Resume after an interruption
+
+<details>
+<summary>Recover interrupted work</summary>
+
+Reopen the same Journey. Read the blocker and reconnect the original account if prompted. **Refresh and continue** can recheck an interrupted plan when offered. Check saved messages before resending. If an action may already have happened, confirm its effect on the site first.
+
+</details>

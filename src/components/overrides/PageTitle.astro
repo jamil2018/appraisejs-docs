@@ -1,29 +1,63 @@
 ---
-const { entry } = Astro.locals.starlightRoute;
-const [section, slug] = Astro.url.pathname.split("/").filter(Boolean);
-const chapters = [
-  "installation",
-  "quick-start",
-  "creating-tests",
-  "running-tests",
-  "viewing-reports",
-];
-const chapter = chapters.indexOf(slug) + 1;
-const group = ["chat", "journey"].includes(slug)
-  ? "Chat and Journeys"
-  : section?.replaceAll("-", " ");
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import LinkIcon from "@lucide/astro/icons/link";
+import ChapterArt from "../ChapterArt.astro";
+import { sections } from "./sections";
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const group = sections(sidebar).find((item) => item.current);
+const opening = group && group.href === group.current?.href;
+const Icon = group?.Icon;
 ---
 
-<div class="guide-path">
-  <a href="/getting-started/overview/">Docs</a>
-  <span aria-hidden="true">/</span>
-  {group}
-  {
-    chapter > 0 && (
-      <small>
-        Part {chapter} of {chapters.length}
-      </small>
-    )
-  }
-</div>
+{
+  group && (
+    <div class:list={["guide-path", { "chapter-opening": opening }]}>
+      <a href={group.href}>
+        {opening && Icon && (
+          <Icon aria-hidden="true" size={19} stroke-width={1.8} />
+        )}
+        {group.label}
+      </a>
+      <ChevronRight aria-hidden="true" size={13} />
+      <span>{group.current?.label}</span>
+      <button
+        type="button"
+        class="copy-link print:hidden"
+        aria-label="Copy page link"
+      >
+        <>
+          <LinkIcon size={14} aria-hidden="true" />
+          <span aria-live="polite">Copy link</span>
+        </>
+      </button>
+    </div>
+  )
+}
 <h1 id="_top">{entry.data.title}</h1>
+{
+  group && (
+    <ChapterArt
+      icon={group.href === "/getting-started/overview/" ? undefined : Icon}
+    />
+  )
+}
+<script>
+  const copy = document.querySelector<HTMLButtonElement>(".copy-link");
+  let reset: number;
+  copy?.addEventListener("click", async () => {
+    const text = copy.querySelector("span")!;
+    const url = window.location.origin + window.location.pathname;
+    try {
+      await navigator.clipboard.writeText(url);
+      text.textContent = "Copied";
+      copy.setAttribute("aria-label", "Copied");
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        text.textContent = "Copy link";
+        copy.setAttribute("aria-label", "Copy page link");
+      }, 2000);
+    } catch {
+      window.prompt("Copy page link", url);
+    }
+  });
+</script>

@@ -2,7 +2,7 @@
   "branch": "appraise-1.0",
   "revision": "8bbf04adead263e818fd866fb74f6044141cdc2b",
   "project": "Northstar Books",
-  "source": "Local Chrome captures. Northstar Books uses prepared records. Northstar Books Demo was registered separately to verify fresh-project limits. No managed Journey was run.",
+  "source": "Local Chrome captures. The two recorded manual runs used a prepared project. Fresh-project captures include a separate Northstar Books Demo and an isolated Northstar Books database with a saved draft. No provider Journey or CI job was run.",
   "media": {
     "register": {
       "screen": "Register project",
@@ -28,7 +28,7 @@
       "route": "/quality-journeys/new",
       "task": "preview",
       "alt": "Northstar Books selected below a Journey composer that asks for a provider connection.",
-      "caption": "The stacked layers icon in the left rail opens Workspace.",
+      "caption": "The project is selected. Connect a provider before starting the Journey.",
       "width": 1920,
       "height": 1200,
       "file": "journey.webp",
@@ -66,7 +66,7 @@
       "route": "/dashboard",
       "task": "setup",
       "alt": "Catalog expanded with Test suites, Test scenarios, Locators, Runs and Reports.",
-      "caption": "The plus beside Modules creates a product area. The plus beside the project is a different control.",
+      "caption": "Select a project at the top left. Expand a module to find its tests, runs and reports, or use the Dashboard for the whole project.",
       "width": 1920,
       "height": 1200,
       "file": "workspace.webp",
@@ -77,7 +77,9 @@
         "workspace"
       ],
       "usedOn": [
-        "/build-tests/"
+        "/build-tests/",
+        "/getting-started/manual-testing/",
+        "/getting-started/overview/"
       ]
     },
     "dashboard": {
@@ -213,7 +215,8 @@
         "scenario flow"
       ],
       "usedOn": [
-        "/getting-started/creating-tests/"
+        "/getting-started/creating-tests/",
+        "/getting-started/manual-testing/"
       ]
     },
     "graph": {
@@ -271,6 +274,7 @@
         "create run"
       ],
       "usedOn": [
+        "/getting-started/manual-testing/",
         "/getting-started/running-tests/"
       ]
     },
@@ -333,7 +337,10 @@
         "passed"
       ],
       "usedOn": [
-        "/getting-started/overview/"
+        "/getting-started/finish-journey/",
+        "/getting-started/manual-testing/",
+        "/getting-started/running-tests/",
+        "/getting-started/viewing-reports/"
       ]
     },
     "report": {
@@ -354,6 +361,7 @@
         "passed"
       ],
       "usedOn": [
+        "/getting-started/manual-testing/",
         "/getting-started/viewing-reports/"
       ]
     },
@@ -417,7 +425,9 @@
         "failed"
       ],
       "usedOn": [
-        "/getting-started/overview/",
+        "/getting-started/finish-journey/",
+        "/getting-started/manual-testing/",
+        "/getting-started/northstar/",
         "/getting-started/viewing-reports/",
         "/run-and-analyze/reports/"
       ]
@@ -552,7 +562,7 @@
         "journey configuration studio"
       ],
       "usedOn": [
-        "/getting-started/journey/"
+        "/getting-started/finish-journey/"
       ]
     },
     "knowledge": {
@@ -592,6 +602,8 @@
         "mixed"
       ],
       "usedOn": [
+        "/getting-started/finish-journey/",
+        "/getting-started/manual-testing/",
         "/getting-started/viewing-reports/"
       ]
     },
@@ -633,6 +645,7 @@
         "failed"
       ],
       "usedOn": [
+        "/getting-started/viewing-reports/",
         "/run-and-analyze/reports/"
       ]
     },
@@ -712,7 +725,48 @@
         "create new test case"
       ],
       "usedOn": [
+        "/getting-started/creating-tests/",
         "/getting-started/troubleshooting/"
+      ]
+    },
+    "saved-flow": {
+      "screen": "Saved draft",
+      "route": "/authoring/drafts/:id",
+      "task": "authoring",
+      "alt": "Visitors see New arrivals reopened with two connected steps and Draft · Not runnable above the graph.",
+      "caption": "The steps survive a reload. The suite still has zero runnable scenarios.",
+      "width": 1920,
+      "height": 1200,
+      "file": "saved-flow.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "fresh project",
+        "saved draft"
+      ],
+      "usedOn": [
+        "/getting-started/creating-tests/"
+      ]
+    },
+    "export-ci": {
+      "screen": "Export & CI",
+      "route": "/collaboration/export-ci",
+      "task": "export",
+      "alt": "Northstar Books has no approved test changes ready to export. GitHub Actions setup is unavailable.",
+      "caption": "This fresh project contains only a draft. Review the requirements shown here before setting up GitHub Actions.",
+      "width": 1920,
+      "height": 1200,
+      "file": "export-ci.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "export",
+        "fresh project",
+        "export & ci"
+      ],
+      "usedOn": [
+        "/run-and-analyze/reports/"
       ]
     }
   }

@@ -1,24 +1,25 @@
 ---
-title: "How AppraiseJS fits together"
-description: "Learn the difference between project scope, saved steps and execution evidence."
+title: "Projects, tests and runs"
+description: "Understand how a project connects the site under test, the steps you design and the evidence a run produces."
+prev: false
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Think of the bookstore as three separate decisions. Where should the test run? What must happen? What actually happened?
+A project keeps the tests for one application together with their settings and results. The distinction between a saved test and a run matters when you [review a change](/core-concepts/why-appraisejs/). A test can evolve while an earlier report still describes the version that ran.
 
 ## Where to run
 
-A project keeps its own chats, scenarios and history. An [environment](/build-tests/environments/) selects the site address. A [module](/build-tests/modules/) groups tests by product area.
+An [environment](/build-tests/environments/) gives the browser a base address. You can use the same test on a local server and a staging site by selecting a different environment.
 
 ## What to check
 
-A [scenario](/build-tests/test-cases/) contains ordered actions and checks. A [locator](/build-tests/locators/) identifies an element. A [suite](/build-tests/test-suites/) collects scenarios to run together.
+A [scenario](/build-tests/test-cases/) is a sequence of actions and checks. A [locator](/build-tests/locators/) identifies the element a step interacts with. A [suite](/build-tests/test-suites/) collects scenarios to run together within a [module](/build-tests/modules/).
 
 <AppScreen name="suites" />
 
 ## What happened
 
-Each run records its selection. Revising the heading changes future tests while the previous [report](/run-and-analyze/reports/) remains evidence of the original check.
+The [report](/run-and-analyze/reports/) records which checks ran and what the browser observed. To see how AppraiseJS preserves those details, [follow a scenario through execution](/core-concepts/architecture-overview/).
 
-For a guided example, [run the bookstore test](/getting-started/overview/). For implementation details, [follow a run through the system](/core-concepts/architecture-overview/).
+To decide where to create or maintain tests, [compare authoring workflows](/core-concepts/comparison/).

@@ -1,18 +1,26 @@
 ---
-title: "Run and analyze"
-description: "Choose a run, follow progress and locate the matching evidence."
+title: "Runs and reports"
+description: "Start a browser run, inspect the results and review eligible tests for export or CI."
+prev: false
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-At Northstar Books, the same test passed in the morning and failed after a headline change. Start with the run name and time so you can tell the results apart.
+A run executes selected tests against one environment. Its report records the results for that run, so you can review what happened even after a test changes.
+
+Use **All project runs** on the [dashboard](/run-and-analyze/dashboard/) to follow work in progress. If you already have a result, open **All project reports** and match the run name and start time.
 
 <AppScreen name="dashboard" />
 
-## Choose where to look
+<span id="choose-where-to-look"></span>
+## Running a saved test
 
-- **Before execution**, [create a run](/run-and-analyze/test-runs/) and verify the [target environment](/run-and-analyze/settings/).
-- **During execution**, open the run to inspect individual steps and logs.
-- **After execution**, [read the report](/run-and-analyze/reports/) for the selected test. Use the [dashboard](/run-and-analyze/dashboard/) for broader trends.
+[Create a run](/run-and-analyze/test-runs/) from runnable cases. Review the selection, [target address](/run-and-analyze/settings/) and browser before starting. Open the run to see which steps completed and which are still pending.
 
-To reproduce both outcomes yourself, [change the sample page](/getting-started/viewing-reports/#change-the-page).
+## Reviewing a result
+
+[Open the report](/run-and-analyze/reports/) to compare the expected and observed values at the first failed step. To see how a single change affects the outcome, [compare two recorded runs](/getting-started/manual-testing/).
+
+## Export and CI
+
+The [export guide](/run-and-analyze/reports/#take-an-approved-check-to-ci) covers reviewing generated source, exporting eligible Journey scenarios as a Playwright project and inspecting an optional GitHub Actions setup.

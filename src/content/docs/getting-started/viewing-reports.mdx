@@ -1,44 +1,57 @@
 ---
-title: "Read the report"
-description: "Compare a pass and a deliberate text failure on the same local bookstore page."
+title: "Read the recorded report"
+next: false
+description: "Compare two recorded manual runs and find the first step that failed when the home page changed."
 ---
 
+import RunEvidence from "../../../components/RunEvidence.astro";
 import AppScreen from "../../../components/AppScreen.astro";
 
-If you’re following with a draft, use the screenshots and video here as a worked example. The recorded runs used a prepared Northstar Books project.
+The [sample bookstore](/getting-started/quick-start/) promised visitors a **New arrivals** heading. These are real manual runs from a prepared project. A new draft has no run or report of its own.
 
-Look for **Storefront check** at the top of the report. The single pass is for the whole scenario. To see what the browser actually checked, find **Visitors see New arrivals** and choose **View Logs**.
+## Find the first difference
 
-<AppScreen name="report" eager />
+<RunEvidence />
+
+**Storefront check** recorded **1 passed**, **0 failed** and **0 untested**. Choose **View Logs** beside **Visitors see New arrivals** to see the two steps behind that one pass.
+
+<AppScreen name="report" />
+
+In **Storefront recheck**, navigation passed again. The text check failed because the same `h1` now read **Best sellers**. Both runs completed and produced evidence. Only the first met the requirement.
+
+<AppScreen name="review" />
+
+Check the agreed wording before revising the test. If the requirement still says **New arrivals**, report the page change. If the new heading was approved, revise the expectation and keep the original report as evidence of the earlier behavior.
 
 ## Change the page
 
-A useful test should catch a mistake. In the bookstore terminal, press **Ctrl+C** and run this version. Leave AppraiseJS running.
+This exercise is optional. If you only have a draft, you can change the heading in your browser, but the draft cannot produce a report. To finish here, stop the sample server with **Ctrl+C** and [continue to the next guides](#what-to-try-next).
+
+To try the change, stop the sample server with **Ctrl+C** in the bookstore terminal and run the replacement below. Leave AppraiseJS running.
 
 ```sh
 node -e "require('node:http').createServer((req,res)=>res.end('<h1>Best sellers</h1>')).listen(4173,'127.0.0.1')"
 ```
 
-Reload [the bookstore](http://127.0.0.1:4173/) and verify **Best sellers**. Leave the scenario unchanged.
+Reload [the bookstore](http://127.0.0.1:4173/). You should see **Best sellers** at the same address. Leave the test unchanged.
 
 ## Run the same check again
 
-Create a new run named `Storefront recheck` with the same suite, environment and browser. The video shows the selections. Choose **Start** once you’ve checked them.
+<details>
+<summary>Repeat the run with a runnable case</summary>
+
+Create a new run named `Storefront recheck`. Select **Storefront**, **Local**, one worker and **Chromium**. The clip stops just before execution. After reviewing the selection, choose **Start**. Compare both entries under **Reports**.
 
 <AppScreen name="configure" />
 
-## Find the first difference
-
-The first step still passes. The second reports that the target text did not contain “New arrivals”. This narrows the problem to the heading or its locator. A browser startup failure would have stopped the test earlier.
-
-<AppScreen name="mismatch" />
-
-Open **View Report** for the failed run. Compare it with **Storefront check** under **Reports**. Both runs finished and produced evidence. Only the first met the expectation.
-
-<AppScreen name="test-runs" />
+</details>
 
 ## Restore the bookstore
 
-Stop the sample server and restart it with [the original command](/getting-started/quick-start/#start-the-bookstore). Use a fresh run name to confirm the fix. When you’re done, stop the sample server with **Ctrl+C**.
+Stop the sample server and restart it with [the original command](/getting-started/quick-start/#start-the-bookstore). Verify that **New arrivals** is back. When finished, press **Ctrl+C**.
 
-Try [looking up the results in Chat](/getting-started/chat/) or [reviewing a new feature in a Journey](/getting-started/journey/).
+## What to try next
+
+- Follow the [Northstar Books walkthrough](/getting-started/northstar/) to see how the two results inform a release decision and what to retest after a shared change.
+- [Review the same requirement in a Journey](/getting-started/journey/) with a connected provider.
+- [Investigate a failure](/getting-started/troubleshooting/) or [review an eligible CI export](/run-and-analyze/reports/#take-an-approved-check-to-ci).

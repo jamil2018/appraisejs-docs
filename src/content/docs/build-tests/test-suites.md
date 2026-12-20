@@ -3,15 +3,15 @@ title: "Test suites"
 description: "Group cases that should run together and verify their selection."
 ---
 
-A suite answers a practical question. Which tests should run before we open the storefront?
+A suite groups test cases you want to run together. For example, a bookstore might keep its home page checks in a suite called **Storefront**.
 
 ## Create a suite
 
-Expand **Catalog → Test suites** and choose **New suite**. Name it `Storefront`, select the module if prompted and save. If you’re starting with no cases, add them later in the manual editor.
+In **Workspace**, expand a [module](/build-tests/modules/), choose **Test suites → New suite** and enter a name. Confirm the module and save. You can leave a suite empty while you [draft the first test](/getting-started/creating-tests/).
 
 ## Attach a case
 
-Open [Create scenario](/build-tests/test-cases/) from the dashboard or edit an existing case. Under **Test Suites**, select **Storefront**, continue to the flow and save. Return to the suite list to check its scenario count.
+Edit an existing [test case](/build-tests/test-cases/). Under **Test Suites**, select the suite, continue to the flow and save. Check the scenario count in the suite list. A draft does not count as a runnable case.
 
 ## Inspect the selection
 

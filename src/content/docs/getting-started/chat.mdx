@@ -1,15 +1,22 @@
 ---
-title: "Ask about a project"
-description: "Use local Chat commands to find saved tests, runs and reports. Learn when a provider receives data."
+title: "Use Chat and connect a provider"
+prev: false
+description: "Look up project records in Chat, connect an AI provider or plan a guided Journey."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Suppose you come back to Northstar Books a week later. Before writing another test, check what the project already covers.
+Chat lets you find saved tests and review recent results in the selected project. After you [register your app](/getting-started/onboarding/), open **New chat** to [list scenarios](#count-saved-scenarios) or [look up runs and reports](#look-up-results). These commands work locally without an AI account.
+
+A Journey guides you through a testing goal. [Plan a Journey](/getting-started/journey/) to agree on requirements and review proposed scenarios. Starting it permits the assistant to explore the site. You decide separately whether to [run the tests and review the results](/getting-started/finish-journey/).
+
+Journeys and provider-assisted Chat are in preview. [Connect a provider](#connect-a-provider) before writing a Journey brief.
 
 ## Count saved scenarios
 
-Open **Chats → New chat**, confirm **Northstar Books** and send `/scenarios` on its own. Choose **Open Test scenarios** to inspect the saved cases. Both bookstore runs used the same scenario, so the count stays at one.
+Open **Chats → New chat**, confirm your project and send `/scenarios` on its own. Choose **Open Test scenarios** to inspect the saved cases. An empty project should have none.
+
+The screenshots here use **Northstar Books**, a [sample bookstore](/getting-started/quick-start/) with one saved manual test of its home page. Running that test twice still counts as one scenario.
 
 <AppScreen name="chat" />
 
@@ -21,13 +28,15 @@ Bare commands work locally. When you use **Ask agent**, AppraiseJS can send your
 
 ## Connect a provider
 
+Keep credentials out of Chat. Your provider can receive recent messages and relevant project information.
+
 Open **Integrations → AI providers**. Select a provider, complete its sign-in and return to check the model list. If a window closes early, choose **Cancel sign-in** before trying again.
 
 - **ChatGPT** uses macOS Keychain or Linux Secret Service with `secret-tool`.
-- **Claude Code** requires its native CLI on macOS. Start the built app with `APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true npm run start`.
+- **Claude Code** requires its native CLI and Keychain on macOS. After building, start the app with `APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true npm run start`.
 - **Grok Build** prepares its CLI on macOS. Wait for preparation to finish before connecting.
 
-In a provider chat, try “Check the latest results for Storefront.” Compare the matching scenario with [the saved report](/run-and-analyze/reports/). Choose the provider and model separately when starting a [Journey](/getting-started/journey/).
+If no models appear, check the account and system requirements, then choose **Try again**. A successful Chat lookup alone doesn’t confirm Journey readiness. [Plan your first Journey](/getting-started/journey/) and select the provider and model again in the Journey itself.
 
 ## Find saved requirements
 
@@ -38,5 +47,9 @@ In **Workspace → Project knowledge**, search for requirements saved from Journ
 ## Decide what to retest
 
 For a registered Git repository, ask “Which tests are affected by these changes?” Expand **Suggested retests** and compare the changed lines, imported files and last tested commit for each case. The comparison uses committed history. Uncommitted edits and runtime dependencies can be missing.
+
+Imagine that a shared price formatter changed. Search ran after the edit and Checkout ran before it. Compare the recorded commit for each test with the commit that changed the formatter. A test-time estimate is weaker evidence. Confirm what was actually deployed before relying on the local checkout.
+
+In **New journey**, describe your goal and expand **Additional regression coverage** if offered. Review the shared change and both import paths, then select the affected case and choose **Include selected**. This adds it to planning. You still approve the criteria, scenario and [run permission](/getting-started/finish-journey/#give-permission-to-run) separately. Choose **Keep original scope** to leave it out.
 
 If two tests look equivalent, inspect both before archiving anything. A suggestion in Chat leaves the saved tests intact.

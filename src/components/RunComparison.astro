@@ -1,0 +1,76 @@
+---
+import { CircleCheck, CircleX } from "@lucide/astro";
+---
+
+<figure class="evidence not-content">
+  <figcaption>
+    <strong>The main heading must contain “New arrivals”</strong>
+  </figcaption>
+  <div class="outcomes">
+    <div>
+      <span>First run</span>
+      <strong>New arrivals</strong>
+      <span><CircleCheck size={17} /> Page opened</span>
+      <span><CircleCheck size={17} /> Heading passed</span>
+    </div>
+    <div>
+      <span>After the change</span>
+      <strong>Best sellers</strong>
+      <span><CircleCheck size={17} /> Page opened</span>
+      <span class="failed"><CircleX size={17} /> Heading failed</span>
+    </div>
+  </div>
+</figure>
+<style>
+  .evidence {
+    margin-block: 1.25rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.95rem;
+    overflow: hidden;
+  }
+  figcaption,
+  .outcomes > div {
+    display: grid;
+    padding: clamp(0.7rem, 1.4vw, 1rem);
+    gap: 0.3rem;
+  }
+  figcaption {
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+  }
+  .outcomes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .outcomes > div + div {
+    border-left: 1px solid var(--line);
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.89rem;
+    color: var(--quiet);
+  }
+  .outcomes strong {
+    font-size: clamp(1rem, 2vw, 1.36rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.45rem;
+  }
+  span :global(svg) {
+    color: light-dark(#087745, #68d9a4);
+    flex-shrink: 0;
+  }
+  .failed,
+  .failed :global(svg) {
+    color: light-dark(#b32422, #ff9797);
+  }
+  @media (max-width: 26rem) {
+    span {
+      font-size: 0.78rem;
+    }
+    .outcomes > div {
+      padding-inline: 0.5rem;
+    }
+  }
+</style>

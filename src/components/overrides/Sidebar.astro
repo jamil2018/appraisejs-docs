@@ -1,0 +1,47 @@
+---
+import MobileMenuFooter from "virtual:starlight/components/MobileMenuFooter";
+import SidebarPersister from "@astrojs/starlight/components/SidebarPersister.astro";
+import SidebarRestorePoint from "@astrojs/starlight/components/SidebarRestorePoint.astro";
+import SidebarSublist from "@astrojs/starlight/components/SidebarSublist.astro";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import { chapterIcon, currentLink } from "./sections";
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<SidebarPersister>
+  <ul class="top-level">
+    {
+      sidebar.map((entry) => {
+        if (entry.type === "link") {
+          return (
+            <li>
+              <a
+                href={entry.href}
+                aria-current={entry.isCurrent ? "page" : undefined}
+              >
+                {entry.label}
+              </a>
+            </li>
+          );
+        }
+        const Icon = chapterIcon(entry);
+        const active = currentLink(entry);
+        return (
+          <li>
+            <details class="doc-chapter" open={!!active || !entry.collapsed}>
+              <summary>
+                <Icon aria-hidden="true" size={18} stroke-width={1.8} />
+                {entry.label}
+                <ChevronRight class="caret" aria-hidden="true" size={15} />
+              </summary>
+              <SidebarRestorePoint />
+              <SidebarSublist sublist={entry.entries} nested />
+            </details>
+          </li>
+        );
+      })
+    }
+  </ul>
+</SidebarPersister>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>

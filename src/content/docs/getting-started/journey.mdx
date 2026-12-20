@@ -1,39 +1,101 @@
 ---
-title: "Review a Journey"
-description: "Take a feature brief through requirements, scenario design, run permission and evidence review."
+title: "Plan your first Journey"
+description: "Turn a bookstore visitor’s goal into an approved requirement and a browser scenario."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-A Journey helps you decide how to test a change. This preview requires a [connected provider](/getting-started/chat/#connect-a-provider) and a site you have permission to explore. You can [run a saved suite](/getting-started/running-tests/) independently.
+A **Journey** is a guided review of one goal, from agreeing on requirements and tests to authorizing a run and checking its evidence.
+
+Use one when the team needs to agree on what a feature should do and how to prove it. If you only want to ask what’s covered, use [Chat](/getting-started/chat/). If you already know the exact steps, [run a saved test](/run-and-analyze/test-runs/) or [draft one yourself](/build-tests/test-cases/).
+
+This preview requires a connected AI provider and a site you have permission to explore. The assistant proposes the checks. You review them and authorize execution separately.
+
+## Before you start
+
+Our example is **Northstar Books**, a fictional bookstore with one public page. The team wants signed-out visitors to see **New arrivals**. You’ll decide where those words must appear.
+
+1. [Install AppraiseJS and Chromium](/getting-started/installation/) if needed.
+2. [Register the sample bookstore](/getting-started/quick-start/). Return here when **Local** points to port **4173**.
+3. Complete [provider setup](/getting-started/chat/#connect-a-provider) and check that the model list appears.
+
+Use the **Standard** Journey. The proposed wording is illustrative. This guide does not include a live provider run.
+
+<span id="write-a-brief"></span>
+## Describe the visitor’s goal
+
+Open **Chats → New journey**. Select **Northstar Books** and check the **Local** environment when prompted. Choose your provider and model. The screen below shows the composer before connection.
 
 <AppScreen name="journey" eager />
 
-## Write a brief
+Give the assistant a goal and boundaries it can use when exploring the site.
 
-Open **New journey**. Select the project, environment, provider and model. For the restored bookstore, try this objective.
+> As a signed-out visitor, I want to see “New arrivals” in the main heading of the home page. Check only the home page. Leave all data unchanged.
 
-> As a signed-out visitor, I can open the home page and see New arrivals in its main heading. Read only this page. Leave all data unchanged.
+Check the address before choosing **Start journey**. This allows the assistant to explore the site. You’ll approve the actual test run later.
 
-Review **Additional regression coverage** if it appears. Expand the shared code change and inspect each suggested test. **Include selected** adds checks to planning. **Keep original scope** keeps the brief focused. Editing the objective resets that decision.
+<details>
+<summary>Asked about additional regression coverage?</summary>
 
-## Check the proposed work
+Choose **Keep original scope** for this exercise.
 
-1. **Start journey** allows browser exploration. In **Requirements**, inspect what the browser found and answer open questions. An exploration sign-in does not carry over to the tests.
-2. Open **Review criteria**. If the proposal only checks that the page loads, use **Request change** to ask for the heading check. Choose **Approve criteria** when the wording is precise.
-3. In **Scenario design**, look for both the navigation and the assertion. **Allow once** applies to the individual request shown. You still control whether the prepared tests run.
-4. Open **Review run permission**. Verify the environment, exact selection and effects before approving execution.
+</details>
 
-## Read the outcome
+<span id="check-the-proposed-work"></span>
+## Agree on the requirement
 
-In **Results**, expand each scenario and match its evidence to the approved requirement. If the heading was skipped, the requirement is still open. Review any **Coverage review** suggestions before replacing an older case. **Keep both** preserves both tests.
+In **Requirements**, review what the assistant learned from the page. Answer any open questions about the expected behavior. If asked whether “New arrivals” can appear anywhere, specify that it must appear in the main heading. A footer link with the same words would give a misleading pass.
 
-## Reuse a Journey setup
+Open **Review criteria**. Look for a rule you could verify yourself.
 
-Open **Studio → Start from Standard** to preview reusable stages for this project. Review a published version in the Journey where you intend to apply it.
+> When a signed-out visitor opens `/`, the visible main heading contains “New arrivals”.
 
-<AppScreen name="studio" />
+Choose **Approve criteria** only when the rule specifies the heading and its expected text. The approved rule guides scenario design even if the current site shows the wrong words.
 
-## Resume after an interruption
+<details>
+<summary>Does the proposal only check that the page loads?</summary>
 
-Reopen the same Journey. Read the blocker and reconnect the original account if prompted. **Refresh and continue** can recheck an interrupted plan when offered. Check saved messages before resending. If an action may already have happened, confirm its effect on the site first.
+Choose **Request change**, explain which heading to check and choose **Send change**. Read the revision before approving.
+
+</details>
+
+## Inspect the page
+
+The inspection tells the assistant which elements exist. Here the page has one `h1`. That gives the test a way to find the heading even when its text changes.
+
+<details>
+<summary>If Browser exploration requests a page inspection</summary>
+
+If **Browser exploration** asks for evidence, open the offered target and check the address is `http://127.0.0.1:4173/`. Stay signed out. Choose **Save page inspection**, then **Continue with inspected pages** if shown. On sites that require sign-in, exploration access is separate from test access.
+
+</details>
+
+## Review the scenario
+
+In **Scenario design**, the assistant turns the rule and page inspection into steps. In **Scenario review**, expand **How the scenarios verify the requirements**. Trace the requirement through both steps.
+
+| Step | What to look for | Why it matters |
+| --- | --- | --- |
+| Open the home page | Navigate to `/` in **Local** | Each scenario starts in a fresh browser context. |
+| Check the heading | Find the main heading and check that its text contains `New arrivals` | **Best sellers** should fail this check even if the page opens. |
+
+Approve the scenario only when both steps are present. If **Allow once** appears, read the request before granting permission. It covers that individual action only.
+
+<details>
+<summary>If Coverage review finds an existing test</summary>
+
+Inspect the saved assertion before reusing it. **Keep both** preserves both cases.
+
+</details>
+
+## Check the prepared test
+
+**Test preparation** maps the approved steps to browser operations. You should see **Local**, the main heading as the target and **New arrivals** as the expected text. This test needs no credentials or data changes. If the prepared test points to another site or asks to submit a form, stop and revisit the proposal.
+
+<span id="read-the-outcome"></span>
+[Run the prepared test and close the Journey →](/getting-started/finish-journey/)
+
+<aside class="journey-shortcuts">
+  <a id="reuse-a-journey-setup" href="/getting-started/finish-journey/#reuse-a-journey-setup">Reuse a Journey setup</a>
+  <a id="resume-after-an-interruption" href="/getting-started/finish-journey/#resume-after-an-interruption">Resume after an interruption</a>
+</aside>
