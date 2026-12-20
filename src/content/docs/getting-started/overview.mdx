@@ -1,5 +1,5 @@
 ---
-title: "What does a passing test prove?"
+title: "Can we ship this change?"
 description: "Use AppraiseJS to connect requirements, browser checks and release evidence, then decide what to retest when code changes."
 next: false
 ---
@@ -7,15 +7,15 @@ next: false
 import AppScreen from "../../../components/AppScreen.astro";
 import RunComparison from "../../../components/RunComparison.astro";
 
-AppraiseJS is an operating system for quality engineering. In one local workspace, you can trace a result back to the requirement your team approved and see which checks a new change puts at risk.
+AppraiseJS is an operating system for quality engineering. Review a test against the behavior you approved, inspect the evidence and send eligible checks to CI. When code changes, use earlier results to [decide what to retest](#when-the-next-change-lands).
 
-Take **Northstar Books**, a fictional bookstore. Its home page loads. Can you ship? Here’s what two manual runs in a prepared project revealed.
+At **Northstar Books**, a fictional bookstore, the page loaded both times. Compare two manual runs from a prepared project.
 
 <RunComparison />
 
 <nav class="story-links not-content" aria-label="Explore the bookstore example">
-  <a href="/getting-started/viewing-reports/">Inspect the report</a>
-  <a href="#quick-start">Try the example ↓</a>
+  <a href="/getting-started/viewing-reports/">Inspect the failed check →</a>
+  <a href="#quick-start">Draft a test</a>
 </nav>
 
 ## What the report tells you
@@ -28,34 +28,36 @@ If **New arrivals** is still the promise, report a regression. If the team appro
 
 ## How a Journey works
 
-Here’s how you could manage that decision in a **Journey** (preview). The runs above were independent of this guided example.
+In a [guided Journey](/getting-started/journey/) (preview), your connected assistant turns the approved requirement into a scenario. You review whether it checks the **main heading**. Finding the same words in a footer would give the team false confidence.
 
-**Agree on the promise.** [Connect a supported provider](/getting-started/chat/#connect-a-provider), such as ChatGPT or Claude Code. Ask **Chat** what the project already covers. In **New journey**, describe what a signed-out visitor should see. **Start journey** allows exploration. When the assistant proposes criteria, require the words in the main heading. A footer link with the same text shouldn’t count.
+Starting the Journey permits exploration. Approving the scenario still leaves [run permission](/getting-started/finish-journey/#give-permission-to-run) with you. After execution, compare the evidence with the approved wording. The manual runs above illustrate that decision.
 
-**Turn the approved rule into a check.** The assistant uses the approved revision and page inspection to propose steps. Confirm that the scenario opens `/` and checks the heading. Approve the scenario, then review the prepared steps, environment and effects. Give [separate run permission](/getting-started/finish-journey/#give-permission-to-run) only for the tests you intend to execute.
-
-**Decide what to share.** In **Results**, compare the recorded steps with the criterion. A skipped heading check leaves the promise unverified. For compatible tests you can review generated Playwright or Selenium source. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) checks which approved revisions are ready for a standalone Playwright project and an optional GitHub Actions setup pull request.
+For compatible tests, review the generated Playwright or Selenium source. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) offers eligible approved tests as a Playwright project, with an optional GitHub Actions setup pull request.
 
 <span id="working-on-an-existing-project"></span>
 ## When the next change lands
 
-Imagine the store now has Search and Checkout. A pull request changes a price formatter both pages import. You have time for one more check. Which one?
+The bookstore team can reuse the approved wording in **Project knowledge**, the reviewed scenario and the last result for that exact check. If a new design moves the heading, keep the promise and review how the test finds it.
+
+Now extend the example to the store’s Search and Checkout pages. A pull request changes a price formatter they share. Both tests last passed, but only one ran after the edit. Which would you run next?
 
 | Last passing check | What it tells you |
 | --- | --- |
 | **Search** ran after the change. | The new formatter displayed the item price correctly. |
 | **Checkout** ran before the change. | Only the previous formatter was tested on the order total. |
 
-Open **Project knowledge** to recover the agreed behavior from the saved Journey requirement. With a registered Git checkout, ask **Chat** “Which tests are affected by these changes?” Expand **Suggested retests** to inspect the changed lines, import path and last tested revision for each case. Check that the deployment matches the code you’re reviewing.
+**Retest Checkout.** The Search run tells you the new formatter worked for an item price. The order total still has evidence only for the previous version.
 
-A green Search result can’t tell you whether Checkout rounded the total correctly. [Include the Checkout check in planning](/getting-started/chat/#decide-what-to-retest), then review its scope and authorize the run. The suggestion alone starts nothing.
+With a registered Git checkout, ask **Chat** “Which tests are affected by these changes?” Compare each suggested test’s last verified revision with the changed lines and import path. Confirm that the deployment matches the code you’re reviewing.
+
+[Include the Checkout check in planning](/getting-started/chat/#decide-what-to-retest), then review its scope and authorize the run. The suggestion alone starts nothing.
 
 <span id="where-to-start"></span>
 <span id="follow-the-test"></span>
 ## Quick start
 
 <nav class="start-paths not-content" aria-label="Try AppraiseJS">
-  <a href="/getting-started/installation/"><strong>Build the bookstore check</strong><span>No provider · Save a draft and follow a recorded run</span></a>
+  <a href="/getting-started/installation/"><strong>Save the bookstore test as a draft</strong><span>No provider · Save a draft and follow a recorded run</span></a>
   <a href="/getting-started/journey/"><strong>Review a requirement with an assistant</strong><span>Guided Journey preview · Connected provider required</span></a>
 </nav>
 

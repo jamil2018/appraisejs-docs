@@ -966,6 +966,9 @@ h1#_top {
   gap: 0.45rem 1.35rem;
   font-size: 0.96rem;
 }
+.story-links a:first-child {
+  font-weight: 600;
+}
 .story-links a {
   text-underline-offset: 0.22em;
 }
