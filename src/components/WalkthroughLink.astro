@@ -15,11 +15,7 @@ const sections = [
 
 <div class="invitation">
   {sections.map((id) => <span id={id} data-walkthrough-anchor />)}
-  <p>
-    When a change lands, which results can you still trust? Trace an approved
-    requirement to the exact check that tested it, then see how the next code
-    change affects what’s worth running again.
-  </p>
+  <p>Which results can you still trust after a change?</p>
   <a href={destination} data-walkthrough-link>See a release decision →</a>
 </div>
 
@@ -39,12 +35,12 @@ const sections = [
 
 <style>
   .invitation {
-    margin-top: 1.75rem;
-    padding-top: 1.3rem;
-    border-top: 1px solid var(--line);
+    margin-top: 1rem;
   }
   .invitation a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     font-weight: 600;
     text-underline-offset: 0.22em;
   }
