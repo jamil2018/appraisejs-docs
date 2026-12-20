@@ -8,11 +8,15 @@ const catalog = JSON.parse(
   await readFile(join(directory, "index.json"), "utf8"),
 );
 const routes = new Map();
+const evidence = await readFile("src/components/RunEvidence.astro", "utf8");
 const docs = "src/content/docs";
 for (const path of await readdir(docs, { recursive: true })) {
   if (!path.endsWith(".mdx")) continue;
   const route = "/" + path.replace(/(\/index)?\.mdx$/, "/");
-  const source = await readFile(join(docs, path), "utf8");
+  const source = (await readFile(join(docs, path), "utf8")).replace(
+    "<RunEvidence />",
+    () => evidence,
+  );
   for (const [, name] of source.matchAll(/<AppScreen\s+name="([^"]+)"/g)) {
     assert(
       Object.hasOwn(catalog.media, name),

@@ -1,0 +1,44 @@
+---
+title: "Explore a manual test"
+description: "Follow a bookstore from a two-step browser test to a passing run and a failed heading check."
+---
+
+import { PanelsTopLeft, Workflow, Play, ChartNoAxesColumn } from "@lucide/astro";
+import RunEvidence from "../../../components/RunEvidence.astro";
+import AppScreen from "../../../components/AppScreen.astro";
+
+These screens show a prepared project with a runnable case. Independent runs need no AI provider. Here we use [a one-page bookstore](/getting-started/quick-start/) called **Northstar Books**. A visitor should see **New arrivals** on the home page.
+
+The **Storefront** suite groups the test with other storefront checks. Its only scenario opens the page and checks the heading. Select each screen to see how that scenario becomes a result.
+
+<fieldset class="screen-tour not-content">
+  <legend class="sr-only">Explore the bookstore test in AppraiseJS</legend>
+  <label><input type="radio" name="tour" value="workspace" checked /><PanelsTopLeft size={18} /><span>Workspace<small>Find a suite</small></span></label>
+  <label><input type="radio" name="tour" value="flow" /><Workflow size={18} /><span>Scenario<small>Build a flow</small></span></label>
+  <label><input type="radio" name="tour" value="run" /><Play size={18} /><span>Run<small>Set the browser</small></span></label>
+  <label><input type="radio" name="tour" value="report" /><ChartNoAxesColumn size={18} /><span>Report<small>Read results</small></span></label>
+  <AppScreen name="workspace" eager />
+  <AppScreen name="flow" />
+  <AppScreen name="run" />
+  <AppScreen name="report" />
+</fieldset>
+
+## Compare the results
+
+The browser always checks for **New arrivals**. We changed only the heading on the sample page.
+
+<RunEvidence />
+
+[Open the recorded report and reproduce the change →](/getting-started/viewing-reports/)
+
+## Follow the test
+
+**Starting from an empty project?** On `appraise-1.0` at `8bbf04a`, we saved a draft but could not publish the first test. Follow [the draft path](/getting-started/creating-tests/#save-a-draft-in-a-new-project), then use the recordings to follow the two real runs from a prepared project.
+
+<nav class="chapters not-content" aria-label="First browser test">
+  <a href="/getting-started/installation/"><strong>Install AppraiseJS</strong><span>Prepare the local app and Chromium.</span></a>
+  <a href="/getting-started/quick-start/"><strong>Set up the sample app</strong><span>Serve a one-line page and register its address.</span></a>
+  <a href="/getting-started/creating-tests/"><strong>Build the scenario</strong><span>Save the navigation and heading check as a draft.</span></a>
+  <a href="/getting-started/running-tests/"><strong>Follow the recorded run</strong><span>See the suite, environment and browser used in the prepared project.</span></a>
+  <a href="/getting-started/viewing-reports/"><strong>Compare the reports</strong><span>Change the heading and compare the two reports.</span></a>
+</nav>

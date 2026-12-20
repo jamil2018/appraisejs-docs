@@ -3,20 +3,23 @@ title: "Install AppraiseJS"
 description: "Run the appraise-1.0 branch locally with SQLite and Chromium."
 ---
 
-Use a fresh checkout of `appraise-1.0` to match the screens in this guide. You’ll need Git, Node.js 22 and npm. Keep the app on your own machine at `127.0.0.1`.
+You’ll need Git, Node.js 22 and npm. No provider is required. This walkthrough uses a new local database and a website you control.
+
+**What you can do on this build** — Save and reopen both steps of a test. Publishing the first runnable case is blocked in a fresh project. [Preview the separate recorded report](/getting-started/viewing-reports/) if you want to see the outcome first.
 
 ## Get the matching version
 
 ```sh
 git clone --branch appraise-1.0 --single-branch https://github.com/jamil2018/appraisejs-core.git
 cd appraisejs-core
+git switch --detach 8bbf04adead263e818fd866fb74f6044141cdc2b
 npm ci
 npm --prefix packages/appraisejs ci
 npm --prefix packages/create-appraisejs ci
 npm run setup-env
 ```
 
-If you used `npx create-appraisejs@latest`, follow the README in the generated folder. The registry release can differ from this branch.
+The checkout pins the revision used for the screenshots. Run the remaining commands from this folder.
 
 ## Prepare the database
 
@@ -39,6 +42,13 @@ npm run dev:web
 
 Leave this terminal open. Visit [AppraiseJS on port 3000](http://127.0.0.1:3000/) and look for **Register project**. If you already have a project, use the plus beside the project selector.
 
+You’ll use a second terminal for the website under test.
+
+[Register the bookstore →](/getting-started/quick-start/)
+
+<details>
+<summary>Running a production build instead</summary>
+
 For a production build, stop the development server and run `npm run build` followed by `npm run start`.
 
-[Set up the bookstore in a second terminal →](/getting-started/quick-start/)
+</details>

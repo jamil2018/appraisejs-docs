@@ -22,3 +22,25 @@ Filter by test case title and open **View Logs**. Find the first failing step. I
 <AppScreen name="mismatch" />
 
 Use **Download recorded run artifacts** when available. Review logs and screenshots for sensitive information before sharing them. Keep the original report and [run the corrected case separately](/run-and-analyze/test-runs/).
+
+## Take an approved check to CI
+
+A local pass answers a question about one run. Before sharing the check with your team, confirm which scenario revision was approved, what the generated test does and where it will run.
+
+### Inspect the prepared source
+
+For a compatible [Journey](/getting-started/journey/#check-the-prepared-test), review **Native runner compatibility** during preparation. When available, select a credential-free loopback environment and choose **Playwright** or **Selenium** under **Export framework**. Choose **Preview prepared source** and compare the navigation, target and assertion with the approved steps. **Download prepared source** saves that source. Some operations require the legacy runner.
+
+### Review the project export
+
+Open **Integrations → Export & CI**. The standalone project export uses **Playwright**. It requires approved Journey revisions and verified test preparation for the published scenarios. Resolve any listed blockers before choosing **Download tests**. You can download the ZIP without GitHub.
+
+<AppScreen name="export-ci" />
+
+### Review a GitHub Actions setup
+
+For an eligible project with a registered local checkout and a GitHub destination, choose **Set up GitHub Actions**. Review the repository, branch, `appraise-playwright/` and `.github/workflows/appraise-playwright.yml` before creating a setup pull request.
+
+The workflow runs on manual dispatch. Set the repository variable `APPRAISE_BASE_URL` to an authorized, credential-free target the runner can reach. Your laptop’s loopback address won’t reach the bookstore from a hosted runner. Check **GitHub Actions status in Test Runs** for the workflow result. Your team decides whether to require a CI check for merging.
+
+The sample project stops at the empty export screen. We did not connect a GitHub account or run this workflow.

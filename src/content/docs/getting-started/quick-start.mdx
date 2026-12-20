@@ -1,11 +1,17 @@
 ---
-title: "Set up a project"
-description: "Serve a tiny bookstore page and connect it to a local AppraiseJS project."
+title: "Register the bookstore"
+description: "Start a local bookstore home page, register it in AppraiseJS and check its address."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-You’ll have two tabs open. AppraiseJS runs on port **3000**. The bookstore runs on **4173**. Keeping them separate makes it easy to see which page the browser will test.
+Imagine you’re reviewing a change to an online bookstore. A first-time visitor should see **New arrivals** as the main heading. How would you catch a release that loads successfully but shows the wrong heading?
+
+**Northstar Books** is the fictional store we’ll use for this Quick start. Its entire website is one local page with a single heading. There’s no account, catalog backend or checkout. You’ll test the page as a signed-out visitor.
+
+## Before you begin
+
+[Install AppraiseJS and Chromium](/getting-started/installation/) and leave AppraiseJS running on port **3000**. You can complete the manual setup without an AI account.
 
 ## Start the bookstore
 
@@ -19,14 +25,21 @@ Open [the bookstore](http://127.0.0.1:4173/). You should see **New arrivals**. K
 
 ## Register the site
 
-In AppraiseJS, choose **Local app**. Enter `Northstar Books` as the project name and `http://127.0.0.1:4173` as the local app URL. Leave **Playwright** selected and choose **Register project**.
+In AppraiseJS, open **Register project**. If you already have a project, use the plus beside the project selector. Choose **Local app**. Enter `Northstar Books` as the project name and `http://127.0.0.1:4173` as the local app URL. Leave **Playwright** selected and choose **Register project**.
 
 <AppScreen name="register" />
 
-## Find the workspace
+<span id="find-the-workspace"></span>
+## Check the target
 
-Registration can open **New journey**. Choose **Workspace** in the left rail to work manually. Open **Settings → Environments** and confirm that **Local** points to the bookstore. If you skipped the URL, use **New environment** to add it now.
+Registration can open **New journey**. For the draft tutorial, choose **Workspace** in the left rail to leave the provider prompt. Open **Settings → Environments**. The **Local** environment should point to `http://127.0.0.1:4173`. This is where the test will open `/`. If the address is missing, add it with **New environment**.
 
 <AppScreen name="environments" />
 
-Return to **Workspace** and check that Northstar Books is selected. [Build the two-step scenario →](/getting-started/creating-tests/)
+Return to **Workspace**. Confirm **Northstar Books** is selected before you create a test.
+
+[Save the two-step check →](/getting-started/creating-tests/)
+
+## Prepare the Journey
+
+If you chose the AI route, keep the bookstore running and [continue with a guided Journey](/getting-started/journey/). You’ll need a provider for that route only.

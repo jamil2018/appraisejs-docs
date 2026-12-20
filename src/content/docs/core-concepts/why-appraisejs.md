@@ -7,7 +7,7 @@ Use AppraiseJS when the people reviewing a test need to see the action, expected
 
 ## Review a change
 
-A developer renames the bookstore heading. The reviewer can open **Visitors see New arrivals**, inspect the expected text, and compare the [failed step](/getting-started/viewing-reports/#find-the-first-difference) with the requested change. If the new wording is intentional, update the test. Otherwise, fix the page.
+A developer renames a bookstore’s home page heading. The reviewer can open **Visitors see New arrivals**, inspect the expected text, and compare the [failed step](/getting-started/viewing-reports/#find-the-first-difference) with the requested change. If the new wording is intentional, update the test. Otherwise, fix the page.
 
 ## Choose a workflow
 

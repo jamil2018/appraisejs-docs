@@ -3,7 +3,7 @@ title: "Step Definitions"
 description: "Choose a versioned action or assertion from the published library."
 ---
 
-A Step Definition describes one operation and the inputs it accepts. In a scenario, an invocation pairs a specific version with your values. For Northstar Books, **Navigate to URL** takes `/` and **Assert text** takes the heading locator and `New arrivals`.
+A Step Definition describes one operation and the inputs it accepts. In a scenario, an invocation pairs a specific version with your values. For the [sample bookstore](/getting-started/quick-start/), **Navigate to URL** takes `/` and **Assert text** takes the heading locator and `New arrivals`.
 
 ## Find a published step
 

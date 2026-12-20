@@ -1,23 +1,11 @@
 ---
-title: "Ask about a project"
+title: "Chat and AI providers"
 description: "Use local Chat commands to find saved tests, runs and reports. Learn when a provider receives data."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Suppose you come back to Northstar Books a week later. Before writing another test, check what the project already covers.
-
-## Count saved scenarios
-
-Open **Chats → New chat**, confirm **Northstar Books** and send `/scenarios` on its own. Choose **Open Test scenarios** to inspect the saved cases. Both bookstore runs used the same scenario, so the count stays at one.
-
-<AppScreen name="chat" />
-
-## Look up results
-
-Send `/runs` to find recent runs or `/report` to look for report evidence. Check the run name and status. A newer pending run can appear ahead of a completed one.
-
-Bare commands work locally. When you use **Ask agent**, AppraiseJS can send your question and a project summary to the selected provider. Keep credentials and private test data out of messages.
+Use **New chat** to find existing work in the selected project. Choose **New journey** when you want help turning a requirement into tests. Local lookup commands work as soon as you [register your app](/getting-started/onboarding/). Guided Journeys require a provider.
 
 ## Connect a provider
 
@@ -27,7 +15,21 @@ Open **Integrations → AI providers**. Select a provider, complete its sign-in 
 - **Claude Code** requires its native CLI on macOS. Start the built app with `APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true npm run start`.
 - **Grok Build** prepares its CLI on macOS. Wait for preparation to finish before connecting.
 
-In a provider chat, try “Check the latest results for Storefront.” Compare the matching scenario with [the saved report](/run-and-analyze/reports/). Choose the provider and model separately when starting a [Journey](/getting-started/journey/).
+When you start a Journey, select the provider and model in the Journey itself. If the sample site is running, [return to your Journey](/getting-started/journey/#describe-the-visitors-goal).
+
+## Count saved scenarios
+
+Open **Chats → New chat**, confirm your project and send `/scenarios` on its own. Choose **Open Test scenarios** to inspect the saved cases. An empty project should have none.
+
+The screenshots here use **Northstar Books**, a [sample bookstore](/getting-started/quick-start/) with one saved manual test of its home page. Running that test twice still counts as one scenario.
+
+<AppScreen name="chat" />
+
+## Look up results
+
+Send `/runs` to find recent runs or `/report` to look for report evidence. Check the run name and status. A newer pending run can appear ahead of a completed one.
+
+Bare commands work locally. When you use **Ask agent**, AppraiseJS can send your question and a project summary to the selected provider. Keep credentials and private test data out of messages.
 
 ## Find saved requirements
 
@@ -38,5 +40,9 @@ In **Workspace → Project knowledge**, search for requirements saved from Journ
 ## Decide what to retest
 
 For a registered Git repository, ask “Which tests are affected by these changes?” Expand **Suggested retests** and compare the changed lines, imported files and last tested commit for each case. The comparison uses committed history. Uncommitted edits and runtime dependencies can be missing.
+
+Imagine that a shared price formatter changed. Search ran after the edit and Checkout ran before it. Compare the recorded commit for each test with the commit that changed the formatter. A test-time estimate is weaker evidence. Confirm what was actually deployed before relying on the local checkout.
+
+In **New journey**, describe your goal and expand **Additional regression coverage** if offered. Review the shared change and both import paths, then select the affected case and choose **Include selected**. This adds it to planning. You still approve the criteria, scenario and [run permission](/getting-started/finish-journey/#give-permission-to-run) separately. Choose **Keep original scope** to leave it out.
 
 If two tests look equivalent, inspect both before archiving anything. A suggestion in Chat leaves the saved tests intact.

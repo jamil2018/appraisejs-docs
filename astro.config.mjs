@@ -36,8 +36,7 @@ export default defineConfig({
       components: {
         PageTitle: "./src/components/overrides/PageTitle.astro",
         Head: "./src/components/overrides/Head.astro",
-        ThemeSelect: "./src/components/overrides/ThemeSelect.astro",
-        ThemeProvider: "./src/components/overrides/ThemeProvider.astro",
+        Header: "./src/components/overrides/Header.astro",
       },
       head: [
         {
@@ -58,23 +57,33 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: "Start here",
-          collapsed: false,
+          label: "Get started",
+          collapsed: true,
           items: [
-            { label: "Welcome", link: "/getting-started/overview/" },
-            { label: "Install AppraiseJS", link: "/getting-started/installation/" },
-            { label: "Set up a project", link: "/getting-started/quick-start/" },
-            { label: "Build a scenario", link: "/getting-started/creating-tests/" },
-            { label: "Run in Chromium", link: "/getting-started/running-tests/" },
-            { label: "Read the report", link: "/getting-started/viewing-reports/" },
-            { label: "Troubleshooting", link: "/getting-started/troubleshooting/" },
+            { label: "Why AppraiseJS?", link: "/getting-started/overview/" },
+            { label: "1. Install AppraiseJS", link: "/getting-started/installation/" },
+            { label: "2. Register the bookstore", link: "/getting-started/quick-start/" },
+            { label: "3. Save the two-step check", link: "/getting-started/creating-tests/" },
+            { label: "4. Follow a recorded run", link: "/getting-started/running-tests/" },
+            { label: "5. Read the report", link: "/getting-started/viewing-reports/" },
           ],
         },
         {
-          label: "Chat and Journeys",
+          label: "Guided Journey",
+          collapsed: true,
           items: [
-            { label: "Ask about a project", link: "/getting-started/chat/" },
-            { label: "Review a Journey", link: "/getting-started/journey/" },
+            { label: "Plan your first Journey", link: "/getting-started/journey/" },
+            { label: "Run tests and close the Journey", link: "/getting-started/finish-journey/" },
+          ],
+        },
+        {
+          label: "How-to guides",
+          collapsed: true,
+          items: [
+            { label: "Test your own site", link: "/getting-started/onboarding/" },
+            { label: "Connect an AI provider", link: "/getting-started/chat/" },
+            { label: "Compare two runs", link: "/getting-started/manual-testing/" },
+            { label: "Investigate a failure", link: "/getting-started/troubleshooting/" },
           ],
         },
         {

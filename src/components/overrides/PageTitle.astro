@@ -1,29 +1,48 @@
 ---
-const { entry } = Astro.locals.starlightRoute;
-const [section, slug] = Astro.url.pathname.split("/").filter(Boolean);
-const chapters = [
-  "installation",
-  "quick-start",
-  "creating-tests",
-  "running-tests",
-  "viewing-reports",
-];
-const chapter = chapters.indexOf(slug) + 1;
-const group = ["chat", "journey"].includes(slug)
-  ? "Chat and Journeys"
-  : section?.replaceAll("-", " ");
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import LinkIcon from "@lucide/astro/icons/link";
+import { sections } from "./sections";
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const group = sections(sidebar).find((item) => item.current);
 ---
 
-<div class="guide-path">
-  <a href="/getting-started/overview/">Docs</a>
-  <span aria-hidden="true">/</span>
-  {group}
-  {
-    chapter > 0 && (
-      <small>
-        Part {chapter} of {chapters.length}
-      </small>
-    )
-  }
-</div>
+{
+  group && (
+    <div class="guide-path">
+      <a href={group.href}>{group.label}</a>
+      <ChevronRight aria-hidden="true" size={13} />
+      <span>{group.current?.label}</span>
+      <button
+        type="button"
+        class="copy-link print:hidden"
+        aria-label="Copy page link"
+      >
+        <>
+          <LinkIcon size={14} />
+          <span aria-live="polite">Copy link</span>
+        </>
+      </button>
+    </div>
+  )
+}
 <h1 id="_top">{entry.data.title}</h1>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>(".copy-link");
+  let reset: number;
+  copy?.addEventListener("click", async () => {
+    const text = copy.querySelector("span")!;
+    const url = window.location.origin + window.location.pathname;
+    try {
+      await navigator.clipboard.writeText(url);
+      text.textContent = "Copied";
+      copy.setAttribute("aria-label", "Copied");
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        text.textContent = "Copy link";
+        copy.setAttribute("aria-label", "Copy page link");
+      }, 2000);
+    } catch {
+      window.prompt("Copy page link", url);
+    }
+  });
+</script>

@@ -1,32 +1,45 @@
 ---
-title: "Run in Chromium"
-description: "Choose a suite, set the Local environment and follow the two steps to a saved report."
+title: "Follow a recorded run"
+description: "See how a saved test runs in Chromium and which two steps produced a passing report."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-You’ll need a saved case in **Storefront**. If your project has only a draft, [watch the recorded selection](/getting-started/viewing-reports/#run-the-same-check-again) and compare the results there.
-
-Open the [bookstore](http://127.0.0.1:4173/) once more. If you see **New arrivals**, you’re ready to send Chromium to the same page.
+**This run came from a prepared project.** Your [bookstore draft](/getting-started/creating-tests/) stops at **Draft · Not runnable**. You can follow the evidence below without changing anything in the app.
 
 ## Choose the test
 
-Open **Dashboard → All project runs → Create run**. Switch from **By Tags** to **By Test Suites**. Open the suite picker, expand **Storefront** and check that it contains only **Visitors see New arrivals**. Select the suite and choose **Save**.
+We selected the **Storefront** suite. It contained one runnable case, **Visitors see New arrivals**. The case opens the home page and checks the text of the main heading.
 
 <AppScreen name="suite" />
 
 ## Configure the browser
 
-Name the run `Storefront check`. Choose **Local**, leave **Worker count** at `1` and select **Chromium** under **Browser Engine**.
+The run was named **Storefront check**. **Local** pointed to the sample site on port **4173**. One Chromium worker performed both steps in order.
+
+<details>
+<summary>Run it yourself if you already have a runnable case</summary>
+
+1. Check that the [bookstore](http://127.0.0.1:4173/) says **New arrivals**. Open **Dashboard → All project runs → Create run**.
+2. Choose **By Test Suites**. Expand **Storefront** and verify the selection contains only **Visitors see New arrivals**. Select the suite and choose **Save**.
+3. Enter `Storefront check`, choose **Local**, set **Worker count** to `1` and select **Chromium** under **Browser Engine**.
 
 <AppScreen name="run" />
 
+Confirm the target and selection, then choose **Start**. In **Test Run Details**, wait for a final result. If the browser never opens, choose **View technical logs** and [check the browser installation](/getting-started/troubleshooting/#the-browser-wont-start).
+
+</details>
+
 ## Watch the steps
 
-Choose **Start**. In **Test Run Details**, watch the two steps in **Run cockpit**. A step can finish while the overall result is still pending. Wait for **Run passed** and **Valid evidence**.
+**Run passed** tells you the overall outcome. **Valid evidence** means you can inspect the recorded results. A failed test can have valid evidence too.
 
 <AppScreen name="passed" />
 
-If the run stops before either step appears, open **View technical logs** and [check the browser installation](/getting-started/troubleshooting/). Otherwise, choose **View Report**.
+In **Run cockpit**, look for the two successful steps. The first reached `/`. The second found **New arrivals** in the heading. Together they count as **one passing test**.
 
-[Read the result and try a deliberate failure →](/getting-started/viewing-reports/)
+<AppScreen name="steps" />
+
+**View Report** opens the run’s saved result. Compare it with the next run, where only the page text changed.
+
+[Read the recorded report →](/getting-started/viewing-reports/)

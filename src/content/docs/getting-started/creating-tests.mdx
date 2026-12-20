@@ -1,26 +1,25 @@
 ---
-title: "Build a scenario"
-description: "Create a Catalog suite and check the home page heading with Navigate to URL and Assert text."
+title: "Save the two-step check"
+description: "Create a Storefront suite and check the home page heading with Navigate to URL and Assert text."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-A page can load successfully and still show the wrong books. Give the browser two jobs. First open the home page, then read its heading.
+You’ll save a draft that opens the [bookstore](/getting-started/quick-start/) and checks its heading. You can reopen both steps. The reviewed build blocks publishing a first case in a new project, so after saving you’ll follow a recorded run.
 
-<AppScreen name="graph" eager />
+<details>
+<summary>Preview the two steps</summary>
+
+<AppScreen name="graph" />
+
+</details>
 
 ## Organize the test
 
+A module groups related work. A suite tells AppraiseJS which tests to run together. You’ll save a draft under this suite.
+
 1. In **Workspace**, choose the plus beside **Modules**. Name the module `Catalog` and save.
 2. Expand **Catalog → Test suites** and choose **New suite**. Name it `Storefront`, confirm the module is **Catalog**, and save it empty.
-
-## Save a draft in a new project
-
-Open **Storefront → New scenario**. Enter `Visitors see New arrivals` under **Scenario name**. Choose **Save draft**, then reload. Check that the title and suite are still there.
-
-<AppScreen name="fresh" />
-
-On this revision, a fresh project can stop at **Draft · Not runnable**. Keep the draft and follow the remaining screens as a worked example. The runs use a prepared project with a saved case. If your project already supports saving runnable cases, continue below.
 
 ## Identify the heading
 
@@ -28,28 +27,46 @@ Open **Catalog → Locators → New locator**. A locator tells the browser which
 
 <AppScreen name="group" />
 
-The example has only one `h1`. On a larger page, use the [Chromium picker](/build-tests/locators/) to distinguish similar headings.
+You should see **Page heading** with the selector `h1` under **Home page**. This page has just one heading.
 
-## Create the test case
+<span id="create-the-test-case"></span>
+## Save a draft in a new project
 
-Open **Dashboard → Create scenario** under **Quick Actions**. Enter `Visitors see New arrivals` as the title. Describe the check, select **Storefront** in **Test Suites**, and choose **Continue**. Leave **Filter Tags** empty.
+A scenario is the ordered list of steps the browser will follow. Start with the draft editor so you can keep your work.
 
-<AppScreen name="manual" />
+1. Open **Catalog → Test suites → Storefront → New scenario**.
+2. Enter `Visitors see New arrivals` under **Scenario name**. In **What should this scenario check?**, enter `Open / and check that h1 contains New arrivals.`
+3. Choose **Save draft**. Open the draft if needed, then choose **Continue** to edit its steps.
+
+<AppScreen name="fresh" />
 
 ## Add two steps
 
 1. Select **Add first step** in the graph, then **Choose a reusable step**. Search for **Navigate to URL**. Enter `/` for **url** and choose **Save step**. The slash opens the home page of the environment you select at run time.
-2. Select the plus on the right edge of the navigation step. In **Reusable steps**, choose **Assert text**. Keep **Use existing locator**, select **Home page** under **Locator group**, then **Page heading** under **Locator**.
-3. Enter `New arrivals` for **text** without quotes. This checks whether the heading contains those words.
+2. Select the plus on the right edge of the navigation step. If the previous step’s inputs appear, choose **Reusable steps** to return to the list. Search for **Assert text** and select it. Keep **Use existing locator**, select **Home page** under **Locator group**, then **Page heading** under **Locator**.
+3. Enter `New arrivals` for **text** without quotes. Choose **Save step**. The browser will check whether the heading contains those words.
 
 <AppScreen name="assertion" />
 
 ## Save and check the flow
 
-Confirm that the graph connects navigation to the text check. The example uses custom sentence labels. Your default wording may differ.
+Choose **Save draft** again. Under **Scenario drafts**, reopen **Visitors see New arrivals** and choose **Continue**. Check that the graph connects navigation to the text check. We used optional Gherkin labels in the screenshot, so the wording may differ.
 
+<AppScreen name="saved-flow" />
+
+**Stop here in the app.** The saved draft shows **Draft · Not runnable**. Storefront still lists **0 scenarios**. The next chapter uses an existing runnable case in a separate project.
+
+[Follow the recorded run →](/getting-started/running-tests/)
+
+<details>
+<summary>Why can’t I use Save to publish this test?</summary>
+
+In a clean project on `appraise-1.0` at `8bbf04a`, we also tried **Dashboard → Create scenario**, selected **Storefront** and entered both steps. The final **Save** returned “Shared resource mutation requires exact coverage and association proof.” No runnable case was created.
+
+<AppScreen name="manual" />
 <AppScreen name="flow" />
+<AppScreen name="save-error" />
 
-Choose **Save**. Reopen **Catalog → Test scenarios** and check that the scenario belongs to **Storefront**. If AppraiseJS refuses to save, [check the publication message](/getting-started/troubleshooting/#the-app-refuses-to-save-my-first-case).
+If you reached this error, copy any unsaved inputs before leaving. The draft editor above saves a separate record. It won’t automatically import your previous edits.
 
-[Run Storefront in Chromium →](/getting-started/running-tests/)
+</details>

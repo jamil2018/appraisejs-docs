@@ -1,39 +1,62 @@
 ---
-title: "Your first browser test"
-description: "Follow a bookstore from a two-step browser test to a passing run and a failed heading check."
+title: "What does a passing test prove?"
+description: "Use AppraiseJS to connect requirements, browser checks and release evidence, then decide what to retest when code changes."
+next: false
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
+import RunComparison from "../../../components/RunComparison.astro";
 
-Northstar Books has a new home page. Before it goes live, can a visitor still see **New arrivals**? Use AppraiseJS to open the page in Chromium and check the heading.
+AppraiseJS is an operating system for quality engineering. In one local workspace, you can trace a result back to the requirement your team approved and see which checks a new change puts at risk.
 
-<div class="guide-actions not-content">
-  <a href="/getting-started/installation/">Install AppraiseJS <span aria-hidden="true">→</span></a>
-  <a href="/getting-started/quick-start/">Already installed? Set up a project</a>
-</div>
+Take **Northstar Books**, a fictional bookstore. Its home page loads. Can you ship? Here’s what two manual runs in a prepared project revealed.
 
-<fieldset class="run-comparison not-content">
-  <legend class="sr-only">Compare the results of the bookstore test</legend>
-  <label><input type="radio" name="outcome" value="pass" checked /> Original heading</label>
-  <label><input type="radio" name="outcome" value="fail" /> Changed heading</label>
-  <AppScreen name="steps" eager />
-  <AppScreen name="mismatch" />
-</fieldset>
+<RunComparison />
 
-## Follow the test
-
-AppraiseJS runs on your computer. You can start with Node.js and a browser, without connecting an AI account.
-
-**Starting from an empty project?** On `appraise-1.0` at `8bbf04a`, you can save a draft, but the app can block publishing your first test. Follow [the draft path](/getting-started/creating-tests/#save-a-draft-in-a-new-project), then use the recordings to follow the two real runs from a prepared project.
-
-<nav class="chapters not-content" aria-label="First browser test">
-  <a href="/getting-started/installation/"><strong>Install AppraiseJS</strong><span>Prepare the local app and Chromium.</span></a>
-  <a href="/getting-started/quick-start/"><strong>Set up the bookstore</strong><span>Serve a one-line page and register its address.</span></a>
-  <a href="/getting-started/creating-tests/"><strong>Build the scenario</strong><span>Tell AppraiseJS where to look and what to expect.</span></a>
-  <a href="/getting-started/running-tests/"><strong>Run in Chromium</strong><span>Choose the suite, environment and browser.</span></a>
-  <a href="/getting-started/viewing-reports/"><strong>Make the test fail</strong><span>Change the heading and compare the two reports.</span></a>
+<nav class="story-links not-content" aria-label="Explore the bookstore example">
+  <a href="/getting-started/viewing-reports/">Inspect the report</a>
+  <a href="#quick-start">Try the example ↓</a>
 </nav>
 
-## Working on an existing project?
+## What the report tells you
 
-Open [Chat](/getting-started/chat/) to count saved scenarios or find a recent run. If you have a feature brief and want help deciding what to test, [review a Journey](/getting-started/journey/) with a connected provider.
+A page-load check would give both releases a green light. In the second run, the browser reached the page, then failed on the heading.
+
+<AppScreen name="mismatch" />
+
+If **New arrivals** is still the promise, report a regression. If the team approved **Best sellers**, revise the test and keep the earlier result with the original expectation.
+
+## How a Journey works
+
+Here’s how you could manage that decision in a **Journey** (preview). The runs above were independent of this guided example.
+
+**Agree on the promise.** [Connect a supported provider](/getting-started/chat/#connect-a-provider), such as ChatGPT or Claude Code. Ask **Chat** what the project already covers. In **New journey**, describe what a signed-out visitor should see. **Start journey** allows exploration. When the assistant proposes criteria, require the words in the main heading. A footer link with the same text shouldn’t count.
+
+**Turn the approved rule into a check.** The assistant uses the approved revision and page inspection to propose steps. Confirm that the scenario opens `/` and checks the heading. Approve the scenario, then review the prepared steps, environment and effects. Give [separate run permission](/getting-started/finish-journey/#give-permission-to-run) only for the tests you intend to execute.
+
+**Decide what to share.** In **Results**, compare the recorded steps with the criterion. A skipped heading check leaves the promise unverified. For compatible tests you can review generated Playwright or Selenium source. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) checks which approved revisions are ready for a standalone Playwright project and an optional GitHub Actions setup pull request.
+
+<span id="working-on-an-existing-project"></span>
+## When the next change lands
+
+Imagine the store now has Search and Checkout. A pull request changes a price formatter both pages import. You have time for one more check. Which one?
+
+| Last passing check | What it tells you |
+| --- | --- |
+| **Search** ran after the change. | The new formatter displayed the item price correctly. |
+| **Checkout** ran before the change. | Only the previous formatter was tested on the order total. |
+
+Open **Project knowledge** to recover the agreed behavior from the saved Journey requirement. With a registered Git checkout, ask **Chat** “Which tests are affected by these changes?” Expand **Suggested retests** to inspect the changed lines, import path and last tested revision for each case. Check that the deployment matches the code you’re reviewing.
+
+A green Search result can’t tell you whether Checkout rounded the total correctly. [Include the Checkout check in planning](/getting-started/chat/#decide-what-to-retest), then review its scope and authorize the run. The suggestion alone starts nothing.
+
+<span id="where-to-start"></span>
+<span id="follow-the-test"></span>
+## Quick start
+
+<nav class="start-paths not-content" aria-label="Try AppraiseJS">
+  <a href="/getting-started/installation/"><strong>Build the bookstore check</strong><span>No provider · Save a draft and follow a recorded run</span></a>
+  <a href="/getting-started/journey/"><strong>Review a requirement with an assistant</strong><span>Guided Journey preview · Connected provider required</span></a>
+</nav>
+
+**Fresh project limitation.** On the [reviewed build](/getting-started/creating-tests/#save-a-draft-in-a-new-project), you can save and reopen both steps. Publishing the first runnable case is blocked. The recorded report shows one passing test from a separate prepared project.

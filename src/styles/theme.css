@@ -39,3 +39,19 @@
 
   --radius: 0.75rem;
 }
+
+:root[data-theme="light"] {
+  --background: 0 0% 100%;
+  --foreground: 225 8% 14%;
+  --muted-foreground: 220 7% 36%;
+  --card: 0 0% 100%;
+  --popover: 0 0% 100%;
+  --secondary: 216 15% 96%;
+  --muted: 220 14% 93%;
+  --border: 215 14% 86%;
+  --primary: 218 92% 44%;
+  --accent: 218 92% 40%;
+  --ring: 218 92% 44%;
+  --doc-surface: 215 22% 98%;
+  --doc-surface-strong: 218 18% 95%;
+}
