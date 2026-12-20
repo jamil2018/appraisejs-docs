@@ -83,6 +83,33 @@ const pages = [
   ],
 ];
 const code = (value) => "`" + value + "`";
+// Some built-ins ship generic placeholders that the browser cannot use.
+const examples = {
+  "browser.assertions.text": { target: "Page heading", text: "New arrivals" },
+  "browser.forms.fill.date.input": { value: "2026-06-15" },
+  "browser.keyboard.hold.keyboard.key.down": { key: "Shift" },
+  "browser.keyboard.release.keyboard.key": { key: "Shift" },
+  "browser.keyboard.press.key.on.element": { key: "Enter" },
+  "browser.synchronization.wait.for.element.state": { state: "visible" },
+  "browser.synchronization.wait.for.load.state": { state: "domcontentloaded" },
+  "browser.synchronization.wait.for.response": {
+    urlPart: "/books",
+    status: 200,
+  },
+  "browser.wait.wait.for.url.route": { route: "/books" },
+  "browser.navigation.assertion.assert.url.route.equals": { route: "/books" },
+  "browser.structured.operations.run.structured.locator.operation": {
+    operation: "focus",
+    argumentsJson: "[]",
+    optionsJson: "{}",
+  },
+  "browser.structured.operations.run.structured.page.operation": {
+    operation: "reload",
+    argumentsJson: "[]",
+    optionsJson: "{}",
+  },
+};
+
 function entry({ identity, intent, human, inputs, agent }) {
   const lines = ["### " + intent.title];
   // Older definitions repeat the signature and field names as descriptions.
@@ -92,7 +119,7 @@ function entry({ identity, intent, human, inputs, agent }) {
     code(human.keywordCompatibility.join(" / ") + " " + human.signature.trim()),
   );
   if (inputs.length) {
-    const example = agent.examples[0]?.inputs ?? {};
+    const example = { ...agent.examples[0]?.inputs, ...examples[identity.id] };
     const fields = inputs.map(({ name, type, required, description }) => {
       const hint = description.includes(" used by ") ? "" : " — " + description;
       const sample = Object.hasOwn(example, name)
@@ -110,6 +137,15 @@ function entry({ identity, intent, human, inputs, agent }) {
       );
     });
     lines.push(fields.join("\n"));
+  }
+  if (identity.id === "browser.assertions.text") {
+    lines.push(
+      "In the [recorded bookstore test](/getting-started/viewing-reports/#find-the-first-difference), the locator selects the main heading. The check passes when the heading contains " +
+        code("New arrivals") +
+        " and fails when the heading reads " +
+        code("Best sellers") +
+        ".",
+    );
   }
   lines.push("Definition " + code(identity.id + "@" + identity.version));
   return lines.join("\n\n");

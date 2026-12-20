@@ -241,10 +241,10 @@ Run an allowlisted uncommon locator operation with JSON argument array, JSON opt
 
 `When the user runs locator operation {string} on the {string} element with arguments {string} and options {string}`
 
-- `operation` (string) e.g. `"example"`
+- `operation` (string) e.g. `"focus"`
 - `elementName` (locator) e.g. `"example-locator"`
-- `argumentsJson` (string) e.g. `"example"`
-- `optionsJson` (string) e.g. `"example"`
+- `argumentsJson` (string) e.g. `"[]"`
+- `optionsJson` (string) e.g. `"{}"`
 
 Definition `browser.structured.operations.run.structured.locator.operation@1`
 
@@ -254,8 +254,8 @@ Run an allowlisted uncommon page operation with JSON argument array, JSON option
 
 `When the user runs page operation {string} with arguments {string} and options {string}`
 
-- `operation` (string) e.g. `"example"`
-- `argumentsJson` (string) e.g. `"example"`
-- `optionsJson` (string) e.g. `"example"`
+- `operation` (string) e.g. `"reload"`
+- `argumentsJson` (string) e.g. `"[]"`
+- `optionsJson` (string) e.g. `"{}"`
 
 Definition `browser.structured.operations.run.structured.page.operation@1`

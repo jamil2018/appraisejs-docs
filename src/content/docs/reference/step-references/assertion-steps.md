@@ -308,8 +308,10 @@ Assert that a resolved target contains expected text.
 
 `Then the {string} element should contain the text {string}`
 
-- `target` (locator) — Locator reference to inspect. e.g. `"result"`
-- `text` (string) — Expected text. e.g. `"Meditate"`
+- `target` (locator) — Locator reference to inspect. e.g. `"Page heading"`
+- `text` (string) — Expected text. e.g. `"New arrivals"`
+
+In the [recorded bookstore test](/getting-started/viewing-reports/#find-the-first-difference), the locator selects the main heading. The check passes when the heading contains `New arrivals` and fails when the heading reads `Best sellers`.
 
 Definition `browser.assertions.text@1`
 
@@ -393,6 +395,6 @@ Definition `browser.download.assertion.assert.stored.download.filename@1`
 
 `Then the url route should be equal to {string}`
 
-- `route` (string) e.g. `"example"`
+- `route` (string) e.g. `"/books"`
 
 Definition `browser.navigation.assertion.assert.url.route.equals@1`

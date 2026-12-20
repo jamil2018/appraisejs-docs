@@ -66,9 +66,9 @@ export default defineConfig({
               label: "First test",
               items: [
                 { label: "Set up the sample app", link: "/getting-started/quick-start/" },
-                { label: "Save a draft", link: "/getting-started/creating-tests/" },
+                { label: "Save a test draft", link: "/getting-started/creating-tests/" },
                 { label: "Follow a recorded run", link: "/getting-started/running-tests/" },
-                { label: "Read the report", link: "/getting-started/viewing-reports/" },
+                { label: "Read the recorded report", link: "/getting-started/viewing-reports/" },
               ],
             },
           ],
@@ -77,9 +77,9 @@ export default defineConfig({
           label: "Chat and Journeys",
           collapsed: true,
           items: [
-            { label: "Chat and AI providers", link: "/getting-started/chat/" },
+            { label: "Chat and provider setup", link: "/getting-started/chat/" },
             { label: "Plan a Journey (preview)", link: "/getting-started/journey/" },
-            { label: "Run and review a Journey", link: "/getting-started/finish-journey/" },
+            { label: "Run tests and close the Journey", link: "/getting-started/finish-journey/" },
           ],
         },
         {
@@ -129,9 +129,9 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: "Overview", link: "/run-and-analyze/" },
-            { label: "Start a test run", link: "/run-and-analyze/test-runs/" },
+            { label: "Test runs", link: "/run-and-analyze/test-runs/" },
             { label: "Reports, export and CI", link: "/run-and-analyze/reports/" },
-            { label: "Project dashboard", link: "/run-and-analyze/dashboard/" },
+            { label: "Dashboard", link: "/run-and-analyze/dashboard/" },
           ],
         },
         {
@@ -175,7 +175,7 @@ export default defineConfig({
                   link: "/reference/step-references/navigation-steps/",
                 },
                 { label: "Waits and synchronization", link: "/reference/step-references/wait-steps/" },
-                { label: "Storage and downloads", link: "/reference/step-references/storage-steps/" },
+                { label: "Storage, files and diagnostics", link: "/reference/step-references/storage-steps/" },
                 { label: "Hover", link: "/reference/step-references/hover-steps/" },
                 {
                   label: "Random data",
@@ -218,7 +218,7 @@ export default defineConfig({
                   link: "/reference/operations/sync-and-scripts/",
                 },
                 {
-                  label: "Publish a step",
+                  label: "Publish a step definition",
                   link: "/reference/operations/install-template-steps-with-cli/",
                 },
               ],

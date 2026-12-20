@@ -3,9 +3,11 @@ title: "Install AppraiseJS"
 description: "Run the appraise-1.0 branch locally with SQLite and Chromium."
 ---
 
-You’ll need Git, Node.js 22 and npm. No provider is required. This walkthrough uses a new local database and a website you control.
+Use Git, Node.js 22 and npm on a single-user machine. This guide runs AppraiseJS locally on loopback with a new SQLite database. You don’t need an AI provider.
 
-**What you can do on this build** — Save and reopen both steps of a test. Publishing the first runnable case is blocked in a fresh project. [Preview the separate recorded report](/getting-started/viewing-reports/) if you want to see the outcome first.
+**Before you install**
+
+On the documented revision (`8bbf04a`), you can save and reopen a test draft. A [publishing error](/getting-started/troubleshooting/#publishing-error-on-the-first-test-case) prevents a fresh project from running its first case. The guide uses a separate project for the [recorded report](/getting-started/viewing-reports/), which you can read without installing anything.
 
 ## Get the matching version
 
@@ -32,7 +34,7 @@ npm run sync-step-definitions
 npm run install-playwright -- chromium
 ```
 
-Wait for the migrations to finish and check the step sync summary for errors. The browser install supplies the Chromium build that will run your test.
+Wait for the migrations to finish and check the step sync summary for errors. The browser installation supplies Chromium for runnable tests.
 
 ## Start the app
 
@@ -42,7 +44,7 @@ npm run dev:web
 
 Leave this terminal open. Visit [AppraiseJS on port 3000](http://127.0.0.1:3000/) and look for **Register project**. If you already have a project, use the plus beside the project selector.
 
-Continue with the [first test](/getting-started/quick-start/) to set up a sample bookstore in a second terminal, or [register your own app](/getting-started/onboarding/).
+Continue with the [first test guide](/getting-started/quick-start/) to set up a sample bookstore in a second terminal, or [register your own app](/getting-started/onboarding/).
 
 <details>
 <summary>Running a production build instead</summary>

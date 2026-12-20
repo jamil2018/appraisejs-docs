@@ -1,5 +1,5 @@
 ---
-title: "Read the report"
+title: "Read the recorded report"
 next: false
 description: "Compare two recorded manual runs and find the first step that failed when the home page changed."
 ---
@@ -21,11 +21,13 @@ In **Storefront recheck**, navigation passed again. The text check failed becaus
 
 <AppScreen name="review" />
 
-**Would you change the test?** Check the agreed wording first. If the requirement still says **New arrivals**, report the page change. If the new heading was approved, revise the expectation and keep the original report as evidence of the earlier behavior.
+Check the agreed wording before revising the test. If the requirement still says **New arrivals**, report the page change. If the new heading was approved, revise the expectation and keep the original report as evidence of the earlier behavior.
 
 ## Change the page
 
-You can see the change even with a draft. Only a runnable case can generate a second report. In the bookstore terminal, press **Ctrl+C** and run this replacement. Leave AppraiseJS running.
+This exercise is optional. If you only have a draft, you can change the heading in your browser, but the draft cannot produce a report. To finish here, stop the sample server with **Ctrl+C** and [continue to the next guides](#what-to-try-next).
+
+To try the change, stop the sample server with **Ctrl+C** in the bookstore terminal and run the replacement below. Leave AppraiseJS running.
 
 ```sh
 node -e "require('node:http').createServer((req,res)=>res.end('<h1>Best sellers</h1>')).listen(4173,'127.0.0.1')"
@@ -50,6 +52,6 @@ Stop the sample server and restart it with [the original command](/getting-start
 
 ## What to try next
 
-- [Choose what to retest after a shared code change](/getting-started/northstar/#when-the-next-change-lands).
+- Follow the [Northstar Books walkthrough](/getting-started/northstar/) to see how the two results inform a release decision and what to retest after a shared change.
 - [Review the same requirement in a Journey](/getting-started/journey/) with a connected provider.
 - [Investigate a failure](/getting-started/troubleshooting/) or [review an eligible CI export](/run-and-analyze/reports/#take-an-approved-check-to-ci).

@@ -9,7 +9,7 @@ A locator group gives a set of selectors a page context. The home page and the s
 
 1. In the module, choose **Locators → New locator**.
 2. Enter the element name and selector. Under **Group Resolution**, select **Create new group**.
-3. Enter `Home page` for **Locator Group Name** and `/` for **Route**. Confirm **Catalog** and choose **Save Locator**.
+3. Enter `Home page` for **Locator Group Name** and `/` for **Route**. Confirm the selected [module](/build-tests/modules/) and choose **Save Locator**.
 
 ## Reuse a group
 

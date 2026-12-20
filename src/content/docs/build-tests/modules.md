@@ -3,7 +3,7 @@ title: "Modules"
 description: "Organize suites and locators by the product area they describe."
 ---
 
-Under **Workspace**, choose **+** beside **Modules**. Enter `Catalog`, leave the parent empty for a top-level module and choose **Save**. Expand the new row in the sidebar.
+A module groups the tests and locators for one product area. In **Workspace**, choose **+** beside **Modules**. Enter a name, such as `Catalog` for a bookstore. Leave the parent empty for a top-level module and choose **Save**.
 
 ## Choose a boundary
 
@@ -11,6 +11,6 @@ Group tests that change together. A catalog page and its search filters might sh
 
 ## Find work in a module
 
-Select **Test suites** to group cases, **Test scenarios** to inspect behavior or **Locators** to see which cases use an element. **Runs** and **Reports** narrow execution history to that module.
+Expand the module. Select [Test suites](/build-tests/test-suites/) to group cases, [Test scenarios](/build-tests/test-cases/) to inspect steps or [Locators](/build-tests/locators/) to see which cases use an element. **Runs** and **Reports** narrow execution history to that module.
 
 Use **All scenarios** if a case seems missing. Check the selected project and clear any filters before creating a duplicate.

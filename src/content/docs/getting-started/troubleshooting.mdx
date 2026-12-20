@@ -1,11 +1,11 @@
 ---
-title: "Troubleshoot a test"
+title: "Investigate a failure"
 description: "Find the first missing checkpoint from startup to the saved report."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Start with the last thing you could verify. If the [sample bookstore](/getting-started/quick-start/) opens in a browser but AppraiseJS can’t find the suite, reinstalling Chromium won’t help.
+Start with the last step that worked. If you can save a draft but cannot create a runnable case, check the [publishing error](#publishing-error-on-the-first-test-case). If the browser ran, compare the [failed step](#the-text-check-fails) with the expected result or [locate the missing report](#theres-no-report).
 
 ## AppraiseJS won’t open
 
@@ -13,9 +13,10 @@ Read the server terminal for the actual port and first error. A fresh checkout n
 
 ## I see a provider prompt
 
-Choose **Workspace** in the left rail. The [manual test](/getting-started/creating-tests/) can run without a provider. For the managed preview, [connect a provider](/getting-started/chat/#connect-a-provider).
+Choose **Workspace** in the left rail. You can [save a test draft](/getting-started/creating-tests/) or [run a published test](/run-and-analyze/test-runs/) without a provider. A draft cannot run. For the Journey preview, [connect a provider](/getting-started/chat/#connect-a-provider).
 
-## The app refuses to save my first case
+<span id="the-app-refuses-to-save-my-first-case"></span>
+## Publishing error on the first test case
 
 On `appraise-1.0` at `8bbf04a`, we reproduced “Shared resource mutation requires exact coverage and association proof.” The final **Save** in **Dashboard → Create scenario** failed after both steps were entered.
 
@@ -27,7 +28,7 @@ The app could not verify that it was safe to change the suite. Keep the editor o
 
 ## My test is missing
 
-Confirm the active project. Open the module and check **Test suites**. If the count is zero, open the test case, select the suite and save. A draft alone cannot run. In **Create run**, switch from **By Tags** to **By Test Suites**.
+Check the active project and module. If the test is under **Scenario drafts**, it cannot appear in a run. If publishing failed, [check the save error](#publishing-error-on-the-first-test-case). For a runnable case, [check suite membership](/build-tests/test-suites/#attach-a-case), then switch from **By Tags** to **By Test Suites** in **Create run**.
 
 ## The browser won’t start
 
@@ -35,8 +36,10 @@ Open **View technical logs**. If the executable is missing, run `npm run install
 
 ## The text check fails
 
-Compare the displayed text with the expected value, including capitalization. Verify that the [selector](/build-tests/locators/) matches one intended element. In the bookstore exercise, restore **New arrivals** before retesting.
+Compare the displayed text with the expected value, including capitalization. Verify that the [selector](/build-tests/locators/) matches one intended element. In the bookstore exercise, [restore **New arrivals**](/getting-started/viewing-reports/#restore-the-bookstore) before retesting.
 
 ## There’s no report
 
-Reopen the original run. Record the run ID, environment and earliest error from **Technical logs**. If the run finished without saved evidence, keep the outcome unresolved. Start a separate run after fixing the cause so you can compare them.
+A saved draft has no report. For the first test guide, [read the separate recorded report](/getting-started/viewing-reports/).
+
+If you started a test, reopen the original run. Record the run ID, environment and earliest error from [the technical logs](/run-and-analyze/test-runs/#inspect-the-logs). If the run finished without saved evidence, keep the outcome unresolved. Start a separate run after fixing the cause so you can compare them.

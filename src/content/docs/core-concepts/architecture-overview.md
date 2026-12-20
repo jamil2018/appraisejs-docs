@@ -3,7 +3,7 @@ title: "From a scenario to a report"
 description: "Trace the saved case, frozen run inputs and recorded evidence."
 ---
 
-When you start a test run, AppraiseJS records which case, locator, step versions and environment the browser should use. A later edit cannot silently change what that run meant.
+When you start a test run, AppraiseJS records which case, locator, step versions and environment the browser should use. Later edits leave the original [run and report records](/reference/architecture/data-model-and-reporting/) intact.
 
 ## Before execution
 

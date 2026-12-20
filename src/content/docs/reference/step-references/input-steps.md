@@ -37,7 +37,7 @@ Fill a date or datetime input with an ISO-compatible value
 `When the user fills the {string} date input with {string}`
 
 - `elementName` (locator) e.g. `"example-locator"`
-- `value` (string) e.g. `"example"`
+- `value` (string) e.g. `"2026-06-15"`
 
 Definition `browser.forms.fill.date.input@1`
 
@@ -169,7 +169,7 @@ Hold a keyboard key down until a matching key-up step is used
 
 `When the user holds the {string} keyboard key down`
 
-- `key` (string) e.g. `"example"`
+- `key` (string) e.g. `"Shift"`
 
 Definition `browser.keyboard.hold.keyboard.key.down@1`
 
@@ -189,7 +189,7 @@ Press one key or a Playwright key combination while an element is targeted
 
 `When the user presses the {string} key on the {string} element`
 
-- `key` (string) e.g. `"example"`
+- `key` (string) e.g. `"Enter"`
 - `elementName` (locator) e.g. `"example-locator"`
 
 Definition `browser.keyboard.press.key.on.element@1`
@@ -200,7 +200,7 @@ Release a keyboard key that was held down
 
 `When the user releases the {string} keyboard key`
 
-- `key` (string) e.g. `"example"`
+- `key` (string) e.g. `"Shift"`
 
 Definition `browser.keyboard.release.keyboard.key@1`
 

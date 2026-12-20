@@ -3,7 +3,7 @@ title: "Environments"
 description: "Run one scenario against different base URLs."
 ---
 
-The sample scenario opens `/`. Its environment determines which home page the browser visits.
+An environment gives a project a base URL. When a test opens `/`, the browser visits the home page at that address.
 
 ## Add a destination
 

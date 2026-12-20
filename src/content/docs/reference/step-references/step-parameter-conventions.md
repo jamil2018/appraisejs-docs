@@ -17,7 +17,7 @@ The sentence for **Assert text** contains two `{string}` placeholders. The edito
 
 ## Read example inputs
 
-Examples come from the built-in catalog. Replace sample locator references with your project’s own records. Keep credential values out of ordinary text fields. Use an authorized configured credential where a step specifically requires one.
+Examples illustrate the input format. Replace sample locators and values with ones from your application. For [Assert text](/reference/step-references/assertion-steps/#assert-text), selecting a heading as the target and entering `New arrivals` checks that the heading contains those words. Keep credential values out of ordinary text fields. Use an authorized configured credential where a step specifically requires one.
 
 The suffix in `browser.assertions.text@1` identifies version 1. A later definition can have a different contract. Check the exact version when comparing two cases.
 
