@@ -1,6 +1,7 @@
 ---
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import LinkIcon from "@lucide/astro/icons/link";
+import ChapterArt from "../ChapterArt.astro";
 import { sections } from "./sections";
 const { entry, sidebar } = Astro.locals.starlightRoute;
 const group = sections(sidebar).find((item) => item.current);
@@ -33,6 +34,13 @@ const Icon = group?.Icon;
   )
 }
 <h1 id="_top">{entry.data.title}</h1>
+{
+  group && (
+    <ChapterArt
+      icon={group.href === "/getting-started/overview/" ? undefined : Icon}
+    />
+  )
+}
 <script>
   const copy = document.querySelector<HTMLButtonElement>(".copy-link");
   let reset: number;

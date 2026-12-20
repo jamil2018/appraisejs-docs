@@ -34,6 +34,7 @@ export default defineConfig({
         "./src/styles/theme.css",
         "./src/styles/global.css",
         "./src/styles/custom.css",
+        "./src/styles/docs-layout.css",
       ],
       components: {
         Sidebar: "./src/components/overrides/Sidebar.astro",

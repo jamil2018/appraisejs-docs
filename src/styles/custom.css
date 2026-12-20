@@ -754,32 +754,6 @@ header.header {
 .doc-chapter a[aria-current="page"] {
   position: relative;
 }
-.doc-chapter a[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: calc(-0.57rem - 3.5px - var(--nested-indent, 0rem));
-  top: calc(50% - 3px);
-  width: 6px;
-  height: 6px;
-  background: currentColor;
-  box-shadow: 0 0 0 3px var(--sl-color-bg-sidebar);
-  border-radius: 50%;
-}
-.right-sidebar-panel h2 {
-  font-size: 1.12rem;
-  font-weight: 500;
-  margin-bottom: 0.7rem;
-}
-.right-sidebar-panel a {
-  font-size: 0.88rem;
-  line-height: 1.45;
-  padding-block: 0.3rem;
-  border-left: 2px solid transparent;
-}
-.right-sidebar-panel a[aria-current="true"] {
-  color: var(--chapter-accent);
-  border-color: currentColor;
-}
 mobile-starlight-toc a[aria-current="true"]::after {
   background-color: var(--chapter-accent);
 }
