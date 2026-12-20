@@ -20,35 +20,45 @@ The next time the code changes, that evidence helps you decide what to test agai
 
 ## How the workspace fits together
 
-“Which tests cover this feature, and what happened the last time they ran?”
+A change just landed. Your first question might be **“What have we already checked?”**
 
-The answer depends on which app you’re testing and where it ran. A [project](/getting-started/onboarding/) keeps the app’s requirements, conversations, tests and results together. Each run records the environment so you can tell which site the browser visited.
+AppraiseJS keeps the tests for one app together with the results of each run. That collection is your [project](/getting-started/onboarding/).
 
-You can ask that question in [Chat](/getting-started/chat/) with a supported provider and follow the answer to the relevant tests and reports. For a quick lookup, local commands can find saved records without a provider.
+Open a previous [report](/run-and-analyze/reports/) and you can see what the browser did and what it actually verified. A passing test might tell you that the app showed “Saved” after an edit. Did it also check that the edit was still there when the user came back?
 
-If a saved test already checks the behavior you care about, you can run it again. If you know the exact steps, you can write them yourself.
+## What if I don’t know which report to open?
+
+You can describe the behavior instead of searching for a test by name. With a connected provider, ask [Chat](/getting-started/chat/), “Which tests cover saving edits, and what happened the last time they ran?”
+
+Open the matching report and read the last step. If a saved test already checks the value when the user returns, you know which test to revisit. If every test stops at the confirmation message, you’ve found a gap.
 
 ## When do I need a Journey?
 
-A [Journey](/getting-started/journey/) is a guided review of one goal, from agreeing on requirements and tests to authorizing a run and checking its evidence. Use it when the team still needs to decide what would count as proof.
+Sometimes the gap is in the requirement itself. Does “come back” mean refreshing the page, or signing in again tomorrow? Each answer calls for a different test.
 
-In this preview, starting a Journey lets the assistant explore the selected site. It proposes criteria for you to clarify and approve. Then it designs scenarios against that approved wording. This is where you can catch a test that performs every action correctly but never checks the outcome.
+A [Journey](/getting-started/journey/) is a guided review of one goal. It keeps the behavior you agree on, the tests you approve and their results together. Use it when you need to settle a question like this before you can judge a result.
 
-AppraiseJS prepares the scenarios you approve using reusable steps. A [published step](/build-tests/template-steps/) has a fixed version, so you can see exactly which behavior a test uses. Where supported, you can also validate, review and publish a custom step for behavior specific to your app.
+This preview requires a connected provider. Starting the Journey allows the assistant to explore the selected site. You clarify and approve the expected behavior. The assistant then proposes scenarios against that wording.
 
-**You still choose whether to run the tests.** Review the prepared selection, target and effects before giving [run permission](/getting-started/finish-journey/#give-permission-to-run). Then compare the [recorded steps](/run-and-analyze/reports/) with the requirement. A skipped check leaves a question open even if every other step passed.
+Look for the step that would catch the problem. If the promise is that edits survive a refresh, the test needs to read the value again **after the refresh**. Once you approve the scenario, AppraiseJS prepares the test using [reusable steps](/build-tests/template-steps/).
+
+## Did we prove it?
+
+You decide whether to run the prepared test. Review the target, selected tests and possible effects before giving [run permission](/getting-started/finish-journey/#give-permission-to-run).
+
+Now you know exactly where to look in the report. If the browser saw “Saved” but skipped the check after refreshing, the question is still open. If it read back the expected value, you have evidence for the behavior you agreed on.
 
 ## What can I take into CI?
 
-For compatible tests, the compiler produces reviewable Playwright or Selenium code. With the same compiler version, plan and target, you get the same source. If the check changes, you can review the difference before handing it to your team.
+Once you trust the check, you may want it to catch the same regression on future builds. For compatible tests, you can review the Playwright or Selenium code the compiler generates. Check that the assertion after the refresh made it into the code.
 
-[Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) can package eligible approved tests as a standalone Playwright project. You can download it without GitHub or review a proposed GitHub Actions setup before opening a pull request.
+[Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) can package eligible approved tests as a standalone Playwright project. You can download it or review a proposed GitHub Actions setup before opening a pull request.
 
 ## What happens on the next change?
 
-You can come back to the saved test, its runs and their reports. **Project knowledge** keeps requirement revisions from Journeys, so you can recover what the team agreed without explaining the feature all over again.
+The next time someone changes how edits are saved, you have a starting point. **Project knowledge** keeps requirement revisions from Journeys. The saved test shows how you checked the promise, and its reports show what happened on each run.
 
-With a registered Git checkout, ask Chat [which tests a change might affect](/getting-started/chat/#decide-what-to-retest). Compare the edit with each test’s last verified revision. One test may already cover the new code while another still needs a run. You choose which ones to revisit.
+With a registered Git checkout, you can ask Chat [which tests the change might affect](/getting-started/chat/#decide-what-to-retest). Compare the edit with the last verified revision for each test. That tells you which results predate the change and helps you decide what to run again.
 
 ## Who controls the workspace?
 
