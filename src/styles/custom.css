@@ -561,19 +561,10 @@ body:not(:has(.landing-root))
   --sl-content-width: 46.5rem;
   --sl-text-h2: 1.55rem;
   --sl-text-h3: 1.18rem;
-  --chapter-accent: #72deae;
-  --chapter-tint: color-mix(
-    in srgb,
-    var(--chapter-accent) 10%,
-    var(--sl-color-bg-sidebar)
-  );
   --ink: hsl(var(--foreground));
   --soft: hsl(var(--secondary));
   --line: hsl(var(--border));
   --quiet: hsl(var(--muted-foreground));
-}
-:root[data-theme="light"] {
-  --chapter-accent: #087253;
 }
 body {
   letter-spacing: -0.012em;
@@ -757,7 +748,7 @@ header.header {
 }
 .sidebar-content a[aria-current="page"] {
   background: var(--chapter-tint);
-  color: var(--chapter-accent);
+  color: var(--chapter-selected);
   font-weight: 600;
 }
 .doc-chapter a[aria-current="page"] {

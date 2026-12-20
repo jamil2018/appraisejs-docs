@@ -14,7 +14,7 @@ import CircleCheck from "@lucide/astro/icons/circle-check";
     align-items: center;
     padding: 0.4rem 0.4rem 1rem;
     font-weight: 500;
-    color: var(--chapter-accent);
+    color: var(--ink);
     font-size: clamp(0.76rem, 2.6vw, 0.88rem);
     line-height: 1.4;
   }
@@ -31,13 +31,16 @@ import CircleCheck from "@lucide/astro/icons/circle-check";
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background: currentColor;
+    border: 2px solid var(--quiet);
   }
   .quality-trace span:nth-child(2)::before {
     width: 0.76rem;
     height: 0.76rem;
-    background: transparent;
-    border: 2px solid currentColor;
+    background: var(--chapter-tint);
+    border-color: var(--chapter-accent);
+  }
+  .quality-trace :global(svg) {
+    color: var(--chapter-accent);
   }
   .quality-trace span:not(:last-child)::after {
     content: "";

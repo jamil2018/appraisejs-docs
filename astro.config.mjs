@@ -22,8 +22,10 @@ export default defineConfig({
     starlight({
       plugins: [starlightNomnoml()],
       title: "AppraiseJS",
+      favicon: "/docs/favicon.svg",
       logo: {
-        src: "./public/logo.svg",
+        light: "./src/assets/docs/logo-light.svg",
+        dark: "./src/assets/docs/logo-dark.svg",
         alt: "",
       },
       description:
