@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 240" fill="none">
+  <defs>
+    <!-- Isometric projection of the three points on the AppraiseJS mark. -->
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line y2="4" stroke="#196cdb" stroke-width="1.5"/>
+    </pattern>
+    <g id="plate" stroke="#135abd" stroke-width="1.25" stroke-linejoin="round">
+      <path fill="#5ba6ff" d="M-85 0v9q0 4 6 7l69 35q10 5 20 0l69-35q6-3 6-7V0"/>
+      <path fill="url(#hatch)" d="M0 43v10q4 0 10-2l69-35q6-3 6-7V0Z"/>
+      <path fill="currentColor" d="M-79-6l69-35q10-5 20 0L79-6Q91 0 79 6L10 41q-10 5-20 0L-79 6Q-91 0-79-6Z"/>
+    </g>
+    <g id="point" stroke="#1660c5" stroke-width="1.5">
+      <ellipse rx="7" ry="3.8" cy="3.5" fill="#4d9aff"/>
+      <ellipse rx="7" ry="3.8" fill="#fff"/>
+    </g>
+    <g id="pin" stroke="#4483dc"><path d="M-4 0H4M0-4V4"/></g>
+  </defs>
+  <g stroke="#4f94ea" stroke-width=".8" opacity=".64">
+    <path d="M42 175 400-4M114 247 461 73M38 71 375 240M170-4 470 146"/>
+    <path stroke-dasharray="3 5" d="M63 242 459 44M101 20 461 200M276 0v240M193 43v154M359 35v171"/>
+  </g>
+  <use xlink:href="#pin" x="101" y="20"/><use xlink:href="#pin" x="410" y="99"/>
+  <use xlink:href="#pin" x="349" y="227"/><use xlink:href="#pin" x="193" y="99"/>
+  <path stroke="#1963c8" stroke-width="2" d="m20 120 103 52 84-42m115 22 90-45-33-17 83-42"/>
+  <use xlink:href="#point" x="64" y="142"/>
+  <use xlink:href="#point" x="412" y="107"/>
+  <use xlink:href="#point" x="379" y="90"/>
+  <g transform="translate(123 170) scale(.37)" color="#e9f4ff">
+    <use xlink:href="#plate"/>
+    <path d="M-41 0-11-15M-24 8 6-7M-7 16 13 6" stroke="#1962c8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(275 162)">
+    <use xlink:href="#plate" color="#b2d6ff"/>
+    <use xlink:href="#plate" y="-23" color="#eff8ff"/>
+    <path stroke="#1869d2" stroke-dasharray="3 3" d="M-85-23v-63M85-23v-63M0 22v-61"/>
+    <use xlink:href="#plate" y="-71" color="#f6fbff"/>
+    <g id="face" transform="translate(0 -71) scale(1 .55)">
+      <circle r="50" fill="#0a55bf" stroke="#1251ae" stroke-width="2"/>
+      <circle r="42" fill="#fff"/>
+      <polyline points="-23,1 -8,16 24,-19" stroke="#1976ee" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <path stroke="#195fc3" stroke-width="1.5" d="m154 185 53 27 32-16"/>
+  <use xlink:href="#point" x="207" y="212"/>
+</svg>
