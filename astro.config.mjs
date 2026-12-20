@@ -61,6 +61,13 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: "Why AppraiseJS?", link: "/getting-started/overview/" },
+            { label: "Release walkthrough", link: "/getting-started/northstar/" },
+          ],
+        },
+        {
+          label: "Draft a first test",
+          collapsed: true,
+          items: [
             { label: "1. Install AppraiseJS", link: "/getting-started/installation/" },
             { label: "2. Register the bookstore", link: "/getting-started/quick-start/" },
             { label: "3. Save the two-step check", link: "/getting-started/creating-tests/" },

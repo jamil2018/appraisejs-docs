@@ -951,7 +951,7 @@ h1#_top {
   text-decoration: underline;
 }
 @media (max-width: 50rem) {
-  main:has(.start-paths) .guide-path {
+  main:has(.start-paths, .workflow) .guide-path {
     display: none;
   }
 

@@ -4,15 +4,12 @@ description: "Use AppraiseJS to connect requirements, browser checks and release
 next: false
 ---
 
-import AppScreen from "../../../components/AppScreen.astro";
-import RunComparison from "../../../components/RunComparison.astro";
+import WalkthroughLink from "../../../components/WalkthroughLink.astro";
 import QualityWorkflow from "../../../components/QualityWorkflow.astro";
 
 AppraiseJS brings quality work into one workspace. Agree on what a feature should do, turn it into browser tests, run them and review the evidence. Share eligible tests through CI and use past results to decide what to retest.
 
 You can trace a failure back to the agreed requirement without piecing together a ticket, a chat thread and a test log.
-
-[See a release decision](#can-we-ship-this-change) · [Quick start](#quick-start)
 
 ## How the workspace fits together
 
@@ -22,60 +19,6 @@ You can trace a failure back to the agreed requirement without piecing together 
 
 Use a **Journey** when a change needs a shared definition of success and proof that it works. An assistant proposes criteria and scenarios. You approve the scope and decide whether the tests may run.
 
-For an exploratory question like “What already covers the home page?”, start in **Chat**. If you know exactly what to check, reuse a **saved test** or write the steps yourself. Neither requires a Journey.
+For a question about existing coverage, start in **Chat**. If you know exactly what to check, reuse a **saved test** or write the steps yourself. Neither requires a Journey.
 
-## Can we ship this change?
-
-**Northstar Books** is our fictional bookstore. The team wants signed-out visitors to see **New arrivals** in the main heading. The check is already clear, so we ran the same saved test twice in a prepared project without an AI provider.
-
-<RunComparison />
-
-<nav class="story-links not-content" aria-label="Explore the bookstore example">
-  <a href="/getting-started/viewing-reports/">Inspect the failed check →</a>
-  <a href="#quick-start">Draft a test</a>
-</nav>
-
-## What the report tells you
-
-A page-load check would give both releases a green light. In the second run, the browser reached the page, then failed on the heading.
-
-<AppScreen name="mismatch" />
-
-If **New arrivals** is still the promise, report a regression. If the team approved **Best sellers**, revise the test and keep the earlier result with the original expectation.
-
-## How a Journey works
-
-What if the brief had only said “promote new books”? A [guided Journey](/getting-started/journey/) would help the team decide whether a footer link counts or the words must appear in the main heading. That decision changes the test.
-
-Starting a Journey permits exploration. Once you approve the proposed criterion and scenario, [run permission](/getting-started/finish-journey/#give-permission-to-run) is a separate decision. Check the target and effects before granting it. The manual runs above illustrate the evidence to look for.
-
-For compatible checks, the team can review generated Playwright or Selenium source. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) supports an optional GitHub Actions setup pull request for eligible Playwright exports.
-
-<span id="working-on-an-existing-project"></span>
-## When the next change lands
-
-After a Journey, the bookstore team can look up the agreed wording in **Project knowledge** and compare the reviewed scenario with its last result. If a new design moves the heading, keep the promise and review how the test finds it.
-
-Now extend the example to the store’s Search and Checkout pages. A pull request changes a price formatter they share. Both tests last passed, but only one ran after the edit. Which would you run next?
-
-| Last passing check | What it tells you |
-| --- | --- |
-| **Search** ran after the change. | The new formatter displayed the item price correctly. |
-| **Checkout** ran before the change. | Only the previous formatter was tested on the order total. |
-
-**Retest Checkout.** The Search run tells you the new formatter worked for an item price. The order total still has evidence only for the previous version.
-
-With a registered Git checkout, ask **Chat** “Which tests are affected by these changes?” Compare each suggested test’s last verified revision with the changed lines and import path. Confirm that the deployment matches the code you’re reviewing.
-
-[Include the Checkout check in planning](/getting-started/chat/#decide-what-to-retest), then review its scope and authorize the run. The suggestion alone starts nothing.
-
-<span id="where-to-start"></span>
-<span id="follow-the-test"></span>
-## Quick start
-
-<nav class="start-paths not-content" aria-label="Try AppraiseJS">
-  <a href="/getting-started/installation/"><strong>Save the bookstore test as a draft</strong><span>No provider · Save a draft and follow a recorded run</span></a>
-  <a href="/getting-started/journey/"><strong>Review a requirement with an assistant</strong><span>Guided Journey preview · Connected provider required</span></a>
-</nav>
-
-**Fresh project limitation.** On the [reviewed build](/getting-started/creating-tests/#save-a-draft-in-a-new-project), you can save and reopen both steps. Publishing the first runnable case is blocked. The recorded report shows one passing test from a separate prepared project.
+<WalkthroughLink />

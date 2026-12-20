@@ -1,0 +1,51 @@
+---
+const destination = "/getting-started/northstar/";
+// Keep old bookmarks useful even with scripts disabled. They land at this link.
+const sections = [
+  "can-we-ship-this-change",
+  "what-the-report-tells-you",
+  "how-a-journey-works",
+  "working-on-an-existing-project",
+  "when-the-next-change-lands",
+  "where-to-start",
+  "follow-the-test",
+  "quick-start",
+];
+---
+
+<div class="invitation">
+  {sections.map((id) => <span id={id} data-walkthrough-anchor />)}
+  <p>
+    When a change lands, which results can you still trust? Trace an approved
+    requirement to the exact check that tested it, then see how the next code
+    change affects what’s worth running again.
+  </p>
+  <a href={destination} data-walkthrough-link>See a release decision →</a>
+</div>
+
+<script>
+  function followMovedSection() {
+    const anchor = document.getElementById(location.hash.slice(1));
+    const link = document.querySelector<HTMLAnchorElement>(
+      "[data-walkthrough-link]",
+    );
+    if (link && anchor?.hasAttribute("data-walkthrough-anchor")) {
+      location.replace(link.href + location.search + location.hash);
+    }
+  }
+  followMovedSection();
+  window.addEventListener("hashchange", followMovedSection);
+</script>
+
+<style>
+  .invitation {
+    margin-top: 1.75rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--line);
+  }
+  .invitation a {
+    display: inline-block;
+    font-weight: 600;
+    text-underline-offset: 0.22em;
+  }
+</style>
