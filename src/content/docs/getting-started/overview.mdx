@@ -6,59 +6,57 @@ next: false
 
 import WalkthroughLink from "../../../components/WalkthroughLink.astro";
 
-AppraiseJS is an open source operating system for quality engineering.
+AppraiseJS is an open source operating system for quality engineering. It connects what you promised users to the tests you run and the evidence behind a release.
 
-A coding agent can build a feature and write its tests in one pass. If it misunderstands what you promised users, the feature and the tests can agree with each other and still be wrong.
+Imagine your team is about to release a sign-in change for **Topology**, a test case management app. Users approved by their organization can sign in three ways — email and password, OAuth or single sign-on (SSO). **Each method must take them to the success screen.**
 
-Writing another test is easy. **Would you stand behind a passing test if you couldn’t say what it proved?**
+Ask a coding agent to “test login” and you might get a passing password test in seconds. **Would you sign off on SSO based on that result?**
 
-We built AppraiseJS so your team can agree on what users should be able to do, then review exactly how a test will check it. Before you ship, you can compare that requirement with the steps that ran and see what passed, what failed and what’s still unverified.
-
-The next time the code changes, that evidence helps you decide what to test again.
+We built AppraiseJS so you can agree on what each test must prove, see what it actually checked and spot what’s still unverified.
 
 <WalkthroughLink />
 
 ## How the workspace fits together
 
-A change just landed. Your first question might be **“What have we already checked?”**
+Before writing another test, you want to know which sign-in methods your team has already checked. AppraiseJS keeps the tests for one app together with their past results. That collection is your [project](/getting-started/onboarding/).
 
-AppraiseJS keeps the tests for one app together with the results of each run. That collection is your [project](/getting-started/onboarding/).
-
-Open a previous [report](/run-and-analyze/reports/) and you can see what the browser did and what it actually verified. A passing test might tell you that the app showed “Saved” after an edit. Did it also check that the edit was still there when the user came back?
+A saved test tells you what someone intended to check. A [report](/run-and-analyze/reports/) tells you what happened on a particular run. Which sign-in method did the browser use? Did it verify the success screen?
 
 ## What if I don’t know which report to open?
 
-You can describe the behavior instead of searching for a test by name. With a connected provider, ask [Chat](/getting-started/chat/), “Which tests cover saving edits, and what happened the last time they ran?”
+You don’t need to remember what someone named a test to find it. With a connected provider, you can ask [Chat](/getting-started/chat/), “Which tests cover sign-in, and what happened the last time they ran?”
 
-Open the matching report and read the last step. If a saved test already checks the value when the user returns, you know which test to revisit. If every test stops at the confirmation message, you’ve found a gap.
+Follow the results to the recorded steps. If the only test you find uses a password, you have a reason to investigate OAuth and SSO. You don’t yet know whether either one works.
 
 ## When do I need a Journey?
 
-Sometimes the gap is in the requirement itself. Does “come back” mean refreshing the page, or signing in again tomorrow? Each answer calls for a different test.
+If you find a saved test that already answers your question, you can reuse it. If the team still needs to agree on what counts as a successful sign-in, a [Journey](/getting-started/journey/) can help.
 
-A [Journey](/getting-started/journey/) is a guided review of one goal. It keeps the behavior you agree on, the tests you approve and their results together. Use it when you need to settle a question like this before you can judge a result.
+A Journey is a guided review of one goal. It keeps the requirements you approve, the proposed tests and the evidence from running them together.
 
-This preview requires a connected provider. Starting the Journey allows the assistant to explore the selected site. You clarify and approve the expected behavior. The assistant then proposes scenarios against that wording.
+For Topology, you could agree on one scenario for each method. Review who signs in, which route they take and what the browser checks at the end. An SSO scenario that stops at the identity provider’s sign-in page would miss the return to Topology.
 
-Look for the step that would catch the problem. If the promise is that edits survive a refresh, the test needs to read the value again **after the refresh**. Once you approve the scenario, AppraiseJS prepares the test using [reusable steps](/build-tests/template-steps/).
+Journeys are in preview and require a connected provider. Starting one permits exploration of the selected site. You approve the criteria before the assistant designs scenarios. AppraiseJS then prepares the scenarios you approve using [reusable steps](/build-tests/template-steps/).
 
 ## Did we prove it?
 
-You decide whether to run the prepared test. Review the target, selected tests and possible effects before giving [run permission](/getting-started/finish-journey/#give-permission-to-run).
+You decide whether to run the prepared tests. Review the target, selection and possible effects before giving [run permission](/getting-started/finish-journey/#give-permission-to-run).
 
-Now you know exactly where to look in the report. If the browser saw “Saved” but skipped the check after refreshing, the question is still open. If it read back the expected value, you have evidence for the behavior you agreed on.
+For each method, check whether an approved user reached the success screen. If the SSO check couldn’t run, record it as unverified. A passing password test can’t fill that gap.
+
+The Topology story illustrates how to review coverage. We didn’t run a live sign-in flow or connect an identity provider for this example.
 
 ## What can I take into CI?
 
-Once you trust the check, you may want it to catch the same regression on future builds. For compatible tests, you can review the Playwright or Selenium code the compiler generates. Check that the assertion after the refresh made it into the code.
+Once you trust a check, you may want it to catch regressions on future builds. For compatible tests, you can review the Playwright or Selenium code the compiler generates. Look for the same final assertion you relied on when reviewing the result.
 
-[Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) can package eligible approved tests as a standalone Playwright project. You can download it or review a proposed GitHub Actions setup before opening a pull request.
+[Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) can package eligible approved tests as a standalone Playwright project. Eligibility depends on the operations and target. Check eligibility before planning to run an authenticated flow in CI.
 
 ## What happens on the next change?
 
-The next time someone changes how edits are saved, you have a starting point. **Project knowledge** keeps requirement revisions from Journeys. The saved test shows how you checked the promise, and its reports show what happened on each run.
+Suppose the team changes how users return from SSO. You can recover the agreed success condition from the Journey requirement revisions in **Project knowledge**. The saved scenario shows how you checked it, and its reports tell you when you last saw it work.
 
-With a registered Git checkout, you can ask Chat [which tests the change might affect](/getting-started/chat/#decide-what-to-retest). Compare the edit with the last verified revision for each test. That tells you which results predate the change and helps you decide what to run again.
+With a registered Git checkout, ask Chat [which tests the change might affect](/getting-started/chat/#decide-what-to-retest). Compare the edit with the last verified revision for each test. If the return path shares code with OAuth, you have a reason to review that check too. You choose what to run again.
 
 ## Who controls the workspace?
 
