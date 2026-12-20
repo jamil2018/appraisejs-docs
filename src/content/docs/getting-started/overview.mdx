@@ -4,6 +4,7 @@ description: "Design browser tests, review results and decide what to retest whe
 prev: false
 ---
 
+import QualityTrace from "../../../components/QualityTrace.astro";
 import AppScreen from "../../../components/AppScreen.astro";
 import WalkthroughLink from "../../../components/WalkthroughLink.astro";
 
@@ -13,7 +14,9 @@ You can agree on the expected behavior, write or review the steps that check it,
 
 <WalkthroughLink />
 
-<AppScreen name="workspace" eager />
+<AppScreen name="workspace" eager>
+  <QualityTrace />
+</AppScreen>
 
 <span id="how-the-workspace-fits-together"></span>
 ## The project workspace

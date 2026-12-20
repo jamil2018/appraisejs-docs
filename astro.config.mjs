@@ -34,6 +34,7 @@ export default defineConfig({
         "./src/styles/custom.css",
       ],
       components: {
+        Sidebar: "./src/components/overrides/Sidebar.astro",
         PageTitle: "./src/components/overrides/PageTitle.astro",
         Head: "./src/components/overrides/Head.astro",
         Header: "./src/components/overrides/Header.astro",

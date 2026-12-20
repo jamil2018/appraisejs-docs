@@ -4,12 +4,19 @@ import LinkIcon from "@lucide/astro/icons/link";
 import { sections } from "./sections";
 const { entry, sidebar } = Astro.locals.starlightRoute;
 const group = sections(sidebar).find((item) => item.current);
+const opening = group && group.href === group.current?.href;
+const Icon = group?.Icon;
 ---
 
 {
   group && (
-    <div class="guide-path">
-      <a href={group.href}>{group.label}</a>
+    <div class:list={["guide-path", { "chapter-opening": opening }]}>
+      <a href={group.href}>
+        {opening && Icon && (
+          <Icon aria-hidden="true" size={19} stroke-width={1.8} />
+        )}
+        {group.label}
+      </a>
       <ChevronRight aria-hidden="true" size={13} />
       <span>{group.current?.label}</span>
       <button
@@ -18,7 +25,7 @@ const group = sections(sidebar).find((item) => item.current);
         aria-label="Copy page link"
       >
         <>
-          <LinkIcon size={14} />
+          <LinkIcon size={14} aria-hidden="true" />
           <span aria-live="polite">Copy link</span>
         </>
       </button>
