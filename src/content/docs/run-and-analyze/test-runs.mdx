@@ -1,51 +1,26 @@
 ---
-title: Test Runs
-description: Create a focused execution with clear scope, environment, and runtime settings.
-sidebar:
-  order: 11
+title: "Test runs"
+description: "Limit scope by suite or tag and follow execution in the run cockpit."
 ---
 
+import AppScreen from "../../../components/AppScreen.astro";
 
-Test runs execute cases by tag selection or explicit case selection.
+Use **Dashboard → All project runs** for the entire project, or expand a module and choose **Runs** to focus on its tests.
 
-## Workflow context
+## Select the scope
 
-Test runs are the handoff from authored assets into execution. This is where you decide exactly what should run and under which conditions.
+Choose **Create run**. **By Tags** finds cases across suites. **By Test Suites** lets you expand a suite and check individual cases. Review the count before saving the selection.
 
-## Do this
+<AppScreen name="suite" />
 
-1. Go to `Test Runs -> Create`.
-2. Choose selection mode (`By Tags` or `By Test Cases`).
-3. Provide run `Name`.
-4. Select `Environment`.
-5. Set `Test Workers Count` (minimum 1).
-6. Select `Browser Engine` (`CHROMIUM`, `FIREFOX`, `WEBKIT`).
-7. Submit.
+## Control execution
 
-Below is a screenshot of the test runs creation screen.
+Enter a unique name, choose the environment and browser, and set the worker count. Start with one worker when debugging so cases run serially. Increase it only when tests can use independent data.
 
-<img
-  src="/docs/media/run-and-analyze/test-runs/create-test-run.png"
-  alt="Test runs creation screen"
-/>
+Choose **Start**. Open **Run cockpit** to compare reported steps with the expected sequence. A pending or skipped step leaves its behavior unverified.
 
-## Minimal example
+## Inspect the logs
 
-- Name: `auth-smoke-local-chromium`
-- Selection mode: `By Tags`
-- Tag: `@smoke`
-- Environment: `Local`
+Choose **View technical logs**. Use **Search run logs** to filter loaded messages. In a long log, **Earlier** and **Later** change the loaded range. Choose **Latest** to follow new lines. Close and reopen the panel to reconnect an interrupted stream.
 
-## What good looks like
-
-Use the details screen to inspect:
-
-- Current run status and result.
-- Linked test cases and selection scope.
-- Run logs and trace artifacts.
-- Linked report access after completion.
-
-## Next step
-
-- [Running Tests](/getting-started/running-tests/)
-- [Reports](/run-and-analyze/reports/)
+Once execution finishes, choose **View Report** to [review the evidence](/run-and-analyze/reports/). Changes to a saved case require another run.

@@ -1,38 +1,18 @@
 ---
-title: Overview
-description: Read the AppraiseJS system in product language after onboarding, then follow links into the advanced internals.
-sidebar:
-  order: 1
+title: "From a scenario to a report"
+description: "Trace the saved case, frozen run inputs and recorded evidence."
 ---
 
-Read this page after the onboarding spine if you want the system story without dropping straight into implementation details.
+When you start Storefront, AppraiseJS records which case, locator, step versions and environment the browser should use. A later edit cannot silently change what that run meant.
 
-AppraiseJS is a local-first platform that keeps four concerns connected: modeling test intent, generating executable artifacts, running tests, and inspecting results.
+## Before execution
 
-## Simplified architecture map
+The local app stores project records in SQLite. The scenario references published Step Definitions and supplies values for each invocation. Test selection resolves the suite and cases.
 
-1. Product model: modules, suites, cases, locators, template steps, environments, and tags.
-2. Sync and generation: AppraiseJS turns the authored model into runnable artifacts and keeps files and database state aligned.
-3. Execution: test runs choose scope, environment, browser, and worker settings.
-4. Results: reports, logs, traces, and metrics feed the debugging and operational workflow.
+## During execution
 
-```nomnoml
-#direction: right
-#stroke: #64748b
-#fill: #f8fafc
-[Authored assets] -> [Sync and generated artifacts]
-[Sync and generated artifacts] -> [Test runs]
-[Test runs] -> [Reports, logs, traces]
-[Reports, logs, traces] -> [Author updates]
-```
+AppraiseJS freezes inputs into a run package called a **runtime capsule**. The runner checks prerequisites and starts an execution attempt. Follow progress in **Run cockpit** or inspect technical logs.
 
-## Read next
+## After execution
 
-- [Execution Lifecycle](/reference/architecture/execution-lifecycle/) for request-to-result runtime flow.
-- [Synchronization Pipeline](/reference/architecture/synchronization-pipeline/) for DB and filesystem parity.
-- [Data and Reporting Model](/reference/architecture/data-model-and-reporting/) for report persistence and metrics.
-- [Runtime Services and APIs](/reference/architecture/runtime-services-and-apis/) for process management, streaming, and artifacts.
-
-## Advanced note
-
-If you are still working through the first-run path, stop here and return to [Overview](/getting-started/overview/), [Installation](/getting-started/installation/), or [Quick Start](/getting-started/quick-start/). The linked pages below this point are intentionally deep-dive material.
+The report links observed results to the selected cases. Compare the [execution lifecycle](/reference/architecture/execution-lifecycle/) with the [report model](/reference/architecture/data-model-and-reporting/) when debugging missing evidence.

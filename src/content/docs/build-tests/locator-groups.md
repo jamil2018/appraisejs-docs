@@ -1,38 +1,16 @@
 ---
-title: Locator Groups
-description: Organize selectors by product area and route so AppraiseJS can suggest the right group automatically.
-sidebar:
-  order: 4
+title: "Locator groups"
+description: "Keep selectors for one route together and distinguish identical controls on different pages."
 ---
 
-Locator groups cluster related selectors and bind them to a module and route context.
+A locator group gives a set of selectors a page context. The home page and the search page may both have an `h1`, but a change to one shouldn’t change the other.
 
-## Workflow context
+## Create a group with its first locator
 
-Locator groups matter because they give captured selectors a route-aware home and make the picker suggestions much more reliable.
+1. In the module, choose **Locators → New locator**.
+2. Enter the element name and selector. Under **Group Resolution**, select **Create new group**.
+3. Enter `Home page` for **Locator Group Name** and `/` for **Route**. Confirm **Catalog** and choose **Save Locator**.
 
-## Do this
+## Reuse a group
 
-1. Go to `Locator Groups -> Create`.
-2. Set `Name` (must be unique).
-3. Select `Module`.
-4. Optionally set `Route` (defaults to `/`).
-5. Save.
-
-## Minimal example
-
-- Name: `Login Page`
-- Module: `Authentication`
-- Route: `/login`
-
-## What good looks like
-
-- Keeps selectors scoped and maintainable.
-- Reduces collision between similarly named locators.
-- Improves discoverability in test-case flow editors.
-- Makes route-based locator suggestions possible during live capture.
-
-## Next step
-
-- [Locators](/build-tests/locators/)
-- [Modules](/build-tests/modules/)
+For the next element on the same page, choose **Use existing group** and select **Home page**. For a different route such as `/search`, create a group for that page. [Inspect the saved locators](/build-tests/locators/) before changing a shared selector.

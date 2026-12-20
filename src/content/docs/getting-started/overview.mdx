@@ -1,74 +1,39 @@
 ---
-title: Overview
-description: What AppraiseJS is and what it can do.
-sidebar:
-  order: 1
+title: "Your first browser test"
+description: "Follow a bookstore from a two-step browser test to a passing run and a failed heading check."
 ---
 
-import CoreCapabilitiesCarousel from "../../../components/CoreCapabilitiesCarousel.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-Modern test automation is fragmented. <br/><br/>
+Northstar Books has a new home page. Before it goes live, can a visitor still see **New arrivals**? Use AppraiseJS to open the page in Chromium and check the heading.
 
-You write scripts in one place, manage test cases in another, run them through a separate pipeline, and debug failures somewhere else. **The more your system grows, the more fragile and disconnected everything becomes.** <br/><br/>
+<div class="guide-actions not-content">
+  <a href="/getting-started/installation/">Install AppraiseJS <span aria-hidden="true">→</span></a>
+  <a href="/getting-started/quick-start/">Already installed? Set up a project</a>
+</div>
 
-AppraiseJS fixes that. <br/><br/>
+<fieldset class="run-comparison not-content">
+  <legend class="sr-only">Compare the results of the bookstore test</legend>
+  <label><input type="radio" name="outcome" value="pass" checked /> Original heading</label>
+  <label><input type="radio" name="outcome" value="fail" /> Changed heading</label>
+  <AppScreen name="steps" eager />
+  <AppScreen name="mismatch" />
+</fieldset>
 
-It brings **test authoring, execution, and analysis** into a single visual system — **without locking you into a proprietary ecosystem**.
+## Follow the test
 
----
+AppraiseJS runs on your computer. You can start with Node.js and a browser, without connecting an AI account.
 
-AppraiseJS is a local-first, visual test authoring, execution, and analysis platform. <br/><br/>
+**Starting from an empty project?** On `appraise-1.0` at `8bbf04a`, you can save a draft, but the app can block publishing your first test. Follow [the draft path](/getting-started/creating-tests/#save-a-draft-in-a-new-project), then use the recordings to follow the two real runs from a prepared project.
 
-Instead of writing and maintaining test code manually, you **model your test flows visually**. AppraiseJS handles the heavy lifting — from **generating test scripts** to **orchestrating execution** and **producing structured reports**.
+<nav class="chapters not-content" aria-label="First browser test">
+  <a href="/getting-started/installation/"><strong>Install AppraiseJS</strong><span>Prepare the local app and Chromium.</span></a>
+  <a href="/getting-started/quick-start/"><strong>Set up the bookstore</strong><span>Serve a one-line page and register its address.</span></a>
+  <a href="/getting-started/creating-tests/"><strong>Build the scenario</strong><span>Tell AppraiseJS where to look and what to expect.</span></a>
+  <a href="/getting-started/running-tests/"><strong>Run in Chromium</strong><span>Choose the suite, environment and browser.</span></a>
+  <a href="/getting-started/viewing-reports/"><strong>Make the test fail</strong><span>Change the heading and compare the two reports.</span></a>
+</nav>
 
----
+## Working on an existing project?
 
-> **Own your tests. Always.**  
-> AppraiseJS generates real, portable test artifacts (Gherkin + Playwright) that can run outside the platform. No lock-in. No proprietary formats.
-
----
-
-## How it works
-
-At a high level, this is how you build and run tests in AppraiseJS:
-
-1. Configure your environment.
-2. Create a module for the product area you want to test.
-3. Create a test case and choose or create its suite and tags from the test case form.
-4. Build the scenario in the flow builder, creating needed locators from the node addition sidebar when a step needs one.
-5. Use blocks, search, and full-screen mode to keep larger flows easier to review.
-6. Run tests with flexible selection (by suite, tags, or specific cases).
-7. Analyze results through a unified reporting system with all execution data in one place.
-
----
-
-## See it in action
-
-See how easily a user can model test scenarios, run them, and analyze results — all within a single workflow.
-
-<video
-  class="overview-demo-video"
-  controls
-  preload="metadata"
-  playsinline
-  src="/docs/media/getting-started/overview/overview.mp4"
->
-  Your browser does not support the overview walkthrough video.
-</video>
-
----
-
-## Who AppraiseJS is for
-
-- QA engineers tired of maintaining brittle, code-heavy test suites
-- Developers who want fast test creation without boilerplate overhead
-- Teams that need shared ownership across QA, dev, and product
-- Organizations that want full control over their test artifacts (no vendor lock-in)
-
----
-
-## Core capabilities
-
-<CoreCapabilitiesCarousel />
-
-If you want to start using these capabilities immediately, continue to [Installation](/getting-started/installation) and then [Quick Start](/getting-started/quick-start).
+Open [Chat](/getting-started/chat/) to count saved scenarios or find a recent run. If you have a feature brief and want help deciding what to test, [review a Journey](/getting-started/journey/) with a connected provider.

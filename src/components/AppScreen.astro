@@ -1,0 +1,49 @@
+---
+import catalog from "../../public/docs/media/getting-started/northstar/index.json";
+interface Props {
+  name: keyof typeof catalog.media;
+  eager?: boolean;
+}
+const { name, eager } = Astro.props;
+const asset = catalog.media[name];
+const { screen, route, task, alt, caption, width, height, file } = asset;
+const base = "/docs/media/getting-started/northstar/";
+const video = "poster" in asset;
+---
+
+<figure
+  class="app-screen not-content"
+  data-task={task}
+  data-tags={asset.tags.join(", ")}
+  data-route={route}
+  data-revision={catalog.revision}
+>
+  {
+    video ? (
+      <video
+        controls
+        playsinline
+        preload="none"
+        aria-label={alt}
+        aria-describedby={name + "-description"}
+        width={width}
+        height={height}
+        poster={base + asset.poster}
+        src={base + file}
+      />
+    ) : (
+      <img
+        src={base + file}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    )
+  }
+  <figcaption id={video ? name + "-description" : undefined}>
+    <strong>{video ? "Video · " : ""}{screen}</strong>
+    {caption}
+  </figcaption>
+</figure>

@@ -1,101 +1,44 @@
 ---
-title: Viewing Reports
-description: Debug a run by moving from report summary to screenshots, logs, and likely root cause.
-sidebar:
-  order: 3
+title: "Read the report"
+description: "Compare a pass and a deliberate text failure on the same local bookstore page."
 ---
 
-import DocHero from "../../../components/DocHero.astro";
-import TaskChecklist from "../../../components/TaskChecklist.astro";
-import OutcomeCard from "../../../components/OutcomeCard.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-<DocHero
-  eyebrow="Reviewing Reports"
-  summary="This tutorial shows you how to review reports and move from summary to screenshots and logs to understand failures."
-  meta={[
-    "Role: people trying to understand the results of their tests",
-    "Time: 5 minutes",
-    "Outcome: understanding the results of your tests",
-  ]}
-/>
-## Before you begin
+If you’re following with a draft, use the screenshots and video here as a worked example. The recorded runs used a prepared Northstar Books project.
 
-<TaskChecklist
-  showTitle={false}
-  items={[
-    "At least one run has completed.",
-    "You can open the Reports list and the linked run details page.",
-    "You are prepared to compare report output with screenshots or logs when needed.",
-  ]}
-/>
-## What you'll finish with
+Look for **Storefront check** at the top of the report. The single pass is for the whole scenario. To see what the browser actually checked, find **Visitors see New arrivals** and choose **View Logs**.
 
-<OutcomeCard title="Understanding the results of your tests" tone="success">
-  You will know how to move from the report list to scenario detail, then use
-  failed-step screenshots and logs only when the summary view stops being
-  enough.
-</OutcomeCard>
+<AppScreen name="report" eager />
 
-## Report structure
+## Change the page
 
-Every run produces a report. Your job is to turn that report into a decision.
+A useful test should catch a mistake. In the bookstore terminal, press **Ctrl+C** and run this version. Leave AppraiseJS running.
 
-Think of the report in layers. Each layer answers a different question:
+```sh
+node -e "require('node:http').createServer((req,res)=>res.end('<h1>Best sellers</h1>')).listen(4173,'127.0.0.1')"
+```
 
-- **Summary →** Did something fail?
-- **Configuration →** Could environment or setup explain it?
-- **Scenario details →** What exactly broke?
-- **Logs / screenshots →** What actually happened at runtime and what was visible at failure?
+Reload [the bookstore](http://127.0.0.1:4173/) and verify **Best sellers**. Leave the scenario unchanged.
 
-Your goal is not to read everything — it is to move layer by layer until you can confidently explain the failure.
+## Run the same check again
 
-## Step by step procedure for reviewing reports
+Create a new run named `Storefront recheck` with the same suite, environment and browser. The video shows the selections. Choose **Start** once you’ve checked them.
 
-1. Open `Reports` and sort or scan for the newest failed or suspicious run.
-2. Open the report and start with the summary totals, environment metadata, and execution context.
-3. Drill into failed scenario rows before opening any external artifacts.
-4. Read the failed step names and durations to decide whether the issue looks like navigation, data setup, locator resolution, or assertion mismatch.
+<AppScreen name="configure" />
 
-Common failure patterns to classify quickly:
+## Find the first difference
 
-- **Navigation issue →** page not loaded, wrong route, redirect problems
-- **Data/setup issue →** missing or incorrect test data
-- **Locator issue →** element not found, not visible, not interactable
-- **Assertion issue →** expected result does not match actual outcome
+The first step still passes. The second reports that the target text did not contain “New arrivals”. This narrows the problem to the heading or its locator. A browser startup failure would have stopped the test earlier.
 
-5. Open linked run logs if you need timing or runtime detail.
-6. Open failed-step screenshots if you need visual context for what was on screen at the failure point.
-7. Decide whether to fix the test, sync drift, adjust environment data, or escalate a likely product defect.
+<AppScreen name="mismatch" />
 
-Below is a screenshot of how a typical report in AppraiseJS looks like.
+Open **View Report** for the failed run. Compare it with **Storefront check** under **Reports**. Both runs finished and produced evidence. Only the first met the expectation.
 
-<img
-  src="/docs/media/getting-started/viewing-reports/report-overview.png"
-  alt="Report overview"
-/>
+<AppScreen name="test-runs" />
 
-> Notice how each scenario includes a view logs button that can be used to open the logs for the scenario.
+## Restore the bookstore
 
-<img
-  src="/docs/media/getting-started/viewing-reports/report-log-view.png"
-  alt="Report log view"
-/>
+Stop the sample server and restart it with [the original command](/getting-started/quick-start/#start-the-bookstore). Use a fresh run name to confirm the fix. When you’re done, stop the sample server with **Ctrl+C**.
 
-> Use logs to understand the runtime details of the scenario execution and also see browser state at the failure point through screenshots.
-
-## Checkpoint
-
-- You can explain the likely failure class before opening any deeper artifact.
-- You know when the report itself is enough and when you need screenshots or logs.
-- You can point to the next corrective action: edit the test, updated environment data, fix stale locators or simply rerun the test.
-
-## Common mistakes
-
-- Treating every failure as a locator problem without reading step order and environment context first.
-- Jumping straight into raw logs before checking the scenario summary and failed step name.
-- Ignoring the selected environment when the route or data state looks wrong.
-- Re-running immediately without first classifying whether the failure is deterministic or flaky.
-
-## Next step
-
-If you still cannot classify the failure, move to [Troubleshooting](/getting-started/troubleshooting/) for symptom-to-fix guidance.
+Try [looking up the results in Chat](/getting-started/chat/) or [reviewing a new feature in a Journey](/getting-started/journey/).

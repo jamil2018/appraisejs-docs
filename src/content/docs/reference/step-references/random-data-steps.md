@@ -1,61 +1,72 @@
 ---
-title: Random Data Steps
-description: Built-in random test data generation steps.
-sidebar:
-  order: 7
+title: Random data
+description: "Generate the value once. Reuse the stored variable when checking what the page saved."
 ---
 
-> Beginners: start with [Template Steps](/build-tests/template-steps/) if you still need the authoring context first. This page is the exact random-data reference.
+Generate the value once. Reuse the stored variable when checking what the page saved.
 
-Source: `src/tests/steps/actions/random_data.step.ts`.
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b/packages/cucumber-runtime/src/step-definitions)
 
-See shared placeholder rules in [Step Parameter Conventions](/reference/step-references/step-parameter-conventions).
+## generate random address and save in variable
 
-Prefer installing published steps with `npx appraisejs@latest add step ...`
-instead of adding the package to your project with `npm install`.
+`When the user generates a random address and stores it inside the variable {string}`
 
-## Use this when
+- `variableName` (string) e.g. `"example"`
 
-Use random-data steps when the scenario needs throwaway values without hard-coding test data in the case itself.
+Definition `browser.random.data.generate.random.address.and.save.in.variable@1`
 
-All random-data steps share one parameter:
+## generate random email and save in variable
 
-| Parameter  | Represents                            | Expected data                                              |
-| ---------- | ------------------------------------- | ---------------------------------------------------------- |
-| `{string}` | Variable key to store generated value | New/existing variable name (for example `generatedEmail`). |
+`When the user generates a random email and stores it inside the variable {string}`
 
-## Step catalog
+- `variableName` (string) e.g. `"example"`
 
-### Install with CLI
+Definition `browser.random.data.generate.random.email.and.save.in.variable@1`
 
-```bash
-npx appraisejs@latest add step random-data/generate-random-first-name-and-save-in-variable
-npx appraisejs@latest add step random-data/generate-random-last-name-and-save-in-variable
-npx appraisejs@latest add step random-data/generate-random-email-and-save-in-variable
-npx appraisejs@latest add step random-data/generate-random-password-and-save-in-variable
-npx appraisejs@latest add step random-data/generate-random-phone-and-save-in-variable
-npx appraisejs@latest add step random-data/generate-random-address-and-save-in-variable
-npx appraisejs@latest add step random-data/generate-random-unique-text-and-save-in-variable
-npx appraisejs@latest add step random-data/generate-random-full-name-and-save-in-variable
-```
+## generate random first name and save in variable
 
-| Signature                                                                            | Generated value      | Example                                                                                           |
-| ------------------------------------------------------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------- |
-| `the user generates a random first name and stores it inside the variable {string}`  | First name string    | `When the user generates a random first name and stores it inside the variable "firstName"`       |
-| `the user generates a random last name and stores it inside the variable {string}`   | Last name string     | `When the user generates a random last name and stores it inside the variable "lastName"`         |
-| `the user generates a random email and stores it inside the variable {string}`       | Email string         | `When the user generates a random email and stores it inside the variable "generatedEmail"`       |
-| `the user generates a random password and stores it inside the variable {string}`    | Password-like string | `When the user generates a random password and stores it inside the variable "generatedPassword"` |
-| `the user generates a random phone and stores it inside the variable {string}`       | Phone string         | `When the user generates a random phone and stores it inside the variable "generatedPhone"`       |
-| `the user generates a random address and stores it inside the variable {string}`     | Address string       | `When the user generates a random address and stores it inside the variable "generatedAddress"`   |
-| `the user generates a random unique text and stores it inside the variable {string}` | Unique text token    | `When the user generates a random unique text and stores it inside the variable "uniqueSlug"`     |
-| `the user generates a random full name and stores it inside the variable {string}`   | Full name string     | `When the user generates a random full name and stores it inside the variable "fullName"`         |
+`When the user generates a random first name and stores it inside the variable {string}`
 
-## Common failures
+- `variableName` (string) e.g. `"example"`
 
-- Generated values are available to later steps through stored-variable access.
-- Missing or invalid variable key usage can cause downstream step failures.
+Definition `browser.random.data.generate.random.first.name.and.save.in.variable@1`
 
-## Related steps
+## generate random full name and save in variable
 
-- [Storage Steps](/reference/step-references/storage-steps/)
-- [Input Steps](/reference/step-references/input-steps/)
+`When the user generates a random full name and stores it inside the variable {string}`
+
+- `variableName` (string) e.g. `"example"`
+
+Definition `browser.random.data.generate.random.full.name.and.save.in.variable@1`
+
+## generate random last name and save in variable
+
+`When the user generates a random last name and stores it inside the variable {string}`
+
+- `variableName` (string) e.g. `"example"`
+
+Definition `browser.random.data.generate.random.last.name.and.save.in.variable@1`
+
+## generate random password and save in variable
+
+`When the user generates a random password and stores it inside the variable {string}`
+
+- `variableName` (string) e.g. `"example"`
+
+Definition `browser.random.data.generate.random.password.and.save.in.variable@1`
+
+## generate random phone and save in variable
+
+`When the user generates a random phone and stores it inside the variable {string}`
+
+- `variableName` (string) e.g. `"example"`
+
+Definition `browser.random.data.generate.random.phone.and.save.in.variable@1`
+
+## generate random unique text and save in variable
+
+`When the user generates a random unique text and stores it inside the variable {string}`
+
+- `variableName` (string) e.g. `"example"`
+
+Definition `browser.random.data.generate.random.unique.text.and.save.in.variable@1`

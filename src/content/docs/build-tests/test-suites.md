@@ -1,44 +1,18 @@
 ---
-title: Test Suites
-description: Group related cases under one feature area so runs and reports stay easier to read.
-sidebar:
-  order: 9
+title: "Test suites"
+description: "Group cases that should run together and verify their selection."
 ---
 
-Test suites bundle related test cases for organization and reporting.
+A suite answers a practical question. Which tests should run before we open the storefront?
 
-## Workflow context
+## Create a suite
 
-Suites are the feature-level container between modules and cases. They make reporting and selective execution more understandable than a flat list of scenarios.
+Expand **Catalog → Test suites** and choose **New suite**. Name it `Storefront`, select the module if prompted and save. If you’re starting with no cases, add them later in the manual editor.
 
-You can create suites ahead of time from the Test Suites screen, or create/select a suite from the test case form while authoring a new case. The standalone screen is still useful when you want to prepare reusable organization before creating cases.
+## Attach a case
 
-## Do this
+Open [Create scenario](/build-tests/test-cases/) from the dashboard or edit an existing case. Under **Test Suites**, select **Storefront**, continue to the flow and save. Return to the suite list to check its scenario count.
 
-Use this path when preparing suites ahead of time:
+## Inspect the selection
 
-1. Go to `Test Suites -> Create`.
-2. Fill `Name` (min 3 chars).
-3. Add `Description`.
-4. Select one `Module`.
-5. Optionally attach `Test Cases` and `Tags`.
-6. Save.
-
-During test case creation, use the suite control in the test case form to create a suite under an existing module or select a suite that already exists.
-
-## Minimal example
-
-- Module: `Authentication`
-- Suite: `Auth Smoke`
-- Cases: `Valid login shows welcome banner`, `Invalid login shows error`
-
-## What good looks like
-
-- Logical grouping by feature or flow.
-- Better run selection and metrics aggregation.
-- Cleaner report slicing by business area.
-
-## Next step
-
-- [Test Cases](/build-tests/test-cases/)
-- [Tags](/build-tests/tags/)
+Open **Create run → By Test Suites**. Expand the suite and confirm the intended cases. When a case belongs to multiple suites and a tag selection is ambiguous, choose the suite explicitly. [See the selection dialog](/run-and-analyze/test-runs/).

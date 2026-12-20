@@ -1,118 +1,134 @@
 ---
-title: Click Steps
-description: Built-in click interaction template steps.
-sidebar:
-  order: 1
+title: Click and pointer actions
+description: "Use a saved locator for a button or link. Reach for coordinates only when the position itself is part of the check."
 ---
 
-> Beginners: start with [Creating Tests](/getting-started/creating-tests/) or [Template Steps](/build-tests/template-steps/) if you need the authoring workflow first. This page is the exact click-step reference.
+Use a saved locator for a button or link. Reach for coordinates only when the position itself is part of the check.
 
-Source: `src/tests/steps/actions/click.step.ts`.
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b/packages/cucumber-runtime/src/step-definitions)
 
-See shared placeholder rules in [Step Parameter Conventions](/reference/step-references/step-parameter-conventions).
+## Click
 
-Prefer installing published steps with `npx appraisejs@latest add step ...`
-instead of adding the package to your project with `npm install`.
+### double click
 
-## Use this when
+`When the user double clicks on the {string} element`
 
-Use click steps when the scenario needs a direct UI action against an existing locator.
+- `elementName` (locator) e.g. `"example-locator"`
 
-## Step catalog
+Definition `browser.click.double.click@1`
 
-### 1. Click element
+### right click
 
-#### Signature
+`When the user right clicks on the {string} element`
 
-`the user clicks on the {string} element`
+- `elementName` (locator) e.g. `"example-locator"`
 
-#### Install with CLI
+Definition `browser.click.right.click@1`
 
-```bash
-npx appraisejs@latest add step click/click
-```
+### Click element
 
-#### What it does
+Click a resolved locator target.
 
-- Resolves locator by name.
-- Performs a standard Playwright click.
+`When the user clicks on the {string} element`
 
-#### Parameters
+- `target` (locator) — Locator reference to click. e.g. `"submit-button"`
 
-| Parameter  | Represents          | Expected data                                     |
-| ---------- | ------------------- | ------------------------------------------------- |
-| `{string}` | Target locator name | Existing locator key (for example `loginButton`). |
+Definition `browser.mouse.click@1`
 
-#### Example
+## Pointer
 
-```gherkin
-When the user clicks on the "loginButton" element
-```
+### Focus element
 
-### 2. Double click element
+Move keyboard focus to a resolved locator.
 
-#### Signature
+`When the user focuses the {string} element`
 
-`the user double clicks on the {string} element`
+- `target` (locator) — Locator reference to focus. e.g. `"title-input"`
 
-#### Install with CLI
+Definition `browser.keyboard.focus@1`
 
-```bash
-npx appraisejs@latest add step click/double-click
-```
+### blur element
 
-#### What it does
+Remove keyboard focus from an element
 
-- Resolves locator by name.
-- Performs `dblclick()` on the matched element.
+`When the user blurs the {string} element`
 
-#### Parameters
+- `elementName` (locator) e.g. `"example-locator"`
 
-| Parameter  | Represents          | Expected data                                 |
-| ---------- | ------------------- | --------------------------------------------- |
-| `{string}` | Target locator name | Existing locator key (for example `rowItem`). |
+Definition `browser.pointer.blur.element@1`
 
-#### Example
+### capture element screenshot
 
-```gherkin
-When the user double clicks on the "rowItem" element
-```
+Capture an element screenshot and store its base64 bytes in a variable
 
-### 3. Right click element
+`When the user captures a screenshot of the {string} element in the variable {string}`
 
-#### Signature
+- `elementName` (locator) e.g. `"example-locator"`
+- `variableName` (string) e.g. `"example"`
 
-`the user right clicks on the {string} element`
+Definition `browser.pointer.capture.element.screenshot@1`
 
-#### Install with CLI
+### click element coordinates
 
-```bash
-npx appraisejs@latest add step click/right-click
-```
+Click an x and y coordinate relative to a locator element
 
-#### What it does
+`When the user clicks coordinates x {int} and y {int} inside the {string} element`
 
-- Resolves locator by name.
-- Performs `click({ button: 'right' })`.
+- `x` (number) e.g. `1`
+- `y` (number) e.g. `1`
+- `elementName` (locator) e.g. `"example-locator"`
 
-#### Parameters
+Definition `browser.pointer.click.element.coordinates@1`
 
-| Parameter  | Represents          | Expected data                                           |
-| ---------- | ------------------- | ------------------------------------------------------- |
-| `{string}` | Target locator name | Existing locator key (for example `contextMenuTarget`). |
+### click page coordinates
 
-#### Example
+Click an exact x and y page coordinate with the mouse pointer
 
-```gherkin
-When the user right clicks on the "contextMenuTarget" element
-```
+`When the user clicks page coordinates x {int} and y {int}`
 
-## Common failures
+- `x` (number) e.g. `1`
+- `y` (number) e.g. `1`
 
-- Step fails if locator cannot be resolved.
-- Step fails if element is not interactable in current page state.
+Definition `browser.pointer.click.page.coordinates@1`
 
-## Related steps
+### drag element to element
 
-- [Hover Steps](/reference/step-references/hover-steps/)
-- [Input Steps](/reference/step-references/input-steps/)
+Drag a source locator and drop it onto a target locator
+
+`When the user drags the {string} element onto the {string} element`
+
+- `sourceName` (locator) e.g. `"example-locator"`
+- `targetName` (locator) e.g. `"example-locator"`
+
+Definition `browser.pointer.drag.element.to.element@1`
+
+### force click element
+
+Force click an element when actionability checks must be bypassed deliberately
+
+`When the user force clicks the {string} element`
+
+- `elementName` (locator) e.g. `"example-locator"`
+
+Definition `browser.pointer.force.click.element@1`
+
+### scroll element into view
+
+Scroll until the target element is inside the viewport
+
+`When the user scrolls the {string} element into view`
+
+- `elementName` (locator) e.g. `"example-locator"`
+
+Definition `browser.pointer.scroll.element.into.view@1`
+
+### scroll page by offset
+
+Scroll the page horizontally and vertically by pixel offsets
+
+`When the user scrolls the page by x {int} and y {int}`
+
+- `x` (number) e.g. `1`
+- `y` (number) e.g. `1`
+
+Definition `browser.pointer.scroll.page.by.offset@1`

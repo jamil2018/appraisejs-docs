@@ -1,50 +1,14 @@
 ---
-title: Template Test Cases
-description: Create reusable flow blueprints when many cases share the same structure.
-sidebar:
-  order: 8
+title: "Case Templates"
+description: "Reuse the sequence of a scenario while choosing inputs for each test case."
 ---
 
-Template test cases let you design scenario blueprints once and instantiate test cases from them.
+If three pages need the same navigation and heading check, save the sequence as a Case Template. Keep each expected heading specific to its page.
 
-## Workflow context
+## Create the template
 
-```nomnoml
-#direction: right
-#stroke: #64748b
-#fill: #f8fafc
-[Template Step Group] -> [Template Step]
-[Template Step] -> [Template Test Case]
-[Template Test Case] -> [Generated Test Case]
-```
+In **Dashboard → Quick Actions**, choose **Create Case Template**. Enter a title such as `Page heading check` and describe what should vary. Choose **Add first step**, pick a Step Definition and fill its inputs. Add the assertion and choose **Save**.
 
-Use template test cases when the flow stays stable but the scenario data varies.
+## Use it for a case
 
-## Do this
-
-1. Go to `Template Test Cases -> Create`.
-2. Enter title and description.
-3. Build the flow in the visual editor.
-4. Save.
-
-## Generate from template
-
-1. Go to `Test Cases -> Create From Template`.
-2. Pick a template test case.
-3. Provide scenario-specific values.
-4. Generate and save.
-
-## Minimal example
-
-- Template: `Standard login flow`
-- Generated cases: `Valid login`, `Invalid password`, `Locked account`
-
-## What good looks like
-
-- Repeated flows with only data variation.
-- Team-wide standardization for common scenarios.
-
-## Next step
-
-- [Test Cases](/build-tests/test-cases/)
-- [Template Steps](/build-tests/template-steps/)
+In a module, open **Test scenarios → New scenario → Use an existing case template**. Pick the template and review the resulting steps. Check the path, locator, expected text and suite for this case. Confirm it appears in the [run selection](/run-and-analyze/test-runs/) before relying on it.

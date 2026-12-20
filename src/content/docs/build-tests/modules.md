@@ -1,42 +1,16 @@
 ---
-title: Modules
-description: Start the asset model by grouping suites and locator work under a stable product area.
-sidebar:
-  order: 1
+title: "Modules"
+description: "Organize suites and locators by the product area they describe."
 ---
 
-Modules are the top-level product areas in AppraiseJS. They give suites and locator groups a stable home so the rest of the test model stays readable.
+Under **Workspace**, choose **+** beside **Modules**. Enter `Catalog`, leave the parent empty for a top-level module and choose **Save**. Expand the new row in the sidebar.
 
-## Workflow context
+## Choose a boundary
 
-```nomnoml
-#direction: right
-#stroke: #64748b
-#fill: #f8fafc
-[Module] -> [Test Suite]
-[Test Suite] -> [Test Case]
-[Module] -> [Locator Group]
-```
+Group tests that change together. A catalog page and its search filters might share one module. Checkout usually deserves another because it has its own forms, effects and release checks.
 
-## Do this
+## Find work in a module
 
-1. Go to `Modules -> Create`.
-2. Enter `Name` (required).
-3. Optionally select `Parent`.
-4. Save.
+Select **Test suites** to group cases, **Test scenarios** to inspect behavior or **Locators** to see which cases use an element. **Runs** and **Reports** narrow execution history to that module.
 
-## Minimal example
-
-- Top-level module: `Authentication`
-- Optional child module: `Authentication / Social Login`
-
-## What good looks like
-
-- Keep top-level modules feature-oriented (`Auth`, `Checkout`, `Admin`).
-- Use one extra child level only when needed.
-- Avoid very broad “misc” modules.
-
-## Next step
-
-- [Test Suites](/build-tests/test-suites/)
-- [Locator Groups](/build-tests/locator-groups/)
+Use **All scenarios** if a case seems missing. Check the selected project and clear any filters before creating a duplicate.

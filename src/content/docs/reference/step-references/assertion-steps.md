@@ -1,196 +1,398 @@
 ---
-title: Assertion Steps
-description: Built-in validation template steps.
-sidebar:
-  order: 8
+title: Assertions
+description: "Choose a check that can catch the mistake you care about. A visible heading can still contain the wrong text."
 ---
 
-> Beginners: start with [Viewing Reports](/getting-started/viewing-reports/) or [Creating Tests](/getting-started/creating-tests/) if you still need the workflow context first. This page is the exact assertion-step reference.
+Choose a check that can catch the mistake you care about. A visible heading can still contain the wrong text.
 
-Source: `src/tests/steps/validations/*.step.ts`.
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b/packages/cucumber-runtime/src/step-definitions)
 
-See shared placeholder rules in [Step Parameter Conventions](/reference/step-references/step-parameter-conventions).
+## Active state assertion
 
-Prefer installing published steps with `npx appraisejs@latest add step ...`
-instead of adding the package to your project with `npm install`.
+### assert element active
 
-## Use this when
+`Then the element {string} should have active status {boolean}`
 
-Use assertion steps when the scenario must validate page text, element state, or route state after an action.
+- `elementName` (locator) e.g. `"example-locator"`
+- `isActive` (boolean) e.g. `true`
 
-## Text assertion steps
+Definition `browser.active.state.assertion.assert.element.active@1`
 
-### 1. Contains text assertion
+## Element property assertion
 
-#### Signature
+### Assert accessible
 
-`the element {string} should {boolean} contain the text {string}`
+Assert that the resolved target exposes an accessible name and role.
 
-#### Install with CLI
+`Then the {string} element should have an accessible name`
 
-```bash
-npx appraisejs@latest add step text-assertion/assert-element-contains-text
-```
+- `target` (locator) — Locator reference to inspect. e.g. `"start-button"`
 
-#### What it does
+Definition `browser.assertions.accessible@1`
 
-- Resolves locator.
-- Reads `textContent()`.
-- Asserts contains or does-not-contain based on boolean flag.
+### Assert field value
 
-#### Parameters
+Assert the exact value of a form control.
 
-| Parameter         | Represents                     | Expected data                                          |
-| ----------------- | ------------------------------ | ------------------------------------------------------ |
-| First `{string}`  | Element locator name           | Existing locator key (for example `toastMessage`).     |
-| `{boolean}`       | Positive or negative assertion | `true` for must contain, `false` for must not contain. |
-| Second `{string}` | Target text                    | Expected literal/partial text value.                   |
+`Then the {string} input value should equal {string}`
 
-#### Example
+- `target` (locator) — Locator reference to inspect. e.g. `"title-input"`
+- `value` (string) — Expected value. e.g. `"Meditate"`
 
-```gherkin
-Then the element "toastMessage" should true contain the text "Saved successfully"
-```
+Definition `browser.assertions.value@1`
 
-### 2. Equals text assertion
+### assert element attribute
 
-#### Signature
+Assert an element attribute exactly, using an empty string for a missing attribute
 
-`the element {string} should {boolean} equal the text {string}`
+`Then the {string} element attribute {string} should equal {string}`
 
-#### Install with CLI
+- `elementName` (locator) e.g. `"example-locator"`
+- `attribute` (string) e.g. `"example"`
+- `expected` (string) e.g. `"example"`
 
-```bash
-npx appraisejs@latest add step text-assertion/assert-element-equals-text
-```
+Definition `browser.element.property.assertion.assert.element.attribute@1`
 
-#### What it does
+### assert element bounding box
 
-- Resolves locator.
-- Reads `textContent()`.
-- Asserts exact equality or inequality based on boolean flag.
+Assert an element bounding-box x, y, width, and height using rounded pixels
 
-#### Parameters
+`Then the {string} element bounding box should be x {int} y {int} width {int} height {int}`
 
-| Parameter         | Represents                     | Expected data                                      |
-| ----------------- | ------------------------------ | -------------------------------------------------- |
-| First `{string}`  | Element locator name           | Existing locator key (for example `pageTitle`).    |
-| `{boolean}`       | Positive or negative assertion | `true` for must equal, `false` for must not equal. |
-| Second `{string}` | Expected exact text            | Exact value expected in element.                   |
+- `elementName` (locator) e.g. `"example-locator"`
+- `x` (number) e.g. `1`
+- `y` (number) e.g. `1`
+- `width` (number) e.g. `1`
+- `height` (number) e.g. `1`
 
-#### Example
+Definition `browser.element.property.assertion.assert.element.bounding.box@1`
 
-```gherkin
-Then the element "pageTitle" should true equal the text "Dashboard"
-```
+### assert element class
 
-## State assertion steps
+Assert whether an element class list contains a class name
 
-### 3. Visibility assertion
+`Then the {string} element should {boolean} have class {string}`
 
-#### Signature
+- `elementName` (locator) e.g. `"example-locator"`
+- `shouldHave` (boolean) e.g. `true`
+- `className` (string) e.g. `"example"`
 
-`the visibility status of the {string} element should be {boolean}`
+Definition `browser.element.property.assertion.assert.element.class@1`
 
-#### Install with CLI
+### assert element count
 
-```bash
-npx appraisejs@latest add step visibility-assertion/assert-element-visible
-```
+Assert the number of elements matched by a locator
 
-#### What it does
+`Then the {string} locator should match {int} elements`
 
-- Resolves locator.
-- Uses Playwright visibility check.
-- Asserts visible/non-visible state.
+- `elementName` (locator) e.g. `"example-locator"`
+- `expected` (number) e.g. `1`
 
-#### Parameters
+Definition `browser.element.property.assertion.assert.element.count@1`
 
-| Parameter   | Represents           | Expected data                                       |
-| ----------- | -------------------- | --------------------------------------------------- |
-| `{string}`  | Element locator name | Existing locator key.                               |
-| `{boolean}` | Expected visibility  | `true` for visible, `false` for hidden/not visible. |
+### assert element css property
 
-#### Example
+Assert a computed CSS property value for an element
 
-```gherkin
-Then the visibility status of the "successBanner" element should be true
-```
+`Then the {string} element css property {string} should equal {string}`
 
-### 4. Active/enabled assertion
+- `elementName` (locator) e.g. `"example-locator"`
+- `property` (string) e.g. `"example"`
+- `expected` (string) e.g. `"example"`
 
-#### Signature
+Definition `browser.element.property.assertion.assert.element.css.property@1`
 
-`the element {string} should have active status {boolean}`
+## Element state assertion
 
-#### Install with CLI
+### Assert checked state
 
-```bash
-npx appraisejs@latest add step active-state-assertion/assert-element-active
-```
+Assert the exact checked state of a form control.
 
-#### What it does
+`Then the {string} element checked status should be {boolean}`
 
-- Resolves locator.
-- Uses Playwright enabled-state check.
-- Asserts enabled/disabled expectation.
+- `target` (locator) — Locator reference to inspect. e.g. `"complete-checkbox"`
+- `checked` (boolean) — Expected checked state. e.g. `true`
 
-#### Parameters
+Definition `browser.assertions.checked@1`
 
-| Parameter   | Represents            | Expected data                                               |
-| ----------- | --------------------- | ----------------------------------------------------------- |
-| `{string}`  | Element locator name  | Existing locator key.                                       |
-| `{boolean}` | Expected active state | `true` for active/enabled, `false` for not active/disabled. |
+### assert element attached
 
-#### Example
+Assert whether an element is attached to the DOM
 
-```gherkin
-Then the element "submitButton" should have active status true
-```
+`Then the {string} element attached status should be {boolean}`
 
-### 5. URL route equality assertion
+- `elementName` (locator) e.g. `"example-locator"`
+- `expected` (boolean) e.g. `true`
 
-#### Signature
+Definition `browser.element.state.assertion.assert.element.attached@1`
 
-`the url route should be equal to {string}`
+### assert element editable
 
-#### Install with CLI
+Assert whether an input or content-editable element is editable
 
-```bash
-npx appraisejs@latest add step navigation-assertion/assert-url-route-equals
-```
+`Then the {string} element editable status should be {boolean}`
 
-#### What it does
+- `elementName` (locator) e.g. `"example-locator"`
+- `expected` (boolean) e.g. `true`
 
-- Waits for network idle.
-- Extracts current pathname from URL.
-- Compares pathname to expected route.
+Definition `browser.element.state.assertion.assert.element.editable@1`
 
-#### Parameters
+### assert element empty
 
-| Parameter  | Represents        | Expected data                          |
-| ---------- | ----------------- | -------------------------------------- |
-| `{string}` | Expected pathname | Route path (for example `/dashboard`). |
+Assert whether an input value or element text is empty
 
-#### Example
+`Then the {string} element empty status should be {boolean}`
 
-```gherkin
-Then the url route should be equal to "/dashboard"
-```
+- `elementName` (locator) e.g. `"example-locator"`
+- `expected` (boolean) e.g. `true`
 
-## Common failures
+Definition `browser.element.state.assertion.assert.element.empty@1`
 
-- Assertions fail when the locator is missing, the expected state is wrong, or the page has not reached the required state yet.
-- Route assertions can fail when the environment or navigation step did not land where you expected.
+### assert element enabled
 
-## Related steps
+Assert whether an element is enabled for interaction
 
-- [Navigation Steps](/reference/step-references/navigation-steps/)
-- [Wait Steps](/reference/step-references/wait-steps/)
+`Then the {string} element enabled status should be {boolean}`
 
-## Known limitation
+- `elementName` (locator) e.g. `"example-locator"`
+- `expected` (boolean) e.g. `true`
 
-The signature below exists but is currently stubbed (no implementation body):
+Definition `browser.element.state.assertion.assert.element.enabled@1`
 
-- `the element {string} should contain the text inside the stored variable {string}`
-- Install with CLI: `npx appraisejs@latest add step text-assertion/assert-element-contains-stored-variable-text`
+### assert element focused
+
+Assert whether an element currently has document focus
+
+`Then the {string} element focused status should be {boolean}`
+
+- `elementName` (locator) e.g. `"example-locator"`
+- `expected` (boolean) e.g. `true`
+
+Definition `browser.element.state.assertion.assert.element.focused@1`
+
+## Visibility assertion
+
+### Assert absent or hidden
+
+Assert that a resolved target is absent from the DOM or not visible.
+
+`Then the {string} element should be hidden or absent`
+
+- `target` (locator) — Locator reference to inspect. e.g. `"error-message"`
+
+Definition `browser.assertions.hidden@1`
+
+### Assert persisted result
+
+Assert that a persisted result is represented by the resolved target.
+
+`Then the persisted {string} element should be visible`
+
+- `target` (locator) — Locator reference containing the persisted result. e.g. `"completion"`
+
+Definition `browser.assertions.persisted@1`
+
+### assert element visible
+
+`Then the visibility status of the {string} element should be {boolean}`
+
+- `elementName` (locator) e.g. `"example-locator"`
+- `isVisible` (boolean) e.g. `true`
+
+Definition `browser.assertions.visibility@1`
+
+### Assert visible
+
+Assert that a resolved locator is visible.
+
+`Then the {string} element should be visible`
+
+- `target` (locator) — Locator reference to inspect. e.g. `"confirmation"`
+
+Definition `browser.assertions.visible@1`
+
+## Browser assertion
+
+### Assert no browser errors
+
+Assert that the page emitted no console errors or uncaught page errors during the scenario.
+
+`Then the browser should have no console or page errors`
+
+Definition `browser.assertions.no-console-errors@1`
+
+### Assert no failed network requests
+
+Assert that the page emitted no failed requests or HTTP error responses during the scenario.
+
+`Then the browser should have no failed network requests`
+
+Definition `browser.assertions.no-failed-network-requests@1`
+
+### Assert no horizontal overflow
+
+Assert that the document width fits within the configured viewport.
+
+`Then the page should have no horizontal overflow`
+
+Definition `browser.assertions.no-horizontal-overflow@1`
+
+### assert browser cookie
+
+Assert a browser cookie value for the current page URL
+
+`Then the browser cookie {string} should equal {string}`
+
+- `name` (string) e.g. `"example"`
+- `expected` (string) e.g. `"example"`
+
+Definition `browser.browser.assertion.assert.browser.cookie@1`
+
+### assert full url
+
+Assert whether the complete current page URL equals an expected URL
+
+`Then the full page url should equal {string}`
+
+- `expected` (string) e.g. `"example"`
+
+Definition `browser.browser.assertion.assert.full.url@1`
+
+### assert local storage value
+
+Assert a localStorage key value for the current page origin
+
+`Then local storage key {string} should equal {string}`
+
+- `key` (string) e.g. `"example"`
+- `expected` (string) e.g. `"example"`
+
+Definition `browser.browser.assertion.assert.local.storage.value@1`
+
+### assert page title
+
+Assert the current browser page title exactly
+
+`Then the page title should equal {string}`
+
+- `expected` (string) e.g. `"example"`
+
+Definition `browser.browser.assertion.assert.page.title@1`
+
+### assert session storage value
+
+Assert a sessionStorage key value for the current page origin
+
+`Then session storage key {string} should equal {string}`
+
+- `key` (string) e.g. `"example"`
+- `expected` (string) e.g. `"example"`
+
+Definition `browser.browser.assertion.assert.session.storage.value@1`
+
+### assert url contains
+
+Assert whether the complete current page URL contains expected text
+
+`Then the full page url should contain {string}`
+
+- `expected` (string) e.g. `"example"`
+
+Definition `browser.browser.assertion.assert.url.contains@1`
+
+## Text assertion
+
+### Assert text
+
+Assert that a resolved target contains expected text.
+
+`Then the {string} element should contain the text {string}`
+
+- `target` (locator) — Locator reference to inspect. e.g. `"result"`
+- `text` (string) — Expected text. e.g. `"Meditate"`
+
+Definition `browser.assertions.text@1`
+
+### Assert ordered texts
+
+Assert that a reviewed collection locator has exactly the expected text values in document order.
+
+`Then the {string} elements should have ordered texts {string}`
+
+- `target` (locator) — Reviewed collection locator whose text values are compared in document order. e.g. `"inventory-item-names"`
+- `expectedTexts` (json) — Ordered array of expected text values. e.g. `["Sauce Labs Backpack","Sauce Labs Bike Light"]`
+
+Definition `browser.assertions.ordered.texts@1`
+
+### assert element contains text
+
+`Then the element {string} should {boolean} contain the text {string}`
+
+- `elementName` (locator) e.g. `"example-locator"`
+- `shouldContain` (boolean) e.g. `true`
+- `elementText` (string) e.g. `"example"`
+
+Definition `browser.assertions.text-contains@1`
+
+### assert element contains stored variable text
+
+`Then the element {string} should contain the text inside the stored variable {string}`
+
+- `elementName` (locator) e.g. `"example-locator"`
+- `variableName` (string) e.g. `"example"`
+
+Definition `browser.text.assertion.assert.element.contains.stored.variable.text@1`
+
+### assert element equals text
+
+`Then the element {string} should {boolean} equal the text {string}`
+
+- `elementName` (locator) e.g. `"example-locator"`
+- `shouldEqual` (boolean) e.g. `true`
+- `elementText` (string) e.g. `"example"`
+
+Definition `browser.text.assertion.assert.element.equals.text@1`
+
+## Download assertion
+
+### assert download path available
+
+Assert whether a stored local download path is available and non-empty
+
+`Then the downloaded path in variable {string} should be available`
+
+- `variableName` (string) e.g. `"example"`
+
+Definition `browser.download.assertion.assert.download.path.available@1`
+
+### assert downloaded filename
+
+Assert a suggested download filename stored by a download action
+
+`Then the downloaded filename in variable {string} should equal {string}`
+
+- `variableName` (string) e.g. `"example"`
+- `expected` (string) e.g. `"example"`
+
+Definition `browser.download.assertion.assert.downloaded.filename@1`
+
+### assert stored download filename
+
+Assert the suggested filename on a stored Playwright download handle
+
+`Then the download in variable {string} should have suggested filename {string}`
+
+- `variableName` (string) e.g. `"example"`
+- `expected` (string) e.g. `"example"`
+
+Definition `browser.download.assertion.assert.stored.download.filename@1`
+
+## Navigation assertion
+
+### assert url route equals
+
+`Then the url route should be equal to {string}`
+
+- `route` (string) e.g. `"example"`
+
+Definition `browser.navigation.assertion.assert.url.route.equals@1`

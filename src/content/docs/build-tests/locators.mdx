@@ -1,122 +1,26 @@
 ---
-title: Locators
-description: Capture stable selectors with the picker or create them manually with enough context to survive reruns.
-sidebar:
-  order: 5
+title: "Locators"
+description: "Pick an element in Chromium or enter a selector manually and review the cases that use it."
 ---
 
-import DocHero from "../../../components/DocHero.astro";
-import UIPath from "../../../components/UIPath.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-<DocHero
-  eyebrow="Build tests"
-  summary="Use locators to give your steps stable element references. In AppraiseJS, the best path is usually route-aware capture through the Chromium picker, not typing selectors blind."
-  meta={[
-    "Job to be done: capture a selector that stays useful later",
-    "Best for: page-level UI interactions",
-    "Related workflow: locator groups and test steps",
-  ]}
-  actions={[
-    { label: "Open Locator Groups", href: "/build-tests/locator-groups/" },
-    {
-      label: "Open Creating Tests",
-      href: "/getting-started/creating-tests/",
-      variant: "secondary",
-    },
-  ]}
-/>
+A locator gives a page element a reusable name. **Page heading** is the name a test author sees. `h1` is the selector the browser uses.
 
-## Workflow context
+## Pick an element in Chromium
 
-```nomnoml
-#direction: right
-#stroke: #64748b
-#fill: #f8fafc
-[Locator Group] -> [Locator]
-[Locator] -> [Template Step Parameter]
-[Template Step Parameter] -> [Test Case]
-```
+Open your module in **Workspace** and choose **Locators → New locator**. Choose **Saved environment** or **Direct URL**, verify the target and choose **Launch Chromium**.
 
-The locator creator matters because it sits between page discovery and durable test authoring. A good locator makes the case editor faster and the rerun more reliable.
+<AppScreen name="new-locator" />
 
-## Create locators ahead of time
+In the browser’s picker panel, start picking. Hover over the heading, select it and confirm **Use selector**. Return to AppraiseJS and review the selector and route.
 
-<UIPath
-  steps={[
-    "Locators",
-    "Create",
-    "Launch Chromium Picker",
-    "Finalize Locator",
-    "Save",
-  ]}
-/>
+## Enter a selector manually
 
-Use this path when you want reusable locators prepared before test case creation.
+Under **Finalize Locator**, enter a locator name and a selector. For the bookstore use `Page heading` and `h1`. Choose the existing **Home page** group or [create a group](/build-tests/locator-groups/) for `/`. Choose **Save Locator**. The run checks the match count for a manual selector.
 
-1. Open `Locators -> Create`.
-2. Choose whether to launch from a saved environment or a direct URL.
-3. Start the Chromium picker and navigate to the target page state if needed.
-4. Click `Start picking`, select the element, review the proposed selector, then confirm it.
-5. Review the autofilled locator name, selector value, route, and locator group suggestion.
-6. Save the locator to an existing group or create a new route-aware group before saving.
+## Check the impact of an edit
 
-Below is a screenshot of the locator creator in action.
+<AppScreen name="locators" />
 
-<img
-  src="/docs/media/build-tests/locators/locator-creator.png"
-  alt="Create Locator screen"
-/>
-
-Below is a screenshot of the locator picker in action.
-
-<img
-  src="/docs/media/build-tests/locators/locator-picker.png"
-  alt="Locator picker interaction"
-/>
-
-Here is the complete flow of creating a locator.
-
-<video
-  controls
-  preload="metadata"
-  playsinline
-  src="/docs/media/build-tests/locators/locator-flow.mp4"
->
-  Your browser does not support the locator flow video.
-</video>
-
-## Create locators while adding a step
-
-You can also create needed locators directly from the node addition sidebar while building a test case. This is the smoother path when you are already in the test case creation flow and discover that an input, click, or assertion step needs a new element reference.
-
-1. Open the test case form.
-2. Add a node from the flow builder.
-3. Choose the step type that needs an element.
-4. Use the node addition sidebar to create a locator or select an existing one.
-5. Save the node and continue building the flow.
-
-<video
-  controls
-  preload="metadata"
-  playsinline
-  src="/docs/media/getting-started/quick-start/creating-locator-inline.mp4"
->
-  Your browser does not support the inline locator creation video.
-</video>
-
-## Minimal example
-
-- Group: `Login Page`
-- Route: `/login`
-- Locators: `emailInput`, `passwordInput`, `submitButton`, `welcomeBanner`
-
-## What good looks like
-
-- The locator name is readable and specific.
-- The selector is stable enough to survive layout changes.
-- The locator group route matches the page where the step actually uses the selector.
-- Locators created during test case creation are named clearly enough to reuse later.
-
-## Next step
-
-Continue to [Test Cases](/build-tests/test-cases/) to see how locator references become executable steps.
+Before changing the selector, open each case under **Used by scenarios**. If a new page has a different heading, consider creating a separate locator. Run the affected cases after saving.

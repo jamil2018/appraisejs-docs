@@ -1,44 +1,24 @@
 ---
-title: Core Concepts
-description: Product-level concepts that explain how AppraiseJS works without forcing a deep technical read.
-sidebar:
-  hidden: true
+title: "How AppraiseJS fits together"
+description: "Learn the difference between project scope, saved steps and execution evidence."
 ---
 
-import DocHero from "../../../components/DocHero.astro";
-import CalloutGrid from "../../../components/CalloutGrid.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-<DocHero
-  eyebrow="Overview"
-  summary="Read this section when you need the mental model behind AppraiseJS, not just the next click in the UI."
-  meta={[
-    "Audience: evaluators, leads, developers",
-    "Focus: product model before deep internals",
-  ]}
-/>
+Think of the bookstore as three separate decisions. Where should the test run? What must happen? What actually happened?
 
-<CalloutGrid
-  items={[
-    {
-      title: "Why AppraiseJS",
-      body: "Use this page to understand the collaboration and maintenance problems AppraiseJS is designed to solve.",
-      href: "/core-concepts/why-appraisejs/",
-      cta: "Read why",
-      tone: "accent",
-    },
-    {
-      title: "Comparison",
-      body: "Use this page when you need to compare AppraiseJS with script-first or multi-tool automation setups.",
-      href: "/core-concepts/comparison/",
-      cta: "Compare approaches",
-      tone: "default",
-    },
-    {
-      title: "Architecture Overview",
-      body: "Start with the simplified system view here before opening the advanced lifecycle and runtime pages.",
-      href: "/core-concepts/architecture-overview/",
-      cta: "Read overview",
-      tone: "success",
-    },
-  ]}
-/>
+## Where to run
+
+A project keeps its own chats, scenarios and history. An [environment](/build-tests/environments/) selects the site address. A [module](/build-tests/modules/) groups tests by product area.
+
+## What to check
+
+A [scenario](/build-tests/test-cases/) contains ordered actions and checks. A [locator](/build-tests/locators/) identifies an element. A [suite](/build-tests/test-suites/) collects scenarios to run together.
+
+<AppScreen name="suites" />
+
+## What happened
+
+Each run records its selection. Revising the heading changes future tests while the previous [report](/run-and-analyze/reports/) remains evidence of the original check.
+
+For a guided example, [run the bookstore test](/getting-started/overview/). For implementation details, [follow a run through the system](/core-concepts/architecture-overview/).

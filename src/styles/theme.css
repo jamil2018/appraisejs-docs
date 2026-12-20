@@ -3,41 +3,39 @@
   --navbar-glass-bg: hsl(var(--background) / 0.72);
   --navbar-border: 1px solid hsl(var(--border) / 0.65);
   --navbar-radius: var(--radius);
-  --doc-surface: 220 35% 11%;
-  --doc-surface-strong: 220 32% 14%;
-  --doc-surface-accent: 158 64% 52%;
+  --doc-surface: 220 4% 11%;
+  --doc-surface-strong: 220 4% 14%;
+  --doc-surface-accent: 211 95% 76%;
   --doc-text-soft: 215 20.2% 72%;
   --doc-measure: 72ch;
   --doc-measure-wide: 86ch;
 
-  --background: 222.2 84% 4.9%;
+  --background: 220 4% 8%;
   --foreground: 210 40% 98%;
 
-  --card: 222.2 84% 7%;
+  --card: 220 4% 9%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 222.2 84% 6%;
+  --popover: 220 4% 9%;
   --popover-foreground: 210 40% 98%;
 
-  /* Tailwind emerald-500 (#10b981) as primary */
-  --primary: 160 84% 39%;
+  --primary: 211 95% 72%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 217.2 32.6% 17.5%;
+  --secondary: 220 5% 18%;
   --secondary-foreground: 210 40% 98%;
 
-  --muted: 217.2 32.6% 17.5%;
+  --muted: 220 5% 18%;
   --muted-foreground: 215 20.2% 65.1%;
 
-  /* Tailwind emerald-400 (#34d399) for accent/secondary highlights */
-  --accent: 158 64% 52%;
+  --accent: 211 95% 76%;
   --accent-foreground: 160 50% 12%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 217.2 32.6% 17.5%;
-  --ring: 160 84% 39%;
+  --border: 220 5% 18%;
+  --ring: 211 95% 72%;
 
   --radius: 0.75rem;
 }

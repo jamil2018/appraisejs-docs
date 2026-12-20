@@ -1,0 +1,39 @@
+---
+title: "Review a Journey"
+description: "Take a feature brief through requirements, scenario design, run permission and evidence review."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+A Journey helps you decide how to test a change. This preview requires a [connected provider](/getting-started/chat/#connect-a-provider) and a site you have permission to explore. You can [run a saved suite](/getting-started/running-tests/) independently.
+
+<AppScreen name="journey" eager />
+
+## Write a brief
+
+Open **New journey**. Select the project, environment, provider and model. For the restored bookstore, try this objective.
+
+> As a signed-out visitor, I can open the home page and see New arrivals in its main heading. Read only this page. Leave all data unchanged.
+
+Review **Additional regression coverage** if it appears. Expand the shared code change and inspect each suggested test. **Include selected** adds checks to planning. **Keep original scope** keeps the brief focused. Editing the objective resets that decision.
+
+## Check the proposed work
+
+1. **Start journey** allows browser exploration. In **Requirements**, inspect what the browser found and answer open questions. An exploration sign-in does not carry over to the tests.
+2. Open **Review criteria**. If the proposal only checks that the page loads, use **Request change** to ask for the heading check. Choose **Approve criteria** when the wording is precise.
+3. In **Scenario design**, look for both the navigation and the assertion. **Allow once** applies to the individual request shown. You still control whether the prepared tests run.
+4. Open **Review run permission**. Verify the environment, exact selection and effects before approving execution.
+
+## Read the outcome
+
+In **Results**, expand each scenario and match its evidence to the approved requirement. If the heading was skipped, the requirement is still open. Review any **Coverage review** suggestions before replacing an older case. **Keep both** preserves both tests.
+
+## Reuse a Journey setup
+
+Open **Studio → Start from Standard** to preview reusable stages for this project. Review a published version in the Journey where you intend to apply it.
+
+<AppScreen name="studio" />
+
+## Resume after an interruption
+
+Reopen the same Journey. Read the blocker and reconnect the original account if prompted. **Refresh and continue** can recheck an interrupted plan when offered. Check saved messages before resending. If an action may already have happened, confirm its effect on the site first.

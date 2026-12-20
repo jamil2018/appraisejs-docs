@@ -1,54 +1,16 @@
 ---
-title: Template Steps
-description: Define reusable behavior blocks that test cases can compose without rewriting logic.
-sidebar:
-  order: 7
+title: "Step Definitions"
+description: "Choose a versioned action or assertion from the published library."
 ---
 
-Template steps are reusable behavior units used inside test-case flows.
+A Step Definition describes one operation and the inputs it accepts. In a scenario, an invocation pairs a specific version with your values. For Northstar Books, **Navigate to URL** takes `/` and **Assert text** takes the heading locator and `New arrivals`.
 
-## Workflow context
+## Find a published step
 
-Template steps are the reusable action and assertion definitions that keep case authoring consistent across the project.
+Open the [local Step Definitions library](http://127.0.0.1:3000/step-definitions) with your project selected. Filter by category and compare the readable sentence, input count and version. In **Scenario flow**, use the plus control and select that definition.
 
-If you want to pull in a published reusable step instead of creating one
-manually, use the AppraiseJS CLI:
+## Change a behavior
 
-```bash
-npx appraisejs@latest add step click/double-click
-```
+Published versions are immutable. For a human-authored definition, create a new version draft, validate its inputs and review the preview before publishing. Source-managed definitions change with the source release. Existing scenarios retain their exact references.
 
-That flow installs the step into `automation/steps`, then runs the template-step
-sync scripts so the step becomes available in the UI. Use the full guide at
-[Install Template Steps with CLI](/reference/operations/install-template-steps-with-cli/)
-when you want the registry-based workflow.
-
-## Do this
-
-1. Go to `Template Steps -> Create`.
-2. Fill `Name`, `Description`, and `Icon`.
-3. Select `Template Step Group`.
-4. Choose `Type` (`ACTION` or `ASSERTION`).
-5. Define `Signature` (Cucumber step text pattern).
-6. Configure `Parameters` (type, order).
-7. Save.
-
-## Minimal example
-
-- Name: `Click element`
-- Type: `ACTION`
-- Signature: `the user clicks on the {string} element`
-- Parameter: locator name
-
-## What good looks like
-
-- `STRING`: free-text input.
-- `NUMBER`: numeric input.
-- `BOOLEAN`: true/false input.
-- `LOCATOR`: locator-name reference resolved at runtime.
-
-## Next step
-
-- [Template Step Groups](/build-tests/template-step-groups/)
-- [Install Template Steps with CLI](/reference/operations/install-template-steps-with-cli/)
-- [Click Steps](/reference/step-references/click-steps/)
+[See the library and draft editor](/reference/operations/install-template-steps-with-cli/) or [browse the step catalog](/reference/).

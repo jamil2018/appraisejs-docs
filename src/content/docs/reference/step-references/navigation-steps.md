@@ -1,142 +1,121 @@
 ---
-title: Navigation Steps
-description: Built-in browser navigation template steps.
-sidebar:
-  order: 3
+title: Navigation and tabs
+description: "Use / to open the selected environment’s home page. Check the active tab after a popup opens."
 ---
 
-> Beginners: start with [Quick Start](/getting-started/quick-start/) or [Running Tests](/getting-started/running-tests/) if you need the operational context first. This page is the exact navigation-step reference.
+Use / to open the selected environment’s home page. Check the active tab after a popup opens.
 
-Source: `src/tests/steps/actions/navigation.step.ts`.
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b/packages/cucumber-runtime/src/step-definitions)
 
-See shared placeholder rules in [Step Parameter Conventions](/reference/step-references/step-parameter-conventions).
+## Navigation
 
-Prefer installing published steps with `npx appraisejs@latest add step ...`
-instead of adding the package to your project with `npm install`.
+### go back
 
-## Use this when
+`When the user goes back to the previous page`
 
-Use navigation steps when the scenario must move to a URL, use the selected environment base URL, reload, or move backward in browser history.
+Definition `browser.navigation.go.back@1`
 
-## Step catalog
+### Navigate to URL
 
-### 1. Navigate to URL
+Navigate to an absolute or environment-relative URL.
 
-#### Signature
+`When the user navigates to the {string} url`
 
-`the user navigates to the {string} url`
+- `url` (string) — Destination URL. e.g. `"/"`
 
-#### Install with CLI
+Definition `browser.navigation.goto@1`
 
-```bash
-npx appraisejs@latest add step navigation/navigate-to-url
-```
+### navigate to environment base url
 
-#### What it does
+Navigate to the base url of the selected environment
 
-- Navigates directly to provided URL.
-- Waits for `domcontentloaded`.
+`When the user navigates to the base url of the selected environment`
 
-#### Parameters
+Definition `browser.navigation.navigate.to.environment.base.url@1`
 
-| Parameter  | Represents      | Expected data                                           |
-| ---------- | --------------- | ------------------------------------------------------- |
-| `{string}` | Destination URL | Absolute URL (for example `https://example.com/login`). |
+### Reload page
 
-#### Example
+Reload the current browser page.
 
-```gherkin
-When the user navigates to the "https://example.com/login" url
-```
+`When the user reloads the page`
 
-### 2. Navigate to selected environment base URL
+Definition `browser.navigation.reload@1`
 
-#### Signature
+## Tabs frames dialogs
 
-`the user navigates to the base url of the selected environment`
+### accept next dialog
 
-#### Install with CLI
+Accept the next browser alert, confirm, or prompt dialog
 
-```bash
-npx appraisejs@latest add step navigation/navigate-to-environment-base-url
-```
+`When the user accepts the next browser dialog`
 
-#### What it does
+Definition `browser.tabs.frames.dialogs.accept.next.dialog@1`
 
-- Reads `ENVIRONMENT` runtime value.
-- Resolves environment config.
-- Navigates to configured `baseUrl`.
+### answer next prompt dialog
 
-#### Parameters
+Accept the next browser prompt dialog with supplied text
 
-- None.
+`When the user answers the next browser prompt with {string}`
 
-#### Example
+- `value` (string) e.g. `"example"`
 
-```gherkin
-When the user navigates to the base url of the selected environment
-```
+Definition `browser.tabs.frames.dialogs.answer.next.prompt.dialog@1`
 
-### 3. Reload page
+### click and switch to popup
 
-#### Signature
+Click an element, wait for a popup tab, and switch the active page to it
 
-`the user reloads the page`
+`When the user clicks the {string} element and switches to the opened popup`
 
-#### Install with CLI
+- `elementName` (locator) e.g. `"example-locator"`
 
-```bash
-npx appraisejs@latest add step navigation/reload
-```
+Definition `browser.tabs.frames.dialogs.click.and.switch.to.popup@1`
 
-#### What it does
+### click element inside frame
 
-- Reloads current page.
-- Waits for `domcontentloaded`.
+Click a locator inside an iframe resolved from the shared locator library
 
-#### Parameters
+`When the user clicks the {string} element inside the {string} frame`
 
-- None.
+- `elementName` (locator) e.g. `"example-locator"`
+- `frameName` (locator) e.g. `"example-locator"`
 
-#### Example
+Definition `browser.tabs.frames.dialogs.click.element.inside.frame@1`
 
-```gherkin
-When the user reloads the page
-```
+### close current browser tab
 
-### 4. Go back to previous page
+Close the current tab and switch to the last remaining browser tab
 
-#### Signature
+`When the user closes the current browser tab`
 
-`the user goes back to the previous page`
+Definition `browser.tabs.frames.dialogs.close.current.browser.tab@1`
 
-#### Install with CLI
+### dismiss next dialog
 
-```bash
-npx appraisejs@latest add step navigation/go-back
-```
+Dismiss the next browser alert, confirm, or prompt dialog
 
-#### What it does
+`When the user dismisses the next browser dialog`
 
-- Executes browser back navigation.
-- Waits for `domcontentloaded`.
+Definition `browser.tabs.frames.dialogs.dismiss.next.dialog@1`
 
-#### Parameters
+### fill element inside frame
 
-- None.
+Fill a locator inside an iframe resolved from the shared locator library
 
-#### Example
+`When the user fills the {string} element inside the {string} frame with {string}`
 
-```gherkin
-When the user goes back to the previous page
-```
+- `elementName` (locator) e.g. `"example-locator"`
+- `frameName` (locator) e.g. `"example-locator"`
+- `value` (string) e.g. `"example"`
 
-## Common failures
+Definition `browser.tabs.frames.dialogs.fill.element.inside.frame@1`
 
-- Environment-based step fails if environment is unset or unknown.
-- Navigation errors bubble up from Playwright as step failures.
+### switch browser tab
 
-## Related steps
+Switch to a browser tab or popup using its zero-based index
 
-- [Wait Steps](/reference/step-references/wait-steps/)
-- [Assertion Steps](/reference/step-references/assertion-steps/)
+`When the user switches to browser tab {int}`
+
+- `index` (number) e.g. `1`
+
+Definition `browser.tabs.frames.dialogs.switch.browser.tab@1`

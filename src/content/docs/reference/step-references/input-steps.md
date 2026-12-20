@@ -1,209 +1,217 @@
 ---
-title: Input Steps
-description: Built-in form and input interaction template steps.
-sidebar:
-  order: 2
+title: Input and keyboard
+description: "Choose a step that matches the control. A dropdown label is the visible text, while its value can be a different string."
 ---
 
-> Beginners: start with [Creating Tests](/getting-started/creating-tests/) or [Locators](/build-tests/locators/) if you still need the workflow context. This page is the exact input-step reference.
+Choose a step that matches the control. A dropdown label is the visible text, while its value can be a different string.
 
-Source: `src/tests/steps/actions/input.step.ts`.
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b/packages/cucumber-runtime/src/step-definitions)
 
-See shared placeholder rules in [Step Parameter Conventions](/reference/step-references/step-parameter-conventions).
+## Forms
 
-Prefer installing published steps with `npx appraisejs@latest add step ...`
-instead of adding the package to your project with `npm install`.
+### choose radio control
 
-## Use this when
+Check a radio button or radio control element
 
-Use input steps when the scenario must type, select, check, uncheck, or inject stored values into a form control.
+`When the user chooses the {string} radio control`
 
-## Step catalog
+- `elementName` (locator) e.g. `"example-locator"`
 
-### 1. Fill input with literal value
+Definition `browser.forms.choose.radio.control@1`
 
-#### Signature
+### fill content editable element
 
-`the user fills in the {string} input field with value {string}`
+Fill a contenteditable rich-text element with text
 
-#### Install with CLI
+`When the user fills the content editable {string} element with {string}`
 
-```bash
-npx appraisejs@latest add step input/fill
-```
+- `elementName` (locator) e.g. `"example-locator"`
+- `value` (string) e.g. `"example"`
 
-#### What it does
+Definition `browser.forms.fill.content.editable.element@1`
 
-- Resolves input locator.
-- Fills input with provided literal value.
+### fill date input
 
-#### Parameters
+Fill a date or datetime input with an ISO-compatible value
 
-| Parameter         | Represents         | Expected data                                    |
-| ----------------- | ------------------ | ------------------------------------------------ |
-| First `{string}`  | Input locator name | Existing locator key (for example `emailInput`). |
-| Second `{string}` | Value to type      | Any text value (for example `qa@example.com`).   |
+`When the user fills the {string} date input with {string}`
 
-#### Example
+- `elementName` (locator) e.g. `"example-locator"`
+- `value` (string) e.g. `"example"`
 
-```gherkin
-When the user fills in the "emailInput" input field with value "qa@example.com"
-```
+Definition `browser.forms.fill.date.input@1`
 
-### 2. Clear field
+### select dropdown option by index
 
-#### Signature
+Select a dropdown option using its zero-based index
 
-`the user clears the {string} field`
+`When the user selects option index {int} from the {string} dropdown`
 
-#### Install with CLI
+- `index` (number) e.g. `1`
+- `elementName` (locator) e.g. `"example-locator"`
 
-```bash
-npx appraisejs@latest add step input/clear
-```
+Definition `browser.forms.select.dropdown.option.by.index@1`
 
-#### What it does
+### select dropdown option by label
 
-- Resolves field locator.
-- Clears existing value using Playwright `clear()`.
+Select a dropdown option using its visible label text
 
-#### Parameters
+`When the user selects label {string} from the {string} dropdown`
 
-| Parameter  | Represents         | Expected data                                   |
-| ---------- | ------------------ | ----------------------------------------------- |
-| `{string}` | Input locator name | Existing locator key (for example `searchBox`). |
+- `label` (string) e.g. `"example"`
+- `elementName` (locator) e.g. `"example-locator"`
 
-#### Example
+Definition `browser.forms.select.dropdown.option.by.label@1`
 
-```gherkin
-When the user clears the "searchBox" field
-```
+### select dropdown option by value
 
-### 3. Select dropdown option
+Select a dropdown option using its HTML value
 
-#### Signature
+`When the user selects value {string} from the {string} dropdown`
 
-`the user selects the {string} option of the {string} dropdown`
+- `value` (string) e.g. `"example"`
+- `elementName` (locator) e.g. `"example-locator"`
 
-#### Install with CLI
+Definition `browser.forms.select.dropdown.option.by.value@1`
 
-```bash
-npx appraisejs@latest add step input/select-dropdown-option
-```
+### upload file
 
-#### What it does
+Upload a local file path through a file input element
 
-- Resolves dropdown locator.
-- Selects the option through `selectOption()`.
+`When the user uploads the file {string} through the {string} input`
 
-#### Parameters
+- `filePath` (string) e.g. `"example"`
+- `elementName` (locator) e.g. `"example-locator"`
 
-| Parameter         | Represents            | Expected data                                    |
-| ----------------- | --------------------- | ------------------------------------------------ |
-| First `{string}`  | Option identifier     | Option value/label (for example `admin`).        |
-| Second `{string}` | Dropdown locator name | Existing locator key (for example `roleSelect`). |
+Definition `browser.forms.upload.file@1`
 
-#### Example
+### upload stored file
 
-```gherkin
-When the user selects the "admin" option of the "roleSelect" dropdown
-```
+Upload a file path read from a stored runtime variable
 
-### 4. Check checkbox
+`When the user uploads the file path in variable {string} through the {string} input`
 
-#### Signature
+- `variableName` (string) e.g. `"example"`
+- `elementName` (locator) e.g. `"example-locator"`
 
-`the user checks the {string} checkbox`
+Definition `browser.forms.upload.stored.file@1`
 
-#### Install with CLI
+## Input
 
-```bash
-npx appraisejs@latest add step input/check
-```
+### Fill field
 
-#### What it does
+Replace a field value through a resolved locator.
 
-- Resolves checkbox locator.
-- Marks checkbox checked.
+`When the user fills in the {string} input field with value {string}`
 
-#### Parameters
+- `target` (locator) — Locator reference to fill. e.g. `"title-input"`
+- `value` (string) — Value to enter. e.g. `"Meditate"`
 
-| Parameter  | Represents            | Expected data                                       |
-| ---------- | --------------------- | --------------------------------------------------- |
-| `{string}` | Checkbox locator name | Existing locator key (for example `termsCheckbox`). |
+Definition `browser.forms.fill@1`
 
-#### Example
+### Fill configured credential
 
-```gherkin
-When the user checks the "termsCheckbox" checkbox
-```
+Fill a field with the credential resolved from the selected environment at runtime.
 
-### 5. Uncheck checkbox
+`When the user fills the {string} field with the configured environment credential`
 
-#### Signature
+- `target` (locator) — Locator reference for the credential field. e.g. `"password-input"`
 
-`the user unchecks the {string} checkbox`
+Definition `browser.forms.fill.configured.credential@1`
 
-#### Install with CLI
+### check
 
-```bash
-npx appraisejs@latest add step input/uncheck
-```
+`When the user checks the {string} checkbox`
 
-#### What it does
+- `elementName` (locator) e.g. `"example-locator"`
 
-- Resolves checkbox locator.
-- Marks checkbox unchecked.
+Definition `browser.input.check@1`
 
-#### Parameters
+### clear
 
-| Parameter  | Represents            | Expected data                                            |
-| ---------- | --------------------- | -------------------------------------------------------- |
-| `{string}` | Checkbox locator name | Existing locator key (for example `newsletterCheckbox`). |
+`When the user clears the {string} field`
 
-#### Example
+- `elementName` (locator) e.g. `"example-locator"`
 
-```gherkin
-When the user unchecks the "newsletterCheckbox" checkbox
-```
+Definition `browser.input.clear@1`
 
-### 6. Fill input from stored variable
+### fill input with stored value
 
-#### Signature
+`When the user fills in the {string} input with data from the stored variable {string}`
 
-`the user fills in the {string} input with data from the stored variable {string}`
+- `fieldName` (locator) e.g. `"example-locator"`
+- `variableName` (string) e.g. `"example"`
 
-#### Install with CLI
+Definition `browser.input.fill.input.with.stored.value@1`
 
-```bash
-npx appraisejs@latest add step input/fill-input-with-stored-value
-```
+### select dropdown option
 
-#### What it does
+`When the user selects the {string} option of the {string} dropdown`
 
-- Reads value from runtime variable store.
-- Resolves input locator.
-- Fills input with stored value.
+- `optionName` (string) e.g. `"example"`
+- `elementName` (locator) e.g. `"example-locator"`
 
-#### Parameters
+Definition `browser.input.select.dropdown.option@1`
 
-| Parameter         | Represents         | Expected data                                                  |
-| ----------------- | ------------------ | -------------------------------------------------------------- |
-| First `{string}`  | Input locator name | Existing locator key (for example `emailInput`).               |
-| Second `{string}` | Variable key       | Existing runtime variable name (for example `generatedEmail`). |
+### uncheck
 
-#### Example
+`When the user unchecks the {string} checkbox`
 
-```gherkin
-When the user fills in the "emailInput" input with data from the stored variable "generatedEmail"
-```
+- `elementName` (locator) e.g. `"example-locator"`
 
-## Common failures
+Definition `browser.input.uncheck@1`
 
-- Any locator lookup failure throws immediately.
-- Stored-variable fill fails when variable key does not exist.
+## Keyboard
 
-## Related steps
+### hold keyboard key down
 
-- [Storage Steps](/reference/step-references/storage-steps/)
-- [Random Data Steps](/reference/step-references/random-data-steps/)
+Hold a keyboard key down until a matching key-up step is used
+
+`When the user holds the {string} keyboard key down`
+
+- `key` (string) e.g. `"example"`
+
+Definition `browser.keyboard.hold.keyboard.key.down@1`
+
+### Press keyboard key
+
+Press a portable Playwright keyboard key or chord.
+
+`When the user presses the keyboard shortcut {string}`
+
+- `key` (string) — Key or chord such as Tab, Enter, or Shift+Tab. e.g. `"Tab"`
+
+Definition `browser.keyboard.press@1`
+
+### press key on element
+
+Press one key or a Playwright key combination while an element is targeted
+
+`When the user presses the {string} key on the {string} element`
+
+- `key` (string) e.g. `"example"`
+- `elementName` (locator) e.g. `"example-locator"`
+
+Definition `browser.keyboard.press.key.on.element@1`
+
+### release keyboard key
+
+Release a keyboard key that was held down
+
+`When the user releases the {string} keyboard key`
+
+- `key` (string) e.g. `"example"`
+
+Definition `browser.keyboard.release.keyboard.key@1`
+
+### type text sequentially
+
+Type text into an element one key at a time with a delay in milliseconds
+
+`When the user types {string} sequentially into the {string} element with delay {int} milliseconds`
+
+- `value` (string) e.g. `"example"`
+- `elementName` (locator) e.g. `"example-locator"`
+- `delay` (number) e.g. `1`
+
+Definition `browser.keyboard.type.text.sequentially@1`

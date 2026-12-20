@@ -1,44 +1,27 @@
 ---
-title: Reference
-description: Concise implementation references for experienced users and maintainers.
-sidebar:
-  hidden: true
+title: "Step reference"
+description: "Look up built-in steps by action, expected outcome or input type."
 ---
 
-import DocHero from "../../../components/DocHero.astro";
-import CalloutGrid from "../../../components/CalloutGrid.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-<DocHero
-  eyebrow="Overview"
-  summary="This section is intentionally concise. If you are still learning the product, use the tutorials and guides first and come back here when you need exact signatures, parameter rules, or deep internals."
-  meta={[
-    "Audience: experienced users",
-    "Focus: exact signatures and advanced mechanics",
-  ]}
-/>
+The **appraise-1.0** library contains 127 built-in Step Definitions at revision `8bbf04a`. Search by the name shown in the editor or choose a task below.
 
-<CalloutGrid
-  items={[
-    {
-      title: "Step references",
-      body: "Exact built-in signatures, parameter meanings, examples, and common failures.",
-      href: "/reference/step-references/step-parameter-conventions/",
-      cta: "Open references",
-      tone: "accent",
-    },
-    {
-      title: "Advanced architecture",
-      body: "Execution lifecycle, sync pipeline, report persistence, and runtime services.",
-      href: "/reference/architecture/execution-lifecycle/",
-      cta: "Open internals",
-      tone: "default",
-    },
-    {
-      title: "Advanced operations",
-      body: "Scripted maintenance and sync workflows when the UI is not the right tool.",
-      href: "/reference/operations/sync-and-scripts/",
-      cta: "Open operations",
-      tone: "success",
-    },
-  ]}
-/>
+<AppScreen name="definitions" />
+
+## Find a step
+
+| I want to… | Reference |
+| --- | --- |
+| Open a page, tab or frame | [Navigation and tabs](/reference/step-references/navigation-steps/) |
+| Click, drag or scroll | [Click and pointer actions](/reference/step-references/click-steps/) |
+| Reveal a menu | [Hover](/reference/step-references/hover-steps/) |
+| Fill a form or press a key | [Input and keyboard](/reference/step-references/input-steps/) |
+| Wait for the next state | [Waits and synchronization](/reference/step-references/wait-steps/) |
+| Keep a value or download a file | [Storage and diagnostics](/reference/step-references/storage-steps/) |
+| Generate a fresh value | [Random data](/reference/step-references/random-data-steps/) |
+| Verify text, visibility or browser state | [Assertions](/reference/step-references/assertion-steps/) |
+
+## Read an entry
+
+Each entry shows the published sentence, named inputs and versioned identifier. Start with [parameter conventions](/reference/step-references/step-parameter-conventions/) or [create a reusable step](/reference/operations/install-template-steps-with-cli/).

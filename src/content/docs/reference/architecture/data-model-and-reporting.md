@@ -1,52 +1,22 @@
 ---
-title: Data and Reporting Model
-description: Core entities, run records, and parsed reporting structure.
-sidebar:
-  order: 4
+title: "Run and report records"
+description: "Distinguish the authored scenario, the case selected for a run and the result recorded in its report."
 ---
 
-AppraiseJS separates authored test design from execution telemetry.
+The bookstore has one saved scenario and two separate results. A count of scenarios answers a different question from a count of executions.
 
-## Authored model (design-time)
+## Authored records
 
-- Structure chain: `Module -> TestSuite -> TestCase -> TestCaseStep`.
-- Reusable behavior: `TemplateStepGroup -> TemplateStep -> TemplateStepParameter`.
-- Selector layer: `LocatorGroup -> Locator`.
-- Target context: `Environment`.
-- Filtering/grouping: `Tag` with `FILTER` and `IDENTIFIER` types.
+A module groups suites and locator groups. A case can belong to more than one suite. Its ordered steps store invocations with exact definition references and inputs. Locator references resolve to project elements.
 
-## Runtime model (execution-time)
+## Execution records
 
-- `TestRun`: one execution instance with `runId`, environment, browser, workers, lifecycle status.
-- `TestRunTestCase`: per-case status/result within the run.
-- `TestRunLog`: persisted normalized log stream keyed by `runId`.
-- `tracePath` and `reportPath`: artifact pointers for debugging and ingestion.
+| Record | What it describes |
+| --- | --- |
+| `TestRun` | The run identity, environment, browser, worker count, status and result. |
+| `TestRunTestCase` | The case selected for that particular execution and its outcome. |
+| `TestRunLog` | Diagnostic messages associated with the run. |
 
-## Report ingestion model
+## Report records
 
-`storeReportFromFile()` parses Cucumber JSON into:
-
-1. `Report`
-2. `ReportFeature` + `ReportFeatureTag`
-3. `ReportScenario` + `ReportScenarioTag`
-4. `ReportStep` and `ReportHook`
-5. `ReportTestCase` links back to `TestRunTestCase`
-
-## Scenario-to-test-case matching
-
-Report ingestion matches scenario outcomes using two strategies:
-
-1. Scenario name prefix extraction from `[TestCaseTitle]`.
-2. Fallback matching via identifier tags between scenario tags and test-case tags.
-
-## Metrics model
-
-- `TestCaseMetrics`: failure rate, consecutive failures, flaky/repeated-failure flags.
-- `TestSuiteMetrics`: last executed timestamp.
-- `DashboardMetrics`: aggregate operational counters used by dashboard cards/drawers.
-
-Current thresholds in metric calculator:
-
-- Recent window: 7 days.
-- Repeated failure: 3+ consecutive failures.
-- Flaky: failure rate > 5% and < 100%.
+A saved report groups the observed features, scenarios, steps and hooks. Match scenario evidence to the original selection before counting a pass. A missing result leaves the behavior unverified. See [execution lifecycle](/reference/architecture/execution-lifecycle/) for how grouped scenarios are matched.

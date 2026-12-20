@@ -1,44 +1,24 @@
 ---
-title: Reports
-description: Read execution outcomes quickly enough to decide what to fix next.
-sidebar:
-  order: 12
+title: "Reports"
+description: "Identify the right saved result and diagnose the earliest failed step."
 ---
 
+import AppScreen from "../../../components/AppScreen.astro";
 
-Reports are generated from Cucumber JSON output after run completion.
+Open **Reports** under the module or **All project reports** on the dashboard. Match the run name and start time before choosing **View**.
 
-## Workflow context
+<AppScreen name="reports" />
 
-Reports are the shortest route from a finished run to a useful debugging decision. Start here before you open raw logs or traces.
+<AppScreen name="review" />
 
-## Do this
+## Read the counts
 
-- `Reports` list page: run-level summary table.
-- Report detail page: pass/fail totals, environment details, scenario-level breakdown.
-- Metric report: `/reports/test-cases`
-- Metric report: `/reports/test-suites`
+Compare **Total Tests**, **Passed**, **Failed** and **Untested** with your selection. Expand **Run evidence and diagnostics**. If AppraiseJS reports missing or mismatched evidence, check the run diagnostics before trusting the totals.
 
-Below is a screenshot of the reports summary screen.
+## Investigate one scenario
 
-<img
-  src="/docs/media/getting-started/viewing-reports/report-overview.png"
-  alt="Reports summary screen"
-/>
+Filter by test case title and open **View Logs**. Find the first failing step. If navigation succeeded, compare the locator and observed value with the expected value. If navigation failed, check the environment first.
 
-## Minimal example
+<AppScreen name="mismatch" />
 
-- Open the newest failed report.
-- Read summary totals and scenario rows.
-- Open logs or traces only for the failed scenario that still looks ambiguous.
-
-## What good looks like
-
-1. Start from failed report rows.
-2. Drill into scenario/step details.
-3. Open run logs and Playwright traces for root-cause analysis.
-
-## Next step
-
-- [Viewing Reports](/getting-started/viewing-reports/)
-- [Dashboard](/run-and-analyze/dashboard/)
+Use **Download recorded run artifacts** when available. Review logs and screenshots for sensitive information before sharing them. Keep the original report and [run the corrected case separately](/run-and-analyze/test-runs/).

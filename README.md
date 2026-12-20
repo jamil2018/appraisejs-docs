@@ -80,3 +80,11 @@ If none is set, the build falls back to `https://appraisejs-docs.vercel.app`.
 - [Starlight documentation](https://starlight.astro.build/)
 - [Astro documentation](https://docs.astro.build)
 - [Astro Discord](https://astro.build/chat)
+
+## Updating the app walkthrough
+
+The [Northstar Books catalog](public/docs/media/getting-started/northstar/index.json) records the core revision, project, route, task, outcome, caption and documentation pages for each capture. Use `AppScreen` in MDX and keep the catalog in sync. Run `node scripts/check-docs-media.mjs` and `npm run build` after editing a guide.
+
+Capture in an isolated project with disposable data. Keep fresh-project drafts separate from a prepared suite. The two recorded results came from running the same Chromium check against headings of “New arrivals” and “Best sellers”. Recheck the first-case save restriction on a fresh project before removing the draft guidance. Recordings are silent and user-controlled. Include the complete sequence in the surrounding text or caption and review each frame for private information.
+
+To refresh the eight step lists, run `node scripts/step-reference.mjs ../appraisejs` with the path to a trusted, installed core checkout at the intended revision. The generator loads the core Step Definitions through that checkout’s TypeScript loader. Review the diff, update the reference overview count and revision, and rebuild. The site build itself needs no core checkout.

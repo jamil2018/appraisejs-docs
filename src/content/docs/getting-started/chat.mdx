@@ -1,0 +1,42 @@
+---
+title: "Ask about a project"
+description: "Use local Chat commands to find saved tests, runs and reports. Learn when a provider receives data."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+Suppose you come back to Northstar Books a week later. Before writing another test, check what the project already covers.
+
+## Count saved scenarios
+
+Open **Chats → New chat**, confirm **Northstar Books** and send `/scenarios` on its own. Choose **Open Test scenarios** to inspect the saved cases. Both bookstore runs used the same scenario, so the count stays at one.
+
+<AppScreen name="chat" />
+
+## Look up results
+
+Send `/runs` to find recent runs or `/report` to look for report evidence. Check the run name and status. A newer pending run can appear ahead of a completed one.
+
+Bare commands work locally. When you use **Ask agent**, AppraiseJS can send your question and a project summary to the selected provider. Keep credentials and private test data out of messages.
+
+## Connect a provider
+
+Open **Integrations → AI providers**. Select a provider, complete its sign-in and return to check the model list. If a window closes early, choose **Cancel sign-in** before trying again.
+
+- **ChatGPT** uses macOS Keychain or Linux Secret Service with `secret-tool`.
+- **Claude Code** requires its native CLI on macOS. Start the built app with `APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true npm run start`.
+- **Grok Build** prepares its CLI on macOS. Wait for preparation to finish before connecting.
+
+In a provider chat, try “Check the latest results for Storefront.” Compare the matching scenario with [the saved report](/run-and-analyze/reports/). Choose the provider and model separately when starting a [Journey](/getting-started/journey/).
+
+## Find saved requirements
+
+In **Workspace → Project knowledge**, search for requirements saved from Journeys. Northstar Books has only independent runs, so there are no revisions yet.
+
+<AppScreen name="knowledge" />
+
+## Decide what to retest
+
+For a registered Git repository, ask “Which tests are affected by these changes?” Expand **Suggested retests** and compare the changed lines, imported files and last tested commit for each case. The comparison uses committed history. Uncommitted edits and runtime dependencies can be missing.
+
+If two tests look equivalent, inspect both before archiving anything. A suggestion in Chat leaves the saved tests intact.

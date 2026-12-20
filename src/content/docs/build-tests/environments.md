@@ -1,36 +1,18 @@
 ---
-title: Environments
-description: Define the target system a run or locator capture should use.
-sidebar:
-  order: 2
+title: "Environments"
+description: "Run one scenario against different base URLs."
 ---
 
-Environments define where AppraiseJS should run tests and where the locator picker should launch.
+The bookstore scenario opens `/`. Its environment determines which home page the browser visits.
 
-## Workflow context
+## Add a destination
 
-An environment matters any time AppraiseJS needs a target URL and, optionally, credentials or API context.
+1. Open **Settings → Manage environments**. Check the project at the top of the list.
+2. Choose **New environment**. Give it a recognizable name such as `Local` and enter the site’s full base URL, including the protocol and port.
+3. Choose **Save**. Open the address from the list and check that you reached the expected site.
 
-## Do this
+For Northstar Books, use `http://127.0.0.1:4173`. If registration already created **Local**, [check its address](/run-and-analyze/settings/) before adding another entry.
 
-1. Go to `Environments -> Create`.
-2. Fill `Name` and `Base URL`.
-3. Optionally fill `API Base URL`, `Username`, and `Password`.
-4. Save.
+## Switch targets
 
-## Minimal example
-
-- `Local` -> `http://localhost:3000`
-- `Staging` -> `https://staging.example.com`
-
-## What good looks like
-
-- Each test run requires one selected environment.
-- Environment-aware navigation and wait steps read this configuration at runtime.
-- The locator creator can launch from a saved environment when you want route-aware selector capture.
-- Base URLs stay accurate enough that navigation failures are meaningful instead of random.
-
-## Next step
-
-- [Locators](/build-tests/locators/)
-- [Test Runs](/run-and-analyze/test-runs/)
+Choose the environment in [Create run](/run-and-analyze/test-runs/). A relative path follows the selected base URL. An absolute destination in the scenario can still send the browser to the original site. Review the steps before running against a different target.

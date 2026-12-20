@@ -53,8 +53,26 @@
     image.className = "docs-image-lightbox__full";
     image.alt = "";
 
-    toolbar.append(caption, closeButton);
-    panel.append(toolbar, image);
+    const zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "docs-image-lightbox__close";
+    zoom.textContent = "Actual size";
+    const viewport = document.createElement("div");
+    viewport.className = "docs-image-lightbox__viewport";
+    viewport.tabIndex = 0;
+    viewport.setAttribute("role", "region");
+    viewport.setAttribute("aria-label", "Screenshot");
+    viewport.append(image);
+    function setZoom(expanded) {
+      viewport.classList.toggle("expanded", expanded);
+      zoom.textContent = expanded ? "Fit image" : "Actual size";
+      viewport.scrollTo(0, 0);
+    }
+    zoom.addEventListener("click", () =>
+      setZoom(!viewport.classList.contains("expanded")),
+    );
+    toolbar.append(caption, zoom, closeButton);
+    panel.append(toolbar, viewport);
     dialog.append(panel);
     document.body.append(dialog);
 
@@ -71,6 +89,7 @@
     });
 
     dialog.addEventListener("close", () => {
+      setZoom(false);
       image.removeAttribute("src");
       image.alt = "";
       caption.textContent = "";
@@ -144,7 +163,6 @@
       event.preventDefault();
       openLightbox(image, image);
     });
-
   }
 
   function enhanceDocsImages() {

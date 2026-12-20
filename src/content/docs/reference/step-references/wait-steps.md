@@ -1,173 +1,164 @@
 ---
-title: Wait Steps
-description: Built-in timing and synchronization template steps.
-sidebar:
-  order: 4
+title: Waits and synchronization
+description: "Wait for the state the next step depends on. A fixed delay can finish before a slow request returns."
 ---
 
-> Beginners: start with [Running Tests](/getting-started/running-tests/) if you are still learning when waits are necessary. This page is the exact synchronization-step reference.
+Wait for the state the next step depends on. A fixed delay can finish before a slow request returns.
 
-Source: `src/tests/steps/actions/wait.step.ts`.
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b/packages/cucumber-runtime/src/step-definitions)
 
-See shared placeholder rules in [Step Parameter Conventions](/reference/step-references/step-parameter-conventions).
+## Synchronization
 
-Prefer installing published steps with `npx appraisejs@latest add step ...`
-instead of adding the package to your project with `npm install`.
+### wait for dialog
 
-## Use this when
+Wait for the next browser dialog and store its message in a runtime variable
 
-Use wait steps when the scenario needs route or element synchronization and fixed-duration waiting is not enough or not appropriate.
+`When the user waits for a dialog and stores its message in {string}`
 
-## Step catalog
+- `variableName` (string) e.g. `"example"`
 
-### 1. Wait for current page load
+Definition `browser.synchronization.wait.for.dialog@1`
 
-#### Signature
+### wait for element state
 
-`the user waits for the current page to be loaded`
+Wait for an element to become attached, detached, visible, or hidden
 
-#### Install with CLI
+`When the user waits for the {string} element state to be {string}`
 
-```bash
-npx appraisejs@latest add step wait/wait-for-page-load
-```
+- `elementName` (locator) e.g. `"example-locator"`
+- `state` (string) e.g. `"example"`
 
-#### What it does
+Definition `browser.synchronization.wait.for.element.state@1`
 
-- Waits for current page to reach `domcontentloaded`.
+### wait for element text
 
-#### Parameters
+Wait until an element contains expected text
 
-- None.
+`When the user waits for the {string} element to contain text {string}`
 
-#### Example
+- `elementName` (locator) e.g. `"example-locator"`
+- `expectedText` (string) e.g. `"example"`
 
-```gherkin
-When the user waits for the current page to be loaded
-```
+Definition `browser.synchronization.wait.for.element.text@1`
 
-### 2. Wait for route to load
+### wait for input value
 
-#### Signature
+Wait until an input element equals an expected value
 
-`the user waits for the route {string} to be loaded`
+`When the user waits for the {string} input value to equal {string}`
 
-#### Install with CLI
+- `elementName` (locator) e.g. `"example-locator"`
+- `expectedValue` (string) e.g. `"example"`
 
-```bash
-npx appraisejs@latest add step wait/wait-for-url-route
-```
+Definition `browser.synchronization.wait.for.input.value@1`
 
-#### What it does
+### wait for load state
 
-- Reads selected environment base URL.
-- Combines base URL with provided route.
-- Waits for full URL match.
+Wait for load, domcontentloaded, or networkidle page state
 
-#### Parameters
+`When the user waits for page load state {string}`
 
-| Parameter  | Represents | Expected data                                             |
-| ---------- | ---------- | --------------------------------------------------------- |
-| `{string}` | Route path | Relative route (for example `/dashboard` or `dashboard`). |
+- `state` (string) e.g. `"example"`
 
-#### Example
+Definition `browser.synchronization.wait.for.load.state@1`
 
-```gherkin
-When the user waits for the route "/dashboard" to be loaded
-```
+### wait for popup
 
-### 3. Wait for element visibility
+Wait for a popup event and store the opened page in a runtime variable
 
-#### Signature
+`When the user waits for a popup and stores it in {string}`
 
-`the user waits for the element {string} to become visible`
+- `variableName` (string) e.g. `"example"`
 
-#### Install with CLI
+Definition `browser.synchronization.wait.for.popup@1`
 
-```bash
-npx appraisejs@latest add step wait/wait-for-element
-```
+### wait for request
 
-#### What it does
+Wait for an outgoing HTTP request whose URL contains expected text
 
-- Resolves locator by name.
-- Waits until selector state is `visible`.
+`When the user waits for a request url containing {string}`
 
-#### Parameters
+- `urlPart` (string) e.g. `"example"`
 
-| Parameter  | Represents   | Expected data                                       |
-| ---------- | ------------ | --------------------------------------------------- |
-| `{string}` | Locator name | Existing locator key (for example `successBanner`). |
+Definition `browser.synchronization.wait.for.request@1`
 
-#### Example
+### wait for response
 
-```gherkin
-When the user waits for the element "successBanner" to become visible
-```
+Wait for an HTTP response whose URL contains text and status equals the expected code
 
-### 4. Wait for element disappearance
+`When the user waits for a response url containing {string} with status {int}`
 
-#### Signature
+- `urlPart` (string) e.g. `"example"`
+- `status` (number) e.g. `1`
 
-`the user waits for the {string} element to disappear`
+Definition `browser.synchronization.wait.for.response@1`
 
-#### Install with CLI
+### wait for url
 
-```bash
-npx appraisejs@latest add step wait/wait-for-element-to-disappear
-```
+Wait until the current URL contains expected text
 
-#### What it does
+`When the user waits for the url to contain {string}`
 
-- Resolves locator by name.
-- Waits until selector state is `hidden`.
+- `expected` (string) e.g. `"example"`
 
-#### Parameters
+Definition `browser.synchronization.wait.for.url@1`
 
-| Parameter  | Represents   | Expected data                                        |
-| ---------- | ------------ | ---------------------------------------------------- |
-| `{string}` | Locator name | Existing locator key (for example `loadingSpinner`). |
+## Wait
 
-#### Example
+### wait for element
 
-```gherkin
-When the user waits for the "loadingSpinner" element to disappear
-```
+Wait for an element to become visible
 
-### 5. Wait fixed duration
+`When the user waits for the element {string} to become visible`
 
-#### Signature
+- `elementName` (locator) e.g. `"example-locator"`
 
-`the user waits for {int} seconds`
+Definition `browser.wait.wait.for.element@1`
 
-#### Install with CLI
+### wait for element to disappear
 
-```bash
-npx appraisejs@latest add step wait/wait-for-specific-amount-of-seconds
-```
+Wait for an element to become hidden or detached
 
-#### What it does
+`When the user waits for the {string} element to disappear`
 
-- Pauses execution for provided seconds.
+- `elementName` (locator) e.g. `"example-locator"`
 
-#### Parameters
+Definition `browser.wait.wait.for.element.to.disappear@1`
 
-| Parameter | Represents          | Expected data                       |
-| --------- | ------------------- | ----------------------------------- |
-| `{int}`   | Duration in seconds | Positive integer (for example `2`). |
+### wait for url route
 
-#### Example
+Wait for the current URL path to match a route
 
-```gherkin
-When the user waits for 2 seconds
-```
+`When the user waits for the route {string} to be loaded`
 
-## Common failures
+- `route` (string) e.g. `"example"`
 
-- Prefer route/element waits over fixed-duration waits where possible.
-- Fixed waits are best as last-resort stabilization steps.
+Definition `browser.wait.wait.for.url.route@1`
 
-## Related steps
+### Wait for duration
 
-- [Navigation Steps](/reference/step-references/navigation-steps/)
-- [Assertion Steps](/reference/step-references/assertion-steps/)
+Wait for a bounded number of seconds.
+
+`When the user waits for {int} seconds`
+
+- `duration` (number) — Duration in seconds. e.g. `1`
+
+Definition `browser.waits.duration@1`
+
+### Wait for page
+
+Wait for the current page load state.
+
+`When the user waits for the current page to be loaded`
+
+Definition `browser.waits.page-ready@1`
+
+### Wait with timeout
+
+Wait using a bounded millisecond timeout.
+
+`When the user waits for {int} milliseconds`
+
+- `timeout` (number) — Timeout in milliseconds. e.g. `1000`
+
+Definition `browser.waits.timeout@1`
