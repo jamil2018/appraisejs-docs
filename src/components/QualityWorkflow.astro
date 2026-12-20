@@ -1,0 +1,111 @@
+---
+const stages = [
+  {
+    name: "Project and environment",
+    href: "/getting-started/onboarding/",
+    detail:
+      "The project identifies the app. The environment tells the browser where to test it.",
+  },
+  {
+    name: "Chat",
+    href: "/getting-started/chat/",
+    detail:
+      "Find tests and reports. With a supported AI provider, ask which checks a change might affect.",
+  },
+  {
+    name: "Journey (preview)",
+    href: "/getting-started/journey/",
+    detail:
+      "A Journey is a guided review of one goal, from agreeing on requirements and tests to authorizing a run and checking its evidence.",
+  },
+  {
+    name: "Tests, runs and reports",
+    href: "/getting-started/viewing-reports/",
+    detail:
+      "A run executes saved steps in the chosen environment. Its report shows what passed, failed or never ran.",
+  },
+  {
+    name: "Project knowledge",
+    href: "/getting-started/chat/#find-saved-requirements",
+    detail:
+      "Compare requirements saved from Journeys with earlier results to decide what to retest.",
+  },
+  {
+    name: "Export & CI",
+    href: "/run-and-analyze/reports/#take-an-approved-check-to-ci",
+    detail:
+      "Review the code the compiler generates. Export eligible approved tests as a Playwright project for CI.",
+  },
+];
+---
+
+<ul
+  class="workflow not-content"
+  aria-label="How the parts of AppraiseJS connect"
+>
+  {
+    stages.map(({ name, href, detail }) => (
+      <li>
+        <a href={href}>{name}</a>
+        <span>{detail}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .workflow {
+    list-style: none;
+    padding: 0;
+    margin-block: 1.1rem;
+  }
+  .workflow li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 29% 1fr;
+    gap: 1rem;
+    padding: 0 0 0.85rem 1.4rem;
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  li:not(:last-child)::before {
+    position: absolute;
+    content: "";
+    top: 0.78em;
+    left: 0.25rem;
+    height: 100%;
+    border-left: 1px solid var(--line);
+  }
+  li::after {
+    position: absolute;
+    content: "";
+    top: calc(0.78em - 0.25rem);
+    left: 0;
+    width: 0.56rem;
+    height: 0.56rem;
+    border: 2px solid var(--sl-color-text-accent);
+    border-radius: 50%;
+    background: hsl(var(--background));
+  }
+  .workflow a {
+    align-self: start;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .workflow a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+  @media (max-width: 42rem) {
+    .workflow li {
+      display: block;
+    }
+    .workflow a {
+      display: block;
+    }
+  }
+</style>

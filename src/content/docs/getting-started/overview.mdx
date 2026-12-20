@@ -1,15 +1,32 @@
 ---
-title: "Can we ship this change?"
+title: "What is AppraiseJS?"
 description: "Use AppraiseJS to connect requirements, browser checks and release evidence, then decide what to retest when code changes."
 next: false
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 import RunComparison from "../../../components/RunComparison.astro";
+import QualityWorkflow from "../../../components/QualityWorkflow.astro";
 
-AppraiseJS is an operating system for quality engineering. Review a test against the behavior you approved, inspect the evidence and send eligible checks to CI. When code changes, use earlier results to [decide what to retest](#when-the-next-change-lands).
+AppraiseJS brings quality work into one workspace. Agree on what a feature should do, turn it into browser tests, run them and review the evidence. Share eligible tests through CI and use past results to decide what to retest.
 
-At **Northstar Books**, a fictional bookstore, the page loaded both times. Compare two manual runs from a prepared project.
+You can trace a failure back to the agreed requirement without piecing together a ticket, a chat thread and a test log.
+
+[See a release decision](#can-we-ship-this-change) · [Quick start](#quick-start)
+
+## How the workspace fits together
+
+<QualityWorkflow />
+
+## When do I need a Journey?
+
+Use a **Journey** when a change needs a shared definition of success and proof that it works. An assistant proposes criteria and scenarios. You approve the scope and decide whether the tests may run.
+
+For an exploratory question like “What already covers the home page?”, start in **Chat**. If you know exactly what to check, reuse a **saved test** or write the steps yourself. Neither requires a Journey.
+
+## Can we ship this change?
+
+**Northstar Books** is our fictional bookstore. The team wants signed-out visitors to see **New arrivals** in the main heading. The check is already clear, so we ran the same saved test twice in a prepared project without an AI provider.
 
 <RunComparison />
 
@@ -28,16 +45,16 @@ If **New arrivals** is still the promise, report a regression. If the team appro
 
 ## How a Journey works
 
-In a [guided Journey](/getting-started/journey/) (preview), your connected assistant turns the approved requirement into a scenario. You review whether it checks the **main heading**. Finding the same words in a footer would give the team false confidence.
+What if the brief had only said “promote new books”? A [guided Journey](/getting-started/journey/) would help the team decide whether a footer link counts or the words must appear in the main heading. That decision changes the test.
 
-Starting the Journey permits exploration. Approving the scenario still leaves [run permission](/getting-started/finish-journey/#give-permission-to-run) with you. After execution, compare the evidence with the approved wording. The manual runs above illustrate that decision.
+Starting a Journey permits exploration. Once you approve the proposed criterion and scenario, [run permission](/getting-started/finish-journey/#give-permission-to-run) is a separate decision. Check the target and effects before granting it. The manual runs above illustrate the evidence to look for.
 
-For compatible tests, review the generated Playwright or Selenium source. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) offers eligible approved tests as a Playwright project, with an optional GitHub Actions setup pull request.
+For compatible checks, the team can review generated Playwright or Selenium source. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) supports an optional GitHub Actions setup pull request for eligible Playwright exports.
 
 <span id="working-on-an-existing-project"></span>
 ## When the next change lands
 
-The bookstore team can reuse the approved wording in **Project knowledge**, the reviewed scenario and the last result for that exact check. If a new design moves the heading, keep the promise and review how the test finds it.
+After a Journey, the bookstore team can look up the agreed wording in **Project knowledge** and compare the reviewed scenario with its last result. If a new design moves the heading, keep the promise and review how the test finds it.
 
 Now extend the example to the store’s Search and Checkout pages. A pull request changes a price formatter they share. Both tests last passed, but only one ran after the edit. Which would you run next?
 
