@@ -28,21 +28,27 @@ You don’t need to remember what someone named a test to find it. With a connec
 
 Follow the results to the recorded steps. If the only test you find uses a password, you have a reason to investigate OAuth and SSO. You don’t yet know whether either one works.
 
-## When do I need a Journey?
+<span id="when-do-i-need-a-journey"></span>
+## Do I need to remember the whole testing workflow?
 
-If you find a saved test that already answers your question, you can reuse it. If the team still needs to agree on what counts as a successful sign-in, a [Journey](/getting-started/journey/) can help.
+No. AppraiseJS has a built-in guided workflow called [Journey](/getting-started/journey/). You bring one testing goal. A Journey guides you from deciding what to prove through reviewing the evidence.
 
-A Journey is a guided review of one goal. It keeps the requirements you approve, the proposed tests and the evidence from running them together.
+For Topology, that goal is to verify all three sign-in methods.
 
-For Topology, you could agree on one scenario for each method. Review who signs in, which route they take and what the browser checks at the end. An SSO scenario that stops at the identity provider’s sign-in page would miss the return to Topology.
+1. **Agree on the outcome.** Approve the requirement that an authorized user must reach Topology’s success screen through each method.
+2. **Review the tests.** The assistant proposes scenarios. Approve the ones that cover the goal, then inspect the steps AppraiseJS prepares for each.
+3. **Choose whether to run.** Approving a scenario doesn’t start a run. Check the target and effects before granting [run permission](/getting-started/finish-journey/#give-permission-to-run).
+4. **Read the results.** Compare the recorded steps for each method with the outcome you approved.
 
-Journeys are in preview and require a connected provider. Starting one permits exploration of the selected site. You approve the criteria before the assistant designs scenarios. AppraiseJS then prepares the scenarios you approve using [reusable steps](/build-tests/template-steps/).
+If a saved test already answers your question, you can reuse it. A Journey helps when you still need to agree on what counts as proof.
+
+Journeys are in preview and require a [connected provider](/getting-started/chat/#connect-a-provider). Starting a Journey allows the assistant to explore the selected site.
 
 ## Did we prove it?
 
-You decide whether to run the prepared tests. Review the target, selection and possible effects before giving [run permission](/getting-started/finish-journey/#give-permission-to-run).
+Suppose the SSO test reached the identity provider’s sign-in page and stopped there. You’d know the redirect worked. You still wouldn’t know whether the user got back into Topology.
 
-For each method, check whether an approved user reached the success screen. If the SSO check couldn’t run, record it as unverified. A passing password test can’t fill that gap.
+That leaves SSO **unverified**, even if the password and OAuth tests both passed.
 
 The Topology story illustrates how to review coverage. We didn’t run a live sign-in flow or connect an identity provider for this example.
 
