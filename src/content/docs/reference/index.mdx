@@ -1,13 +1,14 @@
 ---
-title: "Step reference"
-description: "Look up built-in steps by action, expected outcome or input type."
+title: "Reference"
+description: "Look up step inputs, runtime records and step library maintenance commands."
+prev: false
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-The **appraise-1.0** library contains 127 built-in Step Definitions at revision `8bbf04a`. Search by the name shown in the editor or choose a task below.
+Use the [step index](#find-a-step) to look up an operation and its inputs while editing a test. For implementation details, see [runtime and data](#runtime-and-data) or [step library maintenance](#step-library-maintenance).
 
-<AppScreen name="definitions" />
+The catalog covers the 127 built-in step definitions in `appraise-1.0` at revision `8bbf04a`. Search by the name shown in the editor or choose an action below.
 
 ## Find a step
 
@@ -24,4 +25,14 @@ The **appraise-1.0** library contains 127 built-in Step Definitions at revision 
 
 ## Read an entry
 
-Each entry shows the published sentence, named inputs and versioned identifier. Start with [parameter conventions](/reference/step-references/step-parameter-conventions/) or [create a reusable step](/reference/operations/install-template-steps-with-cli/).
+Each entry lists the published sentence, named inputs and versioned identifier. See [step inputs](/reference/step-references/step-parameter-conventions/) for the value types and [Assert text](/reference/step-references/assertion-steps/#assert-text) for an example.
+
+<AppScreen name="definitions" />
+
+## Runtime and data
+
+Follow the [execution lifecycle](/reference/architecture/execution-lifecycle/) to see how a run produces [report records](/reference/architecture/data-model-and-reporting/). For troubleshooting, check [where changes are saved](/reference/architecture/synchronization-pipeline/) and [runtime diagnostics](/reference/architecture/runtime-services-and-apis/).
+
+## Step library maintenance
+
+[Refresh built-in steps](/reference/operations/sync-and-scripts/) after setting up a checkout. To add a custom operation, [review and publish a step definition](/reference/operations/install-template-steps-with-cli/).

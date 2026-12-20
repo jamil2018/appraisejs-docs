@@ -668,6 +668,13 @@ header.header {
   text-transform: uppercase;
   color: var(--quiet);
 }
+.sidebar-content .top-level ul .large {
+  font-size: 0.9rem;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 500;
+  color: var(--sl-color-gray-1);
+}
 .sidebar-content .top-level summary {
   padding: 0.34rem 0.55rem;
 }
@@ -951,10 +958,6 @@ h1#_top {
   text-decoration: underline;
 }
 @media (max-width: 50rem) {
-  main:has(.start-paths, [data-walkthrough-link]) .guide-path {
-    display: none;
-  }
-
   .sl-markdown-content .start-paths a {
     padding-block: 0.7rem;
   }

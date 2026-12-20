@@ -60,50 +60,26 @@ export default defineConfig({
           label: "Get started",
           collapsed: true,
           items: [
-            { label: "Why AppraiseJS?", link: "/getting-started/overview/" },
-            { label: "Release walkthrough", link: "/getting-started/northstar/" },
-          ],
-        },
-        {
-          label: "Draft a first test",
-          collapsed: true,
-          items: [
-            { label: "1. Install AppraiseJS", link: "/getting-started/installation/" },
-            { label: "2. Register the bookstore", link: "/getting-started/quick-start/" },
-            { label: "3. Save the two-step check", link: "/getting-started/creating-tests/" },
-            { label: "4. Follow a recorded run", link: "/getting-started/running-tests/" },
-            { label: "5. Read the report", link: "/getting-started/viewing-reports/" },
-          ],
-        },
-        {
-          label: "Guided Journey",
-          collapsed: true,
-          items: [
-            { label: "Plan your first Journey", link: "/getting-started/journey/" },
-            { label: "Run tests and close the Journey", link: "/getting-started/finish-journey/" },
-          ],
-        },
-        {
-          label: "How-to guides",
-          collapsed: true,
-          items: [
-            { label: "Test your own site", link: "/getting-started/onboarding/" },
-            { label: "Connect an AI provider", link: "/getting-started/chat/" },
-            { label: "Compare two runs", link: "/getting-started/manual-testing/" },
-            { label: "Investigate a failure", link: "/getting-started/troubleshooting/" },
-          ],
-        },
-        {
-          label: "Core concepts",
-          collapsed: true,
-          items: [
-            { label: "Overview", link: "/core-concepts/" },
+            { label: "Overview", link: "/getting-started/overview/" },
+            { label: "Install AppraiseJS", link: "/getting-started/installation/" },
             {
-              label: "Why AppraiseJS",
-              link: "/core-concepts/why-appraisejs/",
+              label: "First test",
+              items: [
+                { label: "Set up the sample app", link: "/getting-started/quick-start/" },
+                { label: "Save a draft", link: "/getting-started/creating-tests/" },
+                { label: "Follow a recorded run", link: "/getting-started/running-tests/" },
+                { label: "Read the report", link: "/getting-started/viewing-reports/" },
+              ],
             },
-            { label: "Comparison", link: "/core-concepts/comparison/" },
-            { label: "Architecture Overview", link: "/core-concepts/architecture-overview/" },
+          ],
+        },
+        {
+          label: "Chat and Journeys",
+          collapsed: true,
+          items: [
+            { label: "Chat and AI providers", link: "/getting-started/chat/" },
+            { label: "Plan a Journey (preview)", link: "/getting-started/journey/" },
+            { label: "Run and review a Journey", link: "/getting-started/finish-journey/" },
           ],
         },
         {
@@ -111,46 +87,85 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: "Overview", link: "/build-tests/" },
-            { label: "Modules", link: "/build-tests/modules/" },
-            { label: "Environments", link: "/build-tests/environments/" },
-            { label: "Locator Groups", link: "/build-tests/locator-groups/" },
-            { label: "Locators", link: "/build-tests/locators/" },
-            { label: "Test Suites", link: "/build-tests/test-suites/" },
-            { label: "Test Cases", link: "/build-tests/test-cases/" },
+            { label: "Test cases", link: "/build-tests/test-cases/" },
             {
-              label: "Step categories",
-              link: "/build-tests/template-step-groups/",
+              label: "Set up a project",
+              collapsed: true,
+              items: [
+                { label: "Project settings", link: "/run-and-analyze/settings/" },
+                { label: "Environments", link: "/build-tests/environments/" },
+                { label: "Modules", link: "/build-tests/modules/" },
+              ],
             },
-            { label: "Step Definitions", link: "/build-tests/template-steps/" },
             {
-              label: "Case Templates",
-              link: "/build-tests/template-test-cases/",
+              label: "Organize tests",
+              collapsed: true,
+              items: [
+                { label: "Test suites", link: "/build-tests/test-suites/" },
+                { label: "Tags", link: "/build-tests/tags/" },
+              ],
             },
-            { label: "Tags", link: "/build-tests/tags/" },
+            {
+              label: "Find page elements",
+              collapsed: true,
+              items: [
+                { label: "Locators", link: "/build-tests/locators/" },
+                { label: "Locator groups", link: "/build-tests/locator-groups/" },
+              ],
+            },
+            {
+              label: "Reuse steps and tests",
+              collapsed: true,
+              items: [
+                { label: "Step definitions", link: "/build-tests/template-steps/" },
+                { label: "Step categories", link: "/build-tests/template-step-groups/" },
+                { label: "Case templates", link: "/build-tests/template-test-cases/" },
+              ],
+            },
           ],
         },
         {
-          label: "Run and analyze",
+          label: "Runs and reports",
           collapsed: true,
           items: [
             { label: "Overview", link: "/run-and-analyze/" },
-            { label: "Test Runs", link: "/run-and-analyze/test-runs/" },
-            { label: "Reports", link: "/run-and-analyze/reports/" },
-            { label: "Dashboard", link: "/run-and-analyze/dashboard/" },
-            { label: "Settings", link: "/run-and-analyze/settings/" },
+            { label: "Start a test run", link: "/run-and-analyze/test-runs/" },
+            { label: "Reports, export and CI", link: "/run-and-analyze/reports/" },
+            { label: "Project dashboard", link: "/run-and-analyze/dashboard/" },
+          ],
+        },
+        {
+          label: "Guides",
+          collapsed: true,
+          items: [
+            { label: "All guides", link: "/guides/" },
+            { label: "Register your app", link: "/getting-started/onboarding/" },
+            { label: "Northstar Books walkthrough", link: "/getting-started/northstar/" },
+            { label: "Compare two runs", link: "/getting-started/manual-testing/" },
+            { label: "Investigate a failure", link: "/getting-started/troubleshooting/" },
+          ],
+        },
+        {
+          label: "Concepts",
+          collapsed: true,
+          items: [
+            { label: "Projects, tests and runs", link: "/core-concepts/" },
+            { label: "Reviewing changes", link: "/core-concepts/why-appraisejs/" },
+            { label: "Authoring workflows", link: "/core-concepts/comparison/" },
+            { label: "From a scenario to a report", link: "/core-concepts/architecture-overview/" },
           ],
         },
         {
           label: "Reference",
           collapsed: true,
           items: [
-            { label: "Overview", link: "/reference/" },
+            { label: "Reference index", link: "/reference/" },
             {
-              label: "Step References",
+              label: "Built-in steps",
               collapsed: true,
               items: [
                 {
-                  label: "Parameter Conventions",
+                  label: "Step inputs",
                   link: "/reference/step-references/step-parameter-conventions/",
                 },
                 { label: "Click and pointer actions", link: "/reference/step-references/click-steps/" },
@@ -159,25 +174,25 @@ export default defineConfig({
                   label: "Navigation and tabs",
                   link: "/reference/step-references/navigation-steps/",
                 },
-                { label: "Wait Steps", link: "/reference/step-references/wait-steps/" },
+                { label: "Waits and synchronization", link: "/reference/step-references/wait-steps/" },
                 { label: "Storage and downloads", link: "/reference/step-references/storage-steps/" },
-                { label: "Hover Steps", link: "/reference/step-references/hover-steps/" },
+                { label: "Hover", link: "/reference/step-references/hover-steps/" },
                 {
-                  label: "Random Data Steps",
+                  label: "Random data",
                   link: "/reference/step-references/random-data-steps/",
                 },
                 {
-                  label: "Assertion Steps",
+                  label: "Assertions",
                   link: "/reference/step-references/assertion-steps/",
                 },
               ],
             },
             {
-              label: "Advanced Architecture",
+              label: "Runtime and data",
               collapsed: true,
               items: [
                 {
-                  label: "Execution Lifecycle",
+                  label: "Execution lifecycle",
                   link: "/reference/architecture/execution-lifecycle/",
                 },
                 {
@@ -185,17 +200,17 @@ export default defineConfig({
                   link: "/reference/architecture/synchronization-pipeline/",
                 },
                 {
-                  label: "Data and Reporting Model",
+                  label: "Run and report records",
                   link: "/reference/architecture/data-model-and-reporting/",
                 },
                 {
-                  label: "Runtime Services and APIs",
+                  label: "Runtime diagnostics",
                   link: "/reference/architecture/runtime-services-and-apis/",
                 },
               ],
             },
             {
-              label: "Advanced Operations",
+              label: "Step library maintenance",
               collapsed: true,
               items: [
                 {

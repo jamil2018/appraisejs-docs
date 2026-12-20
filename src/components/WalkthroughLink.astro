@@ -13,12 +13,11 @@ const sections = [
 ];
 ---
 
-<div class="invitation">
-  {sections.map((id) => <span id={id} data-walkthrough-anchor />)}
-  <a href={destination} data-walkthrough-link
-    >Explore the recorded bookstore test →</a
-  >
-</div>
+{sections.map((id) => <span id={id} data-walkthrough-anchor />)}
+<nav class="invitation not-content" aria-label="Getting started">
+  <a href="/getting-started/installation/">Install AppraiseJS</a>
+  <a href={destination} data-walkthrough-link>Northstar Books walkthrough</a>
+</nav>
 
 <script>
   function followMovedSection() {
@@ -36,13 +35,18 @@ const sections = [
 
 <style>
   .invitation {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
     margin-top: 1rem;
+    font-size: 0.94rem;
   }
   .invitation a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    font-weight: 600;
+    font-weight: 500;
+    margin: 0;
     text-underline-offset: 0.22em;
   }
 </style>

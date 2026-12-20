@@ -1,21 +1,14 @@
 ---
 title: "Chat and AI providers"
+prev: false
 description: "Use local Chat commands to find saved tests, runs and reports. Learn when a provider receives data."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Use **New chat** to find existing work in the selected project. Choose **New journey** when you want help turning a requirement into tests. Local lookup commands work as soon as you [register your app](/getting-started/onboarding/). Guided Journeys require a provider.
+Chat lets you find saved tests and review recent results in the selected project. After you [register your app](/getting-started/onboarding/), open **New chat** to [list scenarios](#count-saved-scenarios) or [look up runs and reports](#look-up-results). These commands work locally without an AI account.
 
-## Connect a provider
-
-Open **Integrations → AI providers**. Select a provider, complete its sign-in and return to check the model list. If a window closes early, choose **Cancel sign-in** before trying again.
-
-- **ChatGPT** uses macOS Keychain or Linux Secret Service with `secret-tool`.
-- **Claude Code** requires its native CLI on macOS. Start the built app with `APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true npm run start`.
-- **Grok Build** prepares its CLI on macOS. Wait for preparation to finish before connecting.
-
-When you start a Journey, select the provider and model in the Journey itself. If the sample site is running, [return to your Journey](/getting-started/journey/#describe-the-visitors-goal).
+A [Journey](/getting-started/journey/) guides you from a testing goal through requirements, scenario review and results. This preview and natural-language questions in Chat require a [supported AI provider](#connect-a-provider). Starting a Journey allows site exploration. You grant permission to run tests separately.
 
 ## Count saved scenarios
 
@@ -30,6 +23,16 @@ The screenshots here use **Northstar Books**, a [sample bookstore](/getting-star
 Send `/runs` to find recent runs or `/report` to look for report evidence. Check the run name and status. A newer pending run can appear ahead of a completed one.
 
 Bare commands work locally. When you use **Ask agent**, AppraiseJS can send your question and a project summary to the selected provider. Keep credentials and private test data out of messages.
+
+## Connect a provider
+
+Open **Integrations → AI providers**. Select a provider, complete its sign-in and return to check the model list. If a window closes early, choose **Cancel sign-in** before trying again.
+
+- **ChatGPT** uses macOS Keychain or Linux Secret Service with `secret-tool`.
+- **Claude Code** requires its native CLI on macOS. Start the built app with `APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true npm run start`.
+- **Grok Build** prepares its CLI on macOS. Wait for preparation to finish before connecting.
+
+When you start a Journey, select the provider and model in the Journey itself. If the sample site is running, [return to your Journey](/getting-started/journey/#describe-the-visitors-goal).
 
 ## Find saved requirements
 

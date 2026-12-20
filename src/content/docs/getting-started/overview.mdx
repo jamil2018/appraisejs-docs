@@ -1,71 +1,65 @@
 ---
-title: "What is AppraiseJS?"
-description: "Follow a requirement from a question in Chat through test review, execution and CI. See how past evidence helps you choose what to retest."
-next: false
+title: "AppraiseJS overview"
+description: "Design browser tests, review results and decide what to retest when your application changes."
+prev: false
 ---
 
+import AppScreen from "../../../components/AppScreen.astro";
 import WalkthroughLink from "../../../components/WalkthroughLink.astro";
 
-AppraiseJS is an open source operating system for quality engineering. It connects what you promised users to the tests you run and the evidence behind a release.
+AppraiseJS is an open-source operating system for quality engineering. It brings requirements, browser tests and run reports together in a project workspace.
 
-Imagine your team is about to release a sign-in change for **Topology**, a test case management app. Users approved by their organization can sign in three ways — email and password, OAuth or single sign-on (SSO). **Each method must take them to the success screen.**
-
-Ask a coding agent to “test login” and you might get a passing password test in seconds. **Would you sign off on SSO based on that result?**
-
-We built AppraiseJS so you can agree on what each test must prove, see what it actually checked and spot what’s still unverified.
+You can agree on the expected behavior, write or review the steps that check it, and run the test. When the application changes, you can return to the recorded results to decide what to verify again.
 
 <WalkthroughLink />
 
-## How the workspace fits together
+<AppScreen name="workspace" eager />
 
-Before writing another test, you want to know which sign-in methods your team has already checked. AppraiseJS keeps the tests for one app together with their past results. That collection is your [project](/getting-started/onboarding/).
+<span id="how-the-workspace-fits-together"></span>
+## The project workspace
 
-A saved test tells you what someone intended to check. A [report](/run-and-analyze/reports/) tells you what happened on a particular run. Which sign-in method did the browser use? Did it verify the success screen?
+A [project](/getting-started/onboarding/) holds the tests and run history for one application. Its environments specify where to run those tests, such as a local server or a staging site.
 
-## What if I don’t know which report to open?
+In **Workspace**, open a [test case](/build-tests/test-cases/) to review its actions and expected outcomes. Open a [report](/run-and-analyze/reports/) to see which steps ran and what the browser observed.
 
-You don’t need to remember what someone named a test to find it. With a connected provider, you can ask [Chat](/getting-started/chat/), “Which tests cover sign-in, and what happened the last time they ran?”
+The [first test](/getting-started/quick-start/) shows how to save a draft without an AI provider. The documented build blocks publishing the first case in a new project, so the guide uses a recorded run from a prepared project to explain the report.
 
-Follow the results to the recorded steps. If the only test you find uses a password, you have a reason to investigate OAuth and SSO. You don’t yet know whether either one works.
+<span id="what-if-i-dont-know-which-report-to-open"></span>
+## Finding existing tests in Chat
+
+[Chat](/getting-started/chat/) lets you look up tests, runs and reports in the selected project. Local commands such as `/runs` work without an AI provider. With a connected provider, you can ask which tests cover a feature and inspect the results it finds.
 
 <span id="when-do-i-need-a-journey"></span>
-## Do I need to remember the whole testing workflow?
+<span id="do-i-need-to-remember-the-whole-testing-workflow"></span>
+## Guided testing with a Journey
 
-No. AppraiseJS has a built-in guided workflow called [Journey](/getting-started/journey/). You bring one testing goal. A Journey guides you from deciding what to prove through reviewing the evidence.
+A [Journey](/getting-started/journey/) guides you through one testing goal, from defining the expected behavior to reviewing the evidence. Journeys are in preview and require a supported AI provider.
 
-For Topology, that goal is to verify all three sign-in methods.
+1. **Define the requirement.** Starting a Journey allows the assistant to explore the selected site. You review and approve the proposed criteria.
+2. **Review the scenarios.** The assistant proposes checks for those criteria. You approve the scenarios and inspect the test steps AppraiseJS prepares.
+3. **Authorize the run.** Check the target and expected effects. Running the tests requires [separate permission](/getting-started/finish-journey/#give-permission-to-run).
+4. **Review the results.** Compare the recorded steps with the requirement and identify anything still unverified.
 
-1. **Agree on the outcome.** Approve the requirement that an authorized user must reach Topology’s success screen through each method.
-2. **Review the tests.** The assistant proposes scenarios. Approve the ones that cover the goal, then inspect the steps AppraiseJS prepares for each.
-3. **Choose whether to run.** Approving a scenario doesn’t start a run. Check the target and effects before granting [run permission](/getting-started/finish-journey/#give-permission-to-run).
-4. **Read the results.** Compare the recorded steps for each method with the outcome you approved.
+Use a Journey when the scope of a change needs review. If you already know the steps, you can [edit a test directly](/build-tests/) or [run an existing test](/run-and-analyze/test-runs/).
 
-If a saved test already answers your question, you can reuse it. A Journey helps when you still need to agree on what counts as proof.
+<span id="did-we-prove-it"></span>
+## Interpreting a result
 
-Journeys are in preview and require a [connected provider](/getting-started/chat/#connect-a-provider). Starting a Journey allows the assistant to explore the selected site.
+A passing result applies to the checks the test performed. For example, suppose approved users of Topology, a test management app, should reach a success screen after signing in. A passing password test leaves single sign-on unverified, even if both methods lead to the same screen.
 
-## Did we prove it?
+<span id="what-can-i-take-into-ci"></span>
+## Export and continuous integration
 
-Suppose the SSO test reached the identity provider’s sign-in page and stopped there. You’d know the redirect worked. You still wouldn’t know whether the user got back into Topology.
+For compatible tests, you can review the Playwright or Selenium source the compiler generates. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) packages eligible, approved Journey scenarios as a standalone Playwright project. You can review a proposed GitHub Actions setup before adding it to a repository.
 
-That leaves SSO **unverified**, even if the password and OAuth tests both passed.
+<span id="what-happens-on-the-next-change"></span>
+## Selecting tests after a change
 
-The Topology story illustrates how to review coverage. We didn’t run a live sign-in flow or connect an identity provider for this example.
+**Project knowledge** keeps requirement revisions from Journeys. Compare the agreed behavior with the saved test and its last report. If you registered a Git checkout, Chat can [suggest tests to revisit](/getting-started/chat/#decide-what-to-retest) based on committed changes and the revision each test last covered. You choose which tests to run.
 
-## What can I take into CI?
+<span id="who-controls-the-workspace"></span>
+## Local use and provider access
 
-Once you trust a check, you may want it to catch regressions on future builds. For compatible tests, you can review the Playwright or Selenium code the compiler generates. Look for the same final assertion you relied on when reviewing the result.
+You can run AppraiseJS locally and inspect its [Apache-licensed source](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b). You can [connect a supported provider account](/getting-started/chat/#connect-a-provider) where your subscription and operating system allow it.
 
-[Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) can package eligible approved tests as a standalone Playwright project. Eligibility depends on the operations and target. Check eligibility before planning to run an authenticated flow in CI.
-
-## What happens on the next change?
-
-Suppose the team changes how users return from SSO. You can recover the agreed success condition from the Journey requirement revisions in **Project knowledge**. The saved scenario shows how you checked it, and its reports tell you when you last saw it work.
-
-With a registered Git checkout, ask Chat [which tests the change might affect](/getting-started/chat/#decide-what-to-retest). Compare the edit with the last verified revision for each test. If the return path shares code with OAuth, you have a reason to review that check too. You choose what to run again.
-
-## Who controls the workspace?
-
-You can run AppraiseJS locally and inspect or adapt its [Apache-licensed source](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b). You can also [connect an existing provider account](/getting-started/chat/#connect-a-provider), including an eligible Claude Code or Grok Build subscription on supported systems. Available models and features depend on your account and setup.
-
-Provider-assisted work can send your question and relevant project context to the provider. Use the provider’s sign-in flow for credentials. Keep secrets out of Chat, requirements and shared test data.
+Provider-assisted work can send your messages and relevant project context to the provider. Sign in through the provider and keep credentials out of Chat, requirements and shared test data.

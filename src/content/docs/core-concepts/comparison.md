@@ -3,7 +3,7 @@ title: "Choose an authoring workflow"
 description: "Compare a visual test, a managed Journey and a standalone Playwright test."
 ---
 
-Start with how you want to review a change. The same heading check can be expressed as a visual scenario, an approved Journey requirement or an assertion in your own repository.
+You can describe the same behavior in the visual editor, review it with an assistant in a Journey or write a test in your repository. The workflow determines where you maintain the check and where you review its results.
 
 | Workflow | Where you make changes | Where you verify the result |
 | --- | --- | --- |
