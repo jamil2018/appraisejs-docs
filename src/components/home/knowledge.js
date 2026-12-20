@@ -94,6 +94,7 @@ function setup(figure) {
     reset();
     figure.classList.remove("waiting");
     layout();
+    const playbackRate = 1.5;
     function cue(
       element,
       delay,
@@ -103,8 +104,8 @@ function setup(figure) {
       easing = "ease-in-out",
     ) {
       const animation = element.animate(frames, {
-        delay,
-        duration,
+        delay: delay / playbackRate,
+        duration: duration / playbackRate,
         fill,
         easing,
       });

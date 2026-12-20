@@ -285,6 +285,17 @@ mark {
   color: var(--muted);
 }
 
+::highlight(intro-pending) {
+  color: transparent;
+}
+.intro-caret {
+  position: absolute;
+  width: 2px;
+  height: 0.95em;
+  transform: translateY(-50%);
+  background: var(--blue);
+  animation: caret-blink 900ms steps(1) infinite;
+}
 @keyframes caret-blink {
   65% {
     opacity: 0;
