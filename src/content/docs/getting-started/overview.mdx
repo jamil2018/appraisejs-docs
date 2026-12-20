@@ -1,22 +1,53 @@
 ---
 title: "What is AppraiseJS?"
-description: "Use AppraiseJS to connect requirements, browser checks and release evidence, then decide what to retest when code changes."
+description: "Follow a requirement from a question in Chat through test review, execution and CI. See how past evidence helps you choose what to retest."
 next: false
 ---
 
 import WalkthroughLink from "../../../components/WalkthroughLink.astro";
-import QualityWorkflow from "../../../components/QualityWorkflow.astro";
 
-AppraiseJS connects requirements, browser tests and run evidence in one workspace. Your team can trace a failure back to the behavior it approved, share eligible tests through CI and decide what to retest when code changes.
+AppraiseJS is an open source operating system for quality engineering.
+
+Agents can write code and tests faster than we can review them. **Would you stand behind a test that didn’t check the requirement?**
+
+Ask **Chat** what’s covered. Use a **Journey** to agree on what to test, choose what runs and keep the evidence for the next change.
 
 <WalkthroughLink />
 
 ## How the workspace fits together
 
-<QualityWorkflow />
+A [project](/getting-started/onboarding/) keeps your requirements, conversations, tests and results in one workspace. The environment tells the browser which site to visit. When you open a report, you can check exactly where the test ran.
+
+“Which tests cover this feature, and what happened the last time they ran?”
+
+[Chat](/getting-started/chat/) helps you find the relevant tests and reports without hunting through separate screens. Local commands can look up saved records. For a question in your own words, connect a supported provider.
+
+If a saved test already checks the behavior you care about, you can run it again. If you know the exact steps, you can write them yourself.
 
 ## When do I need a Journey?
 
-Use a **Journey** when a change needs a shared definition of success and proof that it works. An assistant proposes criteria and scenarios. You approve the scope and decide whether the tests may run.
+A [Journey](/getting-started/journey/) is a guided review of one goal, from agreeing on requirements and tests to authorizing a run and checking its evidence. Use it when the team still needs to decide what would count as proof.
 
-For a question about existing coverage, start in **Chat**. If you know exactly what to check, reuse a **saved test** or write the steps yourself. Neither requires a Journey.
+In this preview, starting a Journey lets the assistant explore the selected site. It proposes criteria for you to clarify and approve. Then it designs scenarios against that approved wording. This is where you can catch a test that performs every action correctly but never checks the outcome.
+
+AppraiseJS prepares the scenarios you approve using reusable steps. A [published step](/build-tests/template-steps/) has a fixed version, so you can see exactly which behavior a test uses. Where supported, you can also validate, review and publish a custom step for behavior specific to your app.
+
+**You still choose whether to run the tests.** Review the prepared selection, target and effects before giving [run permission](/getting-started/finish-journey/#give-permission-to-run). Then compare the [recorded steps](/run-and-analyze/reports/) with the requirement. A skipped check leaves a question open even if every other step passed.
+
+## What can I take into CI?
+
+For compatible tests, the compiler produces reviewable Playwright or Selenium code. With the same compiler version, plan and target, you get the same source. If the check changes, you can review the difference before handing it to your team.
+
+[Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) can package eligible approved tests as a standalone Playwright project. You can download it without GitHub or review a proposed GitHub Actions setup before opening a pull request.
+
+## What happens on the next change?
+
+You can come back to the saved test, its runs and their reports. **Project knowledge** keeps requirement revisions from Journeys, so you can recover what the team agreed without explaining the feature all over again.
+
+With a registered Git checkout, ask Chat [which tests a change might affect](/getting-started/chat/#decide-what-to-retest). Compare the edit with each test’s last verified revision. One test may already cover the new code while another still needs a run. You choose which ones to revisit.
+
+## Who controls the workspace?
+
+You can run AppraiseJS locally and inspect or adapt its [Apache-licensed source](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b). You can also [connect an existing provider account](/getting-started/chat/#connect-a-provider), including an eligible Claude Code or Grok Build subscription on supported systems. Available models and features depend on your account and setup.
+
+Provider-assisted work can send your question and relevant project context to the provider. Use the provider’s sign-in flow for credentials. Keep secrets out of Chat, requirements and shared test data.
