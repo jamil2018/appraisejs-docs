@@ -1,0 +1,29 @@
+---
+const { entry } = Astro.locals.starlightRoute;
+const [section, slug] = Astro.url.pathname.split("/").filter(Boolean);
+const chapters = [
+  "installation",
+  "quick-start",
+  "creating-tests",
+  "running-tests",
+  "viewing-reports",
+];
+const chapter = chapters.indexOf(slug) + 1;
+const group = ["chat", "journey"].includes(slug)
+  ? "Chat and Journeys"
+  : section?.replaceAll("-", " ");
+---
+
+<div class="guide-path">
+  <a href="/getting-started/overview/">Docs</a>
+  <span aria-hidden="true">/</span>
+  {group}
+  {
+    chapter > 0 && (
+      <small>
+        Part {chapter} of {chapters.length}
+      </small>
+    )
+  }
+</div>
+<h1 id="_top">{entry.data.title}</h1>

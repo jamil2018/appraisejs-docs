@@ -24,7 +24,7 @@ export default defineConfig({
       title: "AppraiseJS",
       logo: {
         src: "./public/logo.svg",
-        alt: "AppraiseJS",
+        alt: "",
       },
       description:
         "AppraiseJS documentation for visual test modeling, orchestration, execution, and reporting workflows.",
@@ -34,6 +34,7 @@ export default defineConfig({
         "./src/styles/custom.css",
       ],
       components: {
+        PageTitle: "./src/components/overrides/PageTitle.astro",
         Head: "./src/components/overrides/Head.astro",
         ThemeSelect: "./src/components/overrides/ThemeSelect.astro",
         ThemeProvider: "./src/components/overrides/ThemeProvider.astro",
@@ -57,21 +58,28 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: "Start Here",
+          label: "Start here",
           collapsed: false,
           items: [
-            { label: "Overview", link: "/getting-started/overview/" },
-            { label: "Installation", link: "/getting-started/installation/" },
-            { label: "Quick Start", link: "/getting-started/quick-start/" },
-            { label: "Creating Tests", link: "/getting-started/creating-tests/" },
-            { label: "Running Tests", link: "/getting-started/running-tests/" },
-            { label: "Viewing Reports", link: "/getting-started/viewing-reports/" },
+            { label: "Welcome", link: "/getting-started/overview/" },
+            { label: "Install AppraiseJS", link: "/getting-started/installation/" },
+            { label: "Set up a project", link: "/getting-started/quick-start/" },
+            { label: "Build a scenario", link: "/getting-started/creating-tests/" },
+            { label: "Run in Chromium", link: "/getting-started/running-tests/" },
+            { label: "Read the report", link: "/getting-started/viewing-reports/" },
             { label: "Troubleshooting", link: "/getting-started/troubleshooting/" },
           ],
         },
         {
-          label: "Core Concepts",
-          collapsed: false,
+          label: "Chat and Journeys",
+          items: [
+            { label: "Ask about a project", link: "/getting-started/chat/" },
+            { label: "Review a Journey", link: "/getting-started/journey/" },
+          ],
+        },
+        {
+          label: "Core concepts",
+          collapsed: true,
           items: [
             { label: "Overview", link: "/core-concepts/" },
             {
@@ -83,8 +91,8 @@ export default defineConfig({
           ],
         },
         {
-          label: "Build Tests",
-          collapsed: false,
+          label: "Build tests",
+          collapsed: true,
           items: [
             { label: "Overview", link: "/build-tests/" },
             { label: "Modules", link: "/build-tests/modules/" },
@@ -94,31 +102,31 @@ export default defineConfig({
             { label: "Test Suites", link: "/build-tests/test-suites/" },
             { label: "Test Cases", link: "/build-tests/test-cases/" },
             {
-              label: "Template Step Groups",
+              label: "Step categories",
               link: "/build-tests/template-step-groups/",
             },
-            { label: "Template Steps", link: "/build-tests/template-steps/" },
+            { label: "Step Definitions", link: "/build-tests/template-steps/" },
             {
-              label: "Template Test Cases",
+              label: "Case Templates",
               link: "/build-tests/template-test-cases/",
             },
             { label: "Tags", link: "/build-tests/tags/" },
           ],
         },
         {
-          label: "Run And Analyze",
-          collapsed: false,
+          label: "Run and analyze",
+          collapsed: true,
           items: [
             { label: "Overview", link: "/run-and-analyze/" },
             { label: "Test Runs", link: "/run-and-analyze/test-runs/" },
             { label: "Reports", link: "/run-and-analyze/reports/" },
             { label: "Dashboard", link: "/run-and-analyze/dashboard/" },
-            { label: "Settings/Sync", link: "/run-and-analyze/settings/" },
+            { label: "Settings", link: "/run-and-analyze/settings/" },
           ],
         },
         {
           label: "Reference",
-          collapsed: false,
+          collapsed: true,
           items: [
             { label: "Overview", link: "/reference/" },
             {
@@ -129,14 +137,14 @@ export default defineConfig({
                   label: "Parameter Conventions",
                   link: "/reference/step-references/step-parameter-conventions/",
                 },
-                { label: "Click Steps", link: "/reference/step-references/click-steps/" },
-                { label: "Input Steps", link: "/reference/step-references/input-steps/" },
+                { label: "Click and pointer actions", link: "/reference/step-references/click-steps/" },
+                { label: "Input and keyboard", link: "/reference/step-references/input-steps/" },
                 {
-                  label: "Navigation Steps",
+                  label: "Navigation and tabs",
                   link: "/reference/step-references/navigation-steps/",
                 },
                 { label: "Wait Steps", link: "/reference/step-references/wait-steps/" },
-                { label: "Storage Steps", link: "/reference/step-references/storage-steps/" },
+                { label: "Storage and downloads", link: "/reference/step-references/storage-steps/" },
                 { label: "Hover Steps", link: "/reference/step-references/hover-steps/" },
                 {
                   label: "Random Data Steps",
@@ -157,7 +165,7 @@ export default defineConfig({
                   link: "/reference/architecture/execution-lifecycle/",
                 },
                 {
-                  label: "Synchronization Pipeline",
+                  label: "Where changes are saved",
                   link: "/reference/architecture/synchronization-pipeline/",
                 },
                 {
@@ -175,11 +183,11 @@ export default defineConfig({
               collapsed: true,
               items: [
                 {
-                  label: "Sync and Scripts",
+                  label: "Refresh built-in steps",
                   link: "/reference/operations/sync-and-scripts/",
                 },
                 {
-                  label: "Install Template Steps with CLI",
+                  label: "Publish a step",
                   link: "/reference/operations/install-template-steps-with-cli/",
                 },
               ],

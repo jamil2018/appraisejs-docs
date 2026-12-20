@@ -1,60 +1,16 @@
 ---
-title: Hover Steps
-description: Built-in hover interaction template steps.
-sidebar:
-  order: 6
+title: Hover
+description: "Hover over a menu trigger, then check that its submenu appears with a visibility assertion."
 ---
 
-> Beginners: start with [Locators](/build-tests/locators/) if you still need the UI-element workflow first. This page is the exact hover-step reference.
+Hover over a menu trigger, then check that its submenu appears with a visibility assertion.
 
-Source: `src/tests/steps/actions/hover.step.ts`.
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b/packages/cucumber-runtime/src/step-definitions)
 
-See shared placeholder rules in [Step Parameter Conventions](/reference/step-references/step-parameter-conventions).
+## hover
 
-Prefer installing published steps with `npx appraisejs@latest add step ...`
-instead of adding the package to your project with `npm install`.
+`When the user hovers the cursor over the {string} element`
 
-## Use this when
+- `elementName` (locator) e.g. `"example-locator"`
 
-Use hover when the UI reveals state only after pointer movement, such as menus, tooltips, or nested controls.
-
-## Step catalog
-
-### Hover over element
-
-#### Signature
-
-`the user hovers the cursor over the {string} element`
-
-#### Install with CLI
-
-```bash
-npx appraisejs@latest add step hover/hover
-```
-
-#### What it does
-
-- Resolves locator by name.
-- Runs Playwright `hover()` on the target element.
-
-#### Parameters
-
-| Parameter  | Represents          | Expected data                                     |
-| ---------- | ------------------- | ------------------------------------------------- |
-| `{string}` | Target locator name | Existing locator key (for example `menuTrigger`). |
-
-#### Example
-
-```gherkin
-When the user hovers the cursor over the "menuTrigger" element
-```
-
-## Common failures
-
-- Step fails if locator is missing.
-- Step fails if hover action cannot be completed.
-
-## Related steps
-
-- [Click Steps](/reference/step-references/click-steps/)
-- [Wait Steps](/reference/step-references/wait-steps/)
+Definition `browser.hover.hover@1`

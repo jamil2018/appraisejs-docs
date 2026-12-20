@@ -1,37 +1,16 @@
 ---
-title: Dashboard
-description: Use the dashboard as the operational summary of recent AppraiseJS activity.
-sidebar:
-  order: 13
+title: "Dashboard"
+description: "Use project counts and recent execution health to choose a run to investigate."
 ---
 
-The dashboard is the operational home screen for AppraiseJS.
+Choose **Workspace → Dashboard** and check the project name. **Workspace inventory** counts scenarios, suites and active runs. A suite can exist before any test has run.
 
-## Workflow context
+## Check recent results
 
-Use the dashboard when you need trend visibility, quick actions, and a current picture of execution health without drilling into one run immediately.
+Look at **Attention Needed** for failed runs, failing tests, flaky tests and unexecuted suites. An empty history gives you no evidence about application quality.
 
-## Do this
+**Execution Health** uses reported cases from recent completed runs. A case can appear in more than one suite. Open **All project runs** to inspect a specific selection and **All project reports** for saved evidence.
 
-- Entity cards: counts for test cases, suites, template steps, ongoing runs.
-- Attention drawer: priority items such as failing/flaky trends.
-- Quick actions drawer: shortcuts to common create/view workflows.
-- Execution health panel: test-suite execution health view.
+## Choose the next action
 
-## Minimal example
-
-- Check active runs and recent failures.
-- Open a suspicious report from the dashboard context.
-- Trigger a focused rerun after a fix.
-
-## What good looks like
-
-1. Check active runs and failing trends.
-2. Open problematic reports.
-3. Trigger targeted runs after fixes.
-4. Track stability movement over time.
-
-## Next step
-
-- [Reports](/run-and-analyze/reports/)
-- [Settings](/run-and-analyze/settings/)
+Use **Quick Actions** to [create a scenario](/build-tests/test-cases/) or [configure a run](/run-and-analyze/test-runs/). After a fix, compare two named reports instead of relying on the dashboard percentage alone.

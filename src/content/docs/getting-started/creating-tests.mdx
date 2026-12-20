@@ -1,178 +1,55 @@
 ---
-title: Creating Tests
-description: Create your first maintainable AppraiseJS scenario from required setup through saved case.
-sidebar:
-  order: 1
+title: "Build a scenario"
+description: "Create a Catalog suite and check the home page heading with Navigate to URL and Assert text."
 ---
 
-import DocHero from "../../../components/DocHero.astro";
-import TaskChecklist from "../../../components/TaskChecklist.astro";
-import OutcomeCard from "../../../components/OutcomeCard.astro";
-import UIPath from "../../../components/UIPath.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-<DocHero
-  eyebrow="Hands-on tutorial"
-  summary="Build a reusable login test visually and create suites, tags, and needed locators inside the test case creation flow."
-  meta={[
-    "Role: QA authors and developers",
-    "Time: 15-20 minutes",
-    "Outcome: a working, reusable login test with live Gherkin preview",
-  ]}
-  actions={[
-    { label: "Open Quick Start", href: "/getting-started/quick-start/" },
-    {
-      label: "Open Running Tests",
-      href: "/getting-started/running-tests/",
-      variant: "secondary",
-    },
-  ]}
-/>
+A page can load successfully and still show the wrong books. Give the browser two jobs. First open the home page, then read its heading.
 
-## Before you begin
+<AppScreen name="graph" eager />
 
-<TaskChecklist
-  showTitle={false}
-  items={[
-    "AppraiseJS is running locally.",
-    "You have a reachable login page or another small smoke-test target.",
-    "You know which environment URL and credentials are safe to use locally.",
-  ]}
-/>
+## Organize the test
 
-## What you'll build
+1. In **Workspace**, choose the plus beside **Modules**. Name the module `Catalog` and save.
+2. Expand **Catalog → Test suites** and choose **New suite**. Name it `Storefront`, confirm the module is **Catalog**, and save it empty.
 
-<OutcomeCard title="A reusable smoke scenario" tone="success">
-  You will create a reusable login test that: - Works across environments - Uses
-  centralized locators - Generates executable test code - Can be rerun anytime
-  from the Test Runs screen
-</OutcomeCard>
+## Save a draft in a new project
 
-## Step-by-step procedure
+Open **Storefront → New scenario**. Enter `Visitors see New arrivals` under **Scenario name**. Choose **Save draft**, then reload. Check that the title and suite are still there.
 
-<UIPath
-  steps={[
-    "Modules",
-    "Environments",
-    "Test Cases",
-    "Suites and Tags",
-    "Flow Builder",
-    "Inline Locators",
-  ]}
-/>
+<AppScreen name="fresh" />
 
-## How to think about Test Cases in AppraiseJS
+On this revision, a fresh project can stop at **Draft · Not runnable**. Keep the draft and follow the remaining screens as a worked example. The runs use a prepared project with a saved case. If your project already supports saving runnable cases, continue below.
 
-Start with the core building blocks:
+## Identify the heading
 
-- **Modules** -> groups for test suites
-- **Environments** -> test environment configurations, such as base URLs and API routes. Environments are not required to fill out test case metadata, but they are helpful when creating locators from the builder.
-- **Test suites** -> groups for test cases
+Open **Catalog → Locators → New locator**. A locator tells the browser which element to inspect. Under **Finalize Locator**, enter `Page heading` as the locator name and `h1` as the selector. Choose **Create new group**. Name it `Home page`, set **Route** to `/` and select **Catalog**. Choose **Save Locator**.
 
-The test case creation process has two parts:
+<AppScreen name="group" />
 
-- **Test case metadata** -> setting the test case title, description, test suite, and tags
-- **Test case flow** -> a flow builder for building tests visually so users can create automated tests with less friction
+The example has only one `h1`. On a larger page, use the [Chromium picker](/build-tests/locators/) to distinguish similar headings.
 
-You are not writing scripts. You are designing test logic.
+## Create the test case
 
-Test cases are where your test logic comes to life. Instead of writing scripts, you visually assemble reusable steps into a complete scenario. Each step represents an action or validation, and together they form a flow that can be executed reliably across environments.
+Open **Dashboard → Create scenario** under **Quick Actions**. Enter `Visitors see New arrivals` as the title. Describe the check, select **Storefront** in **Test Suites**, and choose **Continue**. Leave **Filter Tags** empty.
 
-Environment and module setup still happens first. Suites, tags, and locators can be created or selected while you create the test case.
+<AppScreen name="manual" />
 
-<br />
-Enough theory, let's get hands-on.
+## Add two steps
 
-1. Create a module named `Authentication` so the scenario has a clear home in the product model.
-   <br />
-   <br />
-   <video
-     controls
-     preload="metadata"
-     playsinline
-     src="/docs/media/getting-started/quick-start/creating-modules.mp4"
-   >
-     Your browser does not support the creating module video.
-   </video>
-2. Create a new environment named `Local` with the application base URL you want to test.
-   <br />
-   <br />
-   <video
-     controls
-     preload="metadata"
-     playsinline
-     src="/docs/media/getting-started/quick-start/creating-environments.mp4"
-   >
-     Your browser does not support the creating environment video.
-   </video>
-3. Navigate to `Automate -> Test Cases -> Create` or click the `Create Test` button from the dashboard.
-4. Before building the flow, fill in the basics:
-   - **Title** -> short identifier, such as `Login success`
-   - **Description** -> one sentence describing what this validates
-   - **Test Suite** -> select an existing suite, or create `Auth Smoke` from the form under the `Authentication` module
-   - **Tags** -> select existing tags or create labels such as `@smoke` and `@auth`
-5. Use the flow builder to construct the test visually:
-   - Each node is one action or assertion.
-   - Nodes connect to form a complete scenario.
-   - Parameters make each step reusable.
-6. Use the Scenario Preview panel to watch the generated Gherkin update as you build.
-7. Click `Add Node` and add the first step to navigate to the selected environment base URL so the case is portable across environments.
-8. Add input step nodes for email and password. When each step needs a locator, create it from the node addition sidebar or select an existing locator.
-9. Add a click step node for the submit button and create or select its locator.
-10. Add an assertion step node that checks the `welcomeBanner` visibility is `true`, creating that locator from the same flow if needed.
+1. Select **Add first step** in the graph, then **Choose a reusable step**. Search for **Navigate to URL**. Enter `/` for **url** and choose **Save step**. The slash opens the home page of the environment you select at run time.
+2. Select the plus on the right edge of the navigation step. In **Reusable steps**, choose **Assert text**. Keep **Use existing locator**, select **Home page** under **Locator group**, then **Page heading** under **Locator**.
+3. Enter `New arrivals` for **text** without quotes. This checks whether the heading contains those words.
 
-    <br />
-    Here is a demo of the test case editor in action.
-    <br />
+<AppScreen name="assertion" />
 
-    <video
-      controls
-      preload="metadata"
-      playsinline
-      src="/docs/media/getting-started/quick-start/creating-test-cases.mp4"
-    >
-      Your browser does not support the creating test case video.
-    </video>
+## Save and check the flow
 
-### Quick sanity check
+Confirm that the graph connects navigation to the text check. The example uses custom sentence labels. Your default wording may differ.
 
-At this point, you should have:
+<AppScreen name="flow" />
 
-- A navigable flow from start to input, click, and assertion steps
-- No missing parameters
-- A live Gherkin preview updating on the right
-- Suite, tags, and any needed locators created or selected without leaving the creation flow
+Choose **Save**. Reopen **Catalog → Test scenarios** and check that the scenario belongs to **Storefront**. If AppraiseJS refuses to save, [check the publication message](/getting-started/troubleshooting/#the-app-refuses-to-save-my-first-case).
 
-If you see this, you have already built a complete automated test.
-
-11. Save the case and re-open it once to confirm every parameter, locator reference, suite, and tag relationship still looks correct.
-
-Here are screenshots of the saved test case editor state with ordered steps and filled parameters.
-
-<img
-  src="/docs/media/build-tests/test-cases/final-test-case-state-1.png"
-  alt="Saved test case editor state with the completed flow"
-/>
-
-<img
-  src="/docs/media/build-tests/test-cases/final-test-case-state-2.png"
-  alt="Saved test case editor state with configured step details"
-/>
-
-## Checkpoint
-
-- The case opens with a complete ordered flow and no missing required parameters.
-- Every referenced locator exists and belongs to a route-aware locator group.
-- The suite, tag, and environment names are clear enough that another team member could reuse them later.
-
-> AppraiseJS is designed so your test logic stays clear, reusable, and never buried inside scripts.
-
-## Common mistakes
-
-- Starting a test case before creating the environment and module it needs.
-- Saving a case with literal values that should have been environment-driven or reusable.
-- Mixing multiple business outcomes into one case instead of one clear scenario.
-- Naming assets too generically, which makes future reuse harder.
-
-## Next step
-
-Move to [Running Tests](/getting-started/running-tests/) to execute the scenario either by tags or by explicit case selection.
+[Run Storefront in Chromium →](/getting-started/running-tests/)

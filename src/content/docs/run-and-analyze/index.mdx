@@ -1,44 +1,18 @@
 ---
-title: Run And Analyze
-description: The operational pages for execution, reports, dashboards, and sync.
-sidebar:
-  hidden: true
+title: "Run and analyze"
+description: "Choose a run, follow progress and locate the matching evidence."
 ---
 
-import DocHero from "../../../components/DocHero.astro";
-import CalloutGrid from "../../../components/CalloutGrid.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-<DocHero
-  eyebrow="Overview"
-  summary="Use this section after your tests exist and you need to execute them, inspect failures, track health, and recover from drift."
-  meta={[
-    "Audience: operators, QA leads, developers",
-    "Outcome: trusted run and report workflow",
-  ]}
-/>
+At Northstar Books, the same test passed in the morning and failed after a headline change. Start with the run name and time so you can tell the results apart.
 
-<CalloutGrid
-  items={[
-    {
-      title: "Test Runs",
-      body: "Choose scope, environment, browser, and worker count for a specific execution.",
-      href: "/run-and-analyze/test-runs/",
-      cta: "Run tests",
-      tone: "accent",
-    },
-    {
-      title: "Reports",
-      body: "Inspect summary results, drill into scenario failures, and follow logs or traces.",
-      href: "/run-and-analyze/reports/",
-      cta: "Inspect reports",
-      tone: "success",
-    },
-    {
-      title: "Settings/Sync",
-      body: "Recover from filesystem or database drift before you rerun.",
-      href: "/run-and-analyze/settings/",
-      cta: "Open sync guide",
-      tone: "default",
-    },
-  ]}
-/>
+<AppScreen name="dashboard" />
+
+## Choose where to look
+
+- **Before execution**, [create a run](/run-and-analyze/test-runs/) and verify the [target environment](/run-and-analyze/settings/).
+- **During execution**, open the run to inspect individual steps and logs.
+- **After execution**, [read the report](/run-and-analyze/reports/) for the selected test. Use the [dashboard](/run-and-analyze/dashboard/) for broader trends.
+
+To reproduce both outcomes yourself, [change the sample page](/getting-started/viewing-reports/#change-the-page).

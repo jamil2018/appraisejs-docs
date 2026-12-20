@@ -1,53 +1,22 @@
 ---
-title: Runtime Services and APIs
-description: Process management, log streaming, traces, and artifact download endpoints.
-sidebar:
-  order: 5
+title: "Runtime diagnostics"
+description: "Identify which local run resource provides progress, logs, diagnostics or artifacts."
 ---
 
-> Beginners: start with [Viewing Reports](/getting-started/viewing-reports/) and [Troubleshooting](/getting-started/troubleshooting/) first. This page is advanced runtime-operability detail.
+Start with **Test Run Details** and record the run ID, selected project and attempt. The local UI uses several resources under `/api/test-runs/[runId]/`. Use the run ID shown in the details when correlating logs. The address bar can contain a different record identifier.
 
-The runtime layer provides operational APIs around test execution.
+## Find the right resource
 
-## Process management service
+| Route suffix | Purpose |
+| --- | --- |
+| `progress` | Progress updates for the run cockpit. |
+| `logs` | Technical log stream for an active run. |
+| `diagnostics` | Run diagnostics for investigating evidence issues. |
+| `trace/[testCaseId]` | Trace viewer for an eligible recorded case. |
+| `download` | Available run artifacts. |
 
-`ProcessManager` is a singleton registry keyed by `runId` that:
+Keep the server on loopback. These are internal application routes and require the correct project context. Use **View technical logs** or **Download recorded run artifacts** for normal troubleshooting.
 
-- Registers spawned run processes.
-- Parses stdout/stderr for custom JSON events.
-- Emits normalized events (`scenario::end`) for server-side listeners.
-- Cleans up listeners and process handles on unregister.
+## Missing artifacts
 
-## Streaming logs (SSE)
-
-`GET /api/test-runs/[runId]/logs`:
-
-1. Confirms run exists.
-2. Rejects live stream if run is already completed/cancelled.
-3. Waits briefly for process registration to avoid race conditions.
-4. Streams stdout/stderr lines as SSE events.
-5. Filters internal event JSON from user-facing logs.
-
-## Trace viewer endpoint
-
-`POST /api/test-runs/[runId]/trace/[testCaseId]`:
-
-- Validates run/test-case association.
-- Confirms trace file exists.
-- Spawns `npx playwright show-trace <tracePath>`.
-
-`GET` on same route checks whether trace-viewer process is active.
-
-## Artifact download endpoint
-
-`GET /api/test-runs/[runId]/download`:
-
-- Collects existing run log file and trace zips.
-- Bundles files via `archiver` into a downloadable zip.
-- Returns `404` if no artifacts are available.
-
-## Logging and storage path
-
-- During execution: logs are streamed from process output.
-- After completion: logs are persisted to `TestRunLog` for historical retrieval.
-- Report JSON and traces remain file-backed and linked from DB paths.
+An interrupted stream can leave the UI behind the saved state. Reopen the run and compare its status with the report. Verified Journey designs use anonymous Chromium and do not supply traces or screenshots. Check the [runtime evidence rules](https://github.com/jamil2018/appraisejs-core/blob/appraise-1.0/docs/test-run-runtime.md) before assuming an artifact is missing.

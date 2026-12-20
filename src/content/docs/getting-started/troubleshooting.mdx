@@ -1,117 +1,42 @@
 ---
-title: Troubleshooting
-description: Recover from common AppraiseJS setup, run, report, and sync problems using symptom-first guidance.
-sidebar:
-  order: 1
+title: "Troubleshoot a test"
+description: "Find the first missing checkpoint from startup to the saved report."
 ---
 
-import DocHero from "../../../components/DocHero.astro";
-import OutcomeCard from "../../../components/OutcomeCard.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-<DocHero
-  eyebrow="Recovery"
-  summary="Use this page when AppraiseJS does not behave the way the onboarding path promised. Start from the symptom you see, then move to the most likely cause and the shortest fix."
-  meta={[
-    "Role: first-run users and operators",
-    "Use when: install, run, report, or sync behavior looks wrong",
-  ]}
-  actions={[
-    { label: "Return to Quick Start", href: "/getting-started/quick-start/" },
-    {
-      label: "Open Sync guide",
-      href: "/run-and-analyze/settings/",
-      variant: "secondary",
-    },
-  ]}
-/>
+Start with the last thing you could verify. If the bookstore opens in a browser but AppraiseJS can’t find the suite, reinstalling Chromium won’t help.
 
-## Before you begin
+## AppraiseJS won’t open
 
-- Capture the exact screen or command that failed.
-- Confirm whether the problem happened during installation, authoring, execution, reports, or sync.
-- Keep the failing run name or page open so you can compare after the fix.
+Read the server terminal for the actual port and first error. A fresh checkout needs [database preparation](/getting-started/installation/#prepare-the-database). If startup refuses an existing database, keep the file and its backup. Check the [storage upgrade guide](https://github.com/jamil2018/appraisejs-core/blob/appraise-1.0/docs/quality-journey-compatibility.md) before migrating.
 
-## What you'll finish with
+## I see a provider prompt
 
-<OutcomeCard title="A shorter path to the correct fix" tone="warning">
-  The goal here is not to memorize internals. It is to get you back to a
-  known-good state quickly enough that you can continue the onboarding path.
-</OutcomeCard>
+Choose **Workspace** in the left rail. The [manual test](/getting-started/creating-tests/) can run without a provider. For the managed preview, [connect a provider](/getting-started/chat/#connect-a-provider).
 
-## Step-by-step procedure
+## The app refuses to save my first case
 
-### Symptom: Setup or first launch failed
+On `appraise-1.0` at `8bbf04a`, we reproduced this message when saving a manual case to a new suite.
 
-- Likely cause: database migrations or browser dependencies were not installed cleanly.
-- What to do:
-  1. Run `npm run migrate-db`.
-  2. If errors persist, run `npm run install-playwright`.
-  3. Restart the app after both steps.
-- If this did not fix it: delete the local `prisma/dev.db` file (if present), then re-run migrations.
-- What good looks like: AppraiseJS starts locally and the first page loads without setup warnings.
+<AppScreen name="save-error" />
 
-### Symptom: A run starts but no tests are selected
+The app could not verify that it was safe to change the suite. Keep the editor open and copy any unsaved inputs before leaving. [Save a separate draft](/getting-started/creating-tests/#save-a-draft-in-a-new-project) to keep working. A project with only drafts cannot start an independent run. Preserve the database and include the app revision and exact error when reporting the issue.
 
-- Likely cause: the wrong selection mode was chosen or the intended tags/cases were not actually attached.
-- What to do: reopen the run setup and confirm whether you meant `By Tags` or `By Test Cases`, then verify the targeted cases carry the expected tags.
-- What good looks like: the run details page shows the scope you expected.
+<AppScreen name="disabled" />
 
-### Symptom: Navigation or environment behavior looks wrong
+## My test is missing
 
-- Likely cause: the selected environment has the wrong base URL or the target application is unavailable.
-- What to do: recheck the environment record and verify the application is reachable outside AppraiseJS.
-- What good looks like: navigation-based steps land on the expected route for the selected environment.
+Confirm the active project. Open the module and check **Test suites**. If the count is zero, open the test case, select the suite and save. A draft alone cannot run. In **Create run**, switch from **By Tags** to **By Test Suites**.
 
-### Symptom: Steps fail because elements cannot be found
+## The browser won’t start
 
-- Likely cause: locators are stale, overly brittle, or tied to the wrong route.
-- What to do: revisit [Locators](/build-tests/locators/), re-capture the selector, and confirm the locator group route still matches the page.
-- What good looks like: the same step can resolve the target element on a rerun.
+Open **View technical logs**. If the executable is missing, run `npm run install-playwright -- chromium` from the core checkout. If navigation fails, open the environment URL in a signed-out browser and check that your [sample server](/getting-started/quick-start/) is still running.
 
-If the issue repeats after re-capturing locators, validate whether the page structure or route has changed significantly. In such cases, treat it as a test design issue rather than a locator issue.
+## The text check fails
 
-### Symptom: Reports look empty or disconnected from the run
+Compare the displayed text with the expected value, including capitalization. Verify that the [selector](/build-tests/locators/) matches one intended element. In the bookstore exercise, restore **New arrivals** before retesting.
 
-- Likely cause: the run failed before producing usable Cucumber output, or the artifact path is missing.
-- What to do:
-  1. Open run logs first and confirm whether execution actually started.
-  2. Check whether the run reached report generation.
-  3. Verify that report artifacts exist in the expected path.
-- If this did not fix it: re-run the same test with a minimal scope (single test case) to confirm whether the issue is with execution or reporting.
-- What good looks like: the report list contains a new entry linked to the run you just executed.
+## There’s no report
 
-### Symptom: Entities look outdated after pulling or editing files
-
-- Likely cause: filesystem and database state drifted apart.
-- What to do:
-  1. Open `Settings -> Sync` and run the relevant sync tile or `Sync All`.
-  2. Wait for pending counts to stabilize.
-- If this did not fix it: run `npm run sync-all` from CLI and refresh the UI.
-- What good looks like: pending counts drop and the expected entities appear consistently in the UI and generated artifacts.
-
-The sync dashboard is the main recovery screen that benefits from visual confirmation. Show it exactly where stale-data recovery is described so users can compare the page they see against the correct fix path.
-
-<img
-  src="/docs/media/getting-started/troubleshooting/sync-view.png"
-  alt="Sync dashboard"
-/>
-
-If the screen does not look like this once visited, the user should follow the CLI recovery path instead of assuming they are already on the right page.
-
-## Checkpoint
-
-- You can describe the symptom in one of the categories above.
-- You know the first page or command to use for recovery.
-- You can re-run the failing workflow and confirm the issue is resolved (or narrowed down further).
-
-## Common mistakes
-
-- Changing multiple things at once before isolating whether the issue is setup, selection, locators, or sync.
-- Re-running immediately after file edits without using `Settings -> Sync`.
-- Treating an empty report as a report bug before reading run logs.
-- Debugging the wrong environment because the record name looked familiar but the base URL changed.
-- Assuming a fix worked without re-running the exact same failing scenario.
-
-## Next step
-
-You have now completed the onboarding path and are ready to start creating and running tests. Alternatively, you can learn more about the architecture of AppraiseJS from the [Architecture Overview](/core-concepts/architecture-overview/) page. You can also view the step reference documentation for more details on the different steps and their parameters at [Step References](/reference/step-references/step-parameter-conventions/).
+Reopen the original run. Record the run ID, environment and earliest error from **Technical logs**. If the run finished without saved evidence, keep the outcome unresolved. Start a separate run after fixing the cause so you can compare them.

@@ -1,36 +1,28 @@
 ---
-title: Build Tests
-description: The job-to-be-done guides for authoring and organizing AppraiseJS test assets.
-sidebar:
-  hidden: true
+title: "Build tests"
+description: "Find the right place to change a scenario, locator, suite or environment."
 ---
 
-import DocHero from "../../../components/DocHero.astro";
-import UIPath from "../../../components/UIPath.astro";
+import AppScreen from "../../../components/AppScreen.astro";
 
-<DocHero
-  eyebrow="Overview"
-  summary="This section is for the day-to-day authoring work: modeling structure, capturing selectors, composing reusable steps, and generating maintainable cases."
-  meta={[
-    "Audience: QA authors and developers",
-    "Outcome: reusable, runnable test assets",
-  ]}
-/>
+When the bookstore changes, start with the part that changed. A new address affects the environment. A new heading affects the test.
 
-<UIPath
-  steps={[
-    "Model product areas",
-    "Define environments",
-    "Capture locator data",
-    "Compose reusable steps",
-    "Assemble suites and cases",
-    "Filter with tags",
-  ]}
-/>
+<AppScreen name="workspace" />
 
-## Start with these pages
+## Set the scope
 
-1. [Modules](/build-tests/modules/)
-2. [Environments](/build-tests/environments/)
-3. [Locators](/build-tests/locators/)
-4. [Test Cases](/build-tests/test-cases/)
+- [Environments](/build-tests/environments/) hold addresses such as Local and Staging.
+- [Modules](/build-tests/modules/) group work by product area.
+- [Test suites](/build-tests/test-suites/) collect cases you want to run together. [Tags](/build-tests/tags/) let you select across suites.
+
+## Reuse a sequence
+
+Choose **Create Case Template** on the dashboard when several pages need the same steps.
+
+<AppScreen name="template-test-cases" />
+
+## Describe a behavior
+
+Find a page through its [locator group](/build-tests/locator-groups/), then [capture a locator](/build-tests/locators/) for the element you want to check. Combine published [Step Definitions](/build-tests/template-steps/) into a [test case](/build-tests/test-cases/).
+
+When several tests share a sequence, start with a [Case Template](/build-tests/template-test-cases/). For a complete example, [build the bookstore check](/getting-started/creating-tests/).

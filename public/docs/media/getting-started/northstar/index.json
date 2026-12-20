@@ -1,0 +1,719 @@
+{
+  "branch": "appraise-1.0",
+  "revision": "8bbf04adead263e818fd866fb74f6044141cdc2b",
+  "project": "Northstar Books",
+  "source": "Local Chrome captures. Northstar Books uses prepared records. Northstar Books Demo was registered separately to verify fresh-project limits. No managed Journey was run.",
+  "media": {
+    "register": {
+      "screen": "Register project",
+      "route": "/projects",
+      "task": "setup",
+      "alt": "A local app named Northstar Books with its URL set to port 4173.",
+      "caption": "Use the address of your site here. AppraiseJS itself runs on port 3000.",
+      "width": 1005,
+      "height": 1104,
+      "file": "register.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "setup",
+        "register project"
+      ],
+      "usedOn": [
+        "/getting-started/quick-start/"
+      ]
+    },
+    "journey": {
+      "screen": "New journey",
+      "route": "/quality-journeys/new",
+      "task": "preview",
+      "alt": "Northstar Books selected below a Journey composer that asks for a provider connection.",
+      "caption": "The stacked layers icon in the left rail opens Workspace.",
+      "width": 1920,
+      "height": 1200,
+      "file": "journey.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "preview",
+        "new journey"
+      ],
+      "usedOn": [
+        "/getting-started/journey/"
+      ]
+    },
+    "chat": {
+      "screen": "New chat",
+      "route": "/conversations/:id",
+      "task": "lookup",
+      "alt": "Appraise replies to /scenarios with one saved test scenario and a link to Test scenarios.",
+      "caption": "Follow the link to check which scenario Appraise counted.",
+      "width": 1920,
+      "height": 468,
+      "file": "chat.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "lookup",
+        "new chat"
+      ],
+      "usedOn": [
+        "/getting-started/chat/"
+      ]
+    },
+    "workspace": {
+      "screen": "Workspace",
+      "route": "/dashboard",
+      "task": "setup",
+      "alt": "Catalog expanded with Test suites, Test scenarios, Locators, Runs and Reports.",
+      "caption": "The plus beside Modules creates a product area. The plus beside the project is a different control.",
+      "width": 1920,
+      "height": 1200,
+      "file": "workspace.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "setup",
+        "workspace"
+      ],
+      "usedOn": [
+        "/build-tests/"
+      ]
+    },
+    "dashboard": {
+      "screen": "Dashboard",
+      "route": "/dashboard",
+      "task": "result",
+      "alt": "Execution Health shows a passing run and the inventory lists one scenario and one suite.",
+      "caption": "Use All project runs to find the individual run behind this summary.",
+      "width": 1920,
+      "height": 1200,
+      "file": "dashboard.webp",
+      "kind": "screenshot",
+      "outcome": "passed",
+      "tags": [
+        "screenshot",
+        "result",
+        "dashboard",
+        "passed"
+      ],
+      "usedOn": [
+        "/run-and-analyze/"
+      ]
+    },
+    "settings": {
+      "screen": "Settings",
+      "route": "/settings",
+      "task": "setup",
+      "alt": "Settings offers appearance, Manage projects and Manage environments.",
+      "caption": "Manage environments opens the targets for the current project.",
+      "width": 1920,
+      "height": 1200,
+      "file": "settings.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "setup",
+        "settings"
+      ],
+      "usedOn": [
+        "/run-and-analyze/settings/"
+      ]
+    },
+    "environments": {
+      "screen": "Environments",
+      "route": "/settings/environments",
+      "task": "setup",
+      "alt": "The Local environment points to http://127.0.0.1:4173/.",
+      "caption": "Open the URL to confirm the heading before running a test.",
+      "width": 1920,
+      "height": 735,
+      "file": "environments.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "setup",
+        "environments"
+      ],
+      "usedOn": [
+        "/getting-started/quick-start/",
+        "/run-and-analyze/settings/"
+      ]
+    },
+    "suites": {
+      "screen": "Test suites",
+      "route": "/authoring",
+      "task": "authoring",
+      "alt": "The Catalog module contains Storefront with one scenario.",
+      "caption": "Check the scenario count before running the entire suite.",
+      "width": 1920,
+      "height": 735,
+      "file": "suites.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "test suites"
+      ],
+      "usedOn": [
+        "/core-concepts/"
+      ]
+    },
+    "locators": {
+      "screen": "Locators",
+      "route": "/authoring?view=locators",
+      "task": "authoring",
+      "alt": "Page heading uses h1 and is referenced by Visitors see New arrivals.",
+      "caption": "Used by scenarios tells you which checks a selector change could affect.",
+      "width": 1920,
+      "height": 735,
+      "file": "locators.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "locators"
+      ],
+      "usedOn": [
+        "/build-tests/locators/"
+      ]
+    },
+    "case": {
+      "screen": "Test scenario",
+      "route": "/test-cases/:id",
+      "task": "authoring",
+      "alt": "Visitors see New arrivals has two steps, Navigate to URL and Assert text.",
+      "caption": "Opening the page and checking its heading are separate steps.",
+      "width": 1920,
+      "height": 1200,
+      "file": "case.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "test scenario"
+      ],
+      "usedOn": [
+        "/build-tests/test-cases/"
+      ]
+    },
+    "flow": {
+      "screen": "Scenario flow",
+      "route": "/test-cases/modify/:id",
+      "task": "authoring",
+      "alt": "Graph view with a navigation node connected to an assertion and Save above the canvas.",
+      "caption": "Switch to Linear to read the same steps in order.",
+      "width": 1920,
+      "height": 1200,
+      "file": "flow.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "scenario flow"
+      ],
+      "usedOn": [
+        "/getting-started/creating-tests/"
+      ]
+    },
+    "graph": {
+      "screen": "Scenario flow",
+      "route": "/test-cases/modify/:id",
+      "task": "authoring",
+      "alt": "Navigate to URL opens / and Assert text expects New arrivals.",
+      "caption": "The connection sets the order. Appraise opens the page before it reads the heading.",
+      "width": 1310,
+      "height": 570,
+      "file": "graph.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "scenario flow"
+      ],
+      "usedOn": [
+        "/getting-started/creating-tests/"
+      ]
+    },
+    "suite": {
+      "screen": "Select Test Suites",
+      "route": "/test-runs/create",
+      "task": "configuration",
+      "alt": "Storefront expanded to show Visitors see New arrivals selected under Catalog.",
+      "caption": "Expand the suite to check the selected scenario before saving.",
+      "width": 1665,
+      "height": 630,
+      "file": "suite.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "configuration",
+        "select test suites"
+      ],
+      "usedOn": [
+        "/getting-started/running-tests/",
+        "/run-and-analyze/test-runs/"
+      ]
+    },
+    "run": {
+      "screen": "Create run",
+      "route": "/test-runs/create",
+      "task": "configuration",
+      "alt": "Storefront check configured for Local with one Chromium worker.",
+      "caption": "Check the environment again before choosing Start.",
+      "width": 1920,
+      "height": 1200,
+      "file": "run.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "configuration",
+        "create run"
+      ],
+      "usedOn": [
+        "/getting-started/running-tests/"
+      ]
+    },
+    "configure": {
+      "screen": "Create run",
+      "route": "/test-runs/create",
+      "task": "configuration",
+      "alt": "Silent recording of configuring a second run in Chromium.",
+      "caption": "Select By Test Suites, expand Storefront, select it and save. Enter Storefront recheck and choose Local. The recording stops before Start.",
+      "width": 1256,
+      "height": 800,
+      "file": "configure.mp4",
+      "poster": "configure.webp",
+      "kind": "video",
+      "tags": [
+        "video",
+        "configuration",
+        "create run"
+      ],
+      "usedOn": [
+        "/getting-started/viewing-reports/"
+      ]
+    },
+    "passed": {
+      "screen": "Test Run Details",
+      "route": "/test-runs/:id",
+      "task": "result",
+      "alt": "Storefront check passed with valid evidence and both steps reported.",
+      "caption": "View Report opens the saved result for this run.",
+      "width": 1920,
+      "height": 1200,
+      "file": "passed.webp",
+      "kind": "screenshot",
+      "outcome": "passed",
+      "tags": [
+        "screenshot",
+        "result",
+        "test run details",
+        "passed"
+      ],
+      "usedOn": [
+        "/getting-started/running-tests/"
+      ]
+    },
+    "steps": {
+      "screen": "Run cockpit",
+      "route": "/test-runs/:id",
+      "task": "result",
+      "alt": "One test finished. Opening the page and checking New arrivals both passed.",
+      "caption": "Both steps passed in Chromium against the sample page.",
+      "width": 1410,
+      "height": 657,
+      "file": "steps.webp",
+      "kind": "screenshot",
+      "outcome": "passed",
+      "tags": [
+        "screenshot",
+        "result",
+        "run cockpit",
+        "passed"
+      ],
+      "usedOn": [
+        "/getting-started/overview/"
+      ]
+    },
+    "report": {
+      "screen": "Test Run Report",
+      "route": "/reports/:id",
+      "task": "result",
+      "alt": "Storefront check has one pass, zero failures and zero untested cases.",
+      "caption": "View Logs opens the evidence for the scenario in this row.",
+      "width": 1920,
+      "height": 1200,
+      "file": "report.webp",
+      "kind": "screenshot",
+      "outcome": "passed",
+      "tags": [
+        "screenshot",
+        "result",
+        "test run report",
+        "passed"
+      ],
+      "usedOn": [
+        "/getting-started/viewing-reports/"
+      ]
+    },
+    "reports": {
+      "screen": "Reports",
+      "route": "/reports",
+      "task": "result",
+      "alt": "Storefront check appears with Passed, Completed and a View action.",
+      "caption": "Use the run name and time to identify the right report.",
+      "width": 1920,
+      "height": 735,
+      "file": "reports.webp",
+      "kind": "screenshot",
+      "outcome": "passed",
+      "tags": [
+        "screenshot",
+        "result",
+        "reports",
+        "passed"
+      ],
+      "usedOn": [
+        "/run-and-analyze/reports/"
+      ]
+    },
+    "authoring": {
+      "screen": "Test scenarios",
+      "route": "/authoring",
+      "task": "result",
+      "alt": "Visitors see New arrivals appears under Catalog and Storefront with a passed report.",
+      "caption": "The Last run link opens the saved result for this scenario.",
+      "width": 1920,
+      "height": 735,
+      "file": "authoring.webp",
+      "kind": "screenshot",
+      "outcome": "passed",
+      "tags": [
+        "screenshot",
+        "result",
+        "test scenarios",
+        "passed"
+      ],
+      "usedOn": [
+        "/build-tests/test-cases/"
+      ]
+    },
+    "mismatch": {
+      "screen": "Run cockpit",
+      "route": "/test-runs/:id",
+      "task": "result",
+      "alt": "The first step passed. The second failed because the target text did not contain New arrivals.",
+      "caption": "The sample site now says Best sellers. The test still expects New arrivals.",
+      "width": 1374,
+      "height": 420,
+      "file": "mismatch.webp",
+      "kind": "screenshot",
+      "outcome": "failed",
+      "tags": [
+        "screenshot",
+        "result",
+        "run cockpit",
+        "failed"
+      ],
+      "usedOn": [
+        "/getting-started/overview/",
+        "/getting-started/viewing-reports/",
+        "/run-and-analyze/reports/"
+      ]
+    },
+    "manual": {
+      "screen": "Create New Test Case",
+      "route": "/test-cases/create",
+      "task": "authoring",
+      "alt": "Scenario details form with Title, Description, Test Suites and optional Filter Tags.",
+      "caption": "Continue opens Scenario flow after you enter the details.",
+      "width": 1920,
+      "height": 1200,
+      "file": "manual.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "create new test case"
+      ],
+      "usedOn": [
+        "/getting-started/creating-tests/"
+      ]
+    },
+    "group": {
+      "screen": "Create Locator",
+      "route": "/locators/create",
+      "task": "authoring",
+      "alt": "Create new group reveals Locator Group Name, Route and Module under Selector.",
+      "caption": "The route is the page path. The selector identifies an element on that page.",
+      "width": 1920,
+      "height": 1200,
+      "file": "group.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "create locator"
+      ],
+      "usedOn": [
+        "/getting-started/creating-tests/"
+      ]
+    },
+    "new-locator": {
+      "screen": "Create Locator",
+      "route": "/locators/create",
+      "task": "authoring",
+      "alt": "Launch Chromium Picker offers a saved environment or a direct URL, alongside manual entry.",
+      "caption": "Use the picker when you want to inspect a real page before saving the selector.",
+      "width": 1920,
+      "height": 1200,
+      "file": "new-locator.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "create locator"
+      ],
+      "usedOn": [
+        "/build-tests/locators/"
+      ]
+    },
+    "definitions": {
+      "screen": "Step Definitions",
+      "route": "/step-definitions",
+      "task": "authoring",
+      "alt": "The published library shows 127 ready Step Definitions, their versions and inputs.",
+      "caption": "Check the version and required inputs before choosing a step.",
+      "width": 1920,
+      "height": 1200,
+      "file": "definitions.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "step definitions"
+      ],
+      "usedOn": [
+        "/reference/"
+      ]
+    },
+    "tags": {
+      "screen": "Create Tag",
+      "route": "/tags/create",
+      "task": "authoring",
+      "alt": "The tag form asks for a name and a tag expression like @smoke.",
+      "caption": "Use a readable name and a short expression that you’ll recognize when filtering.",
+      "width": 1920,
+      "height": 1200,
+      "file": "tags.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "create tag"
+      ],
+      "usedOn": [
+        "/build-tests/test-cases/"
+      ]
+    },
+    "template-test-cases": {
+      "screen": "Create Case Template",
+      "route": "/template-test-cases/create",
+      "task": "authoring",
+      "alt": "Title and Description appear above a graph with an Add first step control.",
+      "caption": "Start with the steps that every case based on the template will share.",
+      "width": 1920,
+      "height": 1200,
+      "file": "template-test-cases.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "create case template"
+      ],
+      "usedOn": [
+        "/build-tests/"
+      ]
+    },
+    "studio": {
+      "screen": "Journey Configuration Studio",
+      "route": "/studio",
+      "task": "preview",
+      "alt": "The project has no saved templates and offers Start from Standard and a Stage library.",
+      "caption": "Check the selected project before editing a Journey template.",
+      "width": 1920,
+      "height": 1200,
+      "file": "studio.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "preview",
+        "journey configuration studio"
+      ],
+      "usedOn": [
+        "/getting-started/journey/"
+      ]
+    },
+    "knowledge": {
+      "screen": "Project knowledge",
+      "route": "/knowledge",
+      "task": "lookup",
+      "alt": "Northstar Books has no saved requirement revisions and offers Search Journeys.",
+      "caption": "Independent bookstore runs appear in Reports. This screen lists requirements saved from Journeys.",
+      "width": 1920,
+      "height": 1200,
+      "file": "knowledge.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "lookup",
+        "project knowledge"
+      ],
+      "usedOn": [
+        "/getting-started/chat/"
+      ]
+    },
+    "test-runs": {
+      "screen": "Test Runs",
+      "route": "/test-runs",
+      "task": "result",
+      "alt": "Both runs completed with valid evidence. Storefront check passed and Storefront recheck failed.",
+      "caption": "Completed tells you execution ended. Check Result to see whether the assertion passed.",
+      "width": 1920,
+      "height": 1200,
+      "file": "test-runs.webp",
+      "kind": "screenshot",
+      "outcome": "mixed",
+      "tags": [
+        "screenshot",
+        "result",
+        "test runs",
+        "mixed"
+      ],
+      "usedOn": [
+        "/getting-started/viewing-reports/"
+      ]
+    },
+    "step-definitions": {
+      "screen": "Create reusable step",
+      "route": "/step-definitions/create",
+      "task": "authoring",
+      "alt": "The editor starts with Define behavior, then implementation, verification and publication.",
+      "caption": "Describe the behavior and its inputs before connecting an implementation.",
+      "width": 1920,
+      "height": 1200,
+      "file": "step-definitions.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "create reusable step"
+      ],
+      "usedOn": [
+        "/reference/operations/install-template-steps-with-cli/"
+      ]
+    },
+    "review": {
+      "screen": "Test Run Report",
+      "route": "/test-runs",
+      "task": "result",
+      "alt": "Silent recording of opening the failed Storefront recheck and its report.",
+      "caption": "Open the actions menu for Storefront recheck, choose View, inspect the failed heading check and choose View Report.",
+      "width": 1256,
+      "height": 800,
+      "file": "review.mp4",
+      "poster": "review.webp",
+      "kind": "video",
+      "outcome": "failed",
+      "tags": [
+        "video",
+        "result",
+        "test run report",
+        "failed"
+      ],
+      "usedOn": [
+        "/run-and-analyze/reports/"
+      ]
+    },
+    "assertion": {
+      "screen": "Step details",
+      "route": "/test-cases/create",
+      "task": "authoring",
+      "alt": "Assert text uses the Page heading locator from Home page and expects New arrivals.",
+      "caption": "Choose Save step to add this check to the flow.",
+      "width": 593,
+      "height": 1200,
+      "file": "assertion.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "authoring",
+        "step details"
+      ],
+      "usedOn": [
+        "/getting-started/creating-tests/"
+      ]
+    },
+    "fresh": {
+      "screen": "Scenario details",
+      "route": "/authoring/drafts/:id",
+      "task": "draft",
+      "alt": "Visitors see New arrivals in Catalog / Storefront is marked Draft · Not runnable.",
+      "caption": "Save draft keeps your work. A draft does not appear in a run.",
+      "width": 1391,
+      "height": 495,
+      "file": "fresh.webp",
+      "project": "Northstar Books Demo",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "draft",
+        "scenario details"
+      ],
+      "usedOn": [
+        "/getting-started/creating-tests/"
+      ]
+    },
+    "disabled": {
+      "screen": "Create run",
+      "route": "/test-runs/create",
+      "task": "draft",
+      "alt": "Prepare tests before creating an independent run appears above the selection controls.",
+      "caption": "Refresh choices after a runnable case has been added to the suite.",
+      "width": 1407,
+      "height": 290,
+      "file": "disabled.webp",
+      "project": "Northstar Books Demo",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "draft",
+        "create run"
+      ],
+      "usedOn": [
+        "/getting-started/troubleshooting/"
+      ]
+    },
+    "save-error": {
+      "screen": "Create New Test Case",
+      "route": "/test-cases/create",
+      "task": "draft",
+      "alt": "Shared resource mutation requires exact coverage and association proof.",
+      "caption": "The app rejected the save before execution. Changing browser settings won’t resolve this error.",
+      "width": 662,
+      "height": 218,
+      "file": "save-error.webp",
+      "project": "Northstar Books Demo",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "draft",
+        "create new test case"
+      ],
+      "usedOn": [
+        "/getting-started/troubleshooting/"
+      ]
+    }
+  }
+}

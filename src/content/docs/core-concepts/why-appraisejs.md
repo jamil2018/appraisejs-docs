@@ -1,37 +1,14 @@
 ---
-title: Why AppraiseJS
-description: Why teams choose AppraiseJS for test development and execution.
-sidebar:
-  order: 4
+title: "When to use AppraiseJS"
+description: "Decide whether a visual scenario and stored results suit your testing workflow."
 ---
 
-AppraiseJS exists to remove the usual split between test management tools and automation execution frameworks.
+Use AppraiseJS when the people reviewing a test need to see the action, expected outcome and result in the same project.
 
-## The problem it solves
+## Review a change
 
-- Traditional setups require stitching multiple tools together.
-- Test logic often lives only in code, slowing collaboration.
-- Reporting and execution context are fragmented.
-- Teams spend too much time maintaining framework glue.
+A developer renames the bookstore heading. The reviewer can open **Visitors see New arrivals**, inspect the expected text, and compare the [failed step](/getting-started/viewing-reports/#find-the-first-difference) with the requested change. If the new wording is intentional, update the test. Otherwise, fix the page.
 
-## What AppraiseJS changes
+## Choose a workflow
 
-- One local app for authoring, execution, and reporting.
-- Visual-first test modeling with reusable template steps and locators.
-- Automatic generation/sync of executable artifacts with a built-in sync dashboard in `Settings`.
-- Built-in run orchestration (tags, workers, browser engine selection).
-- Structured report ingestion with test-case and suite-level metrics.
-
-## Who it is for
-
-- QA engineers building and scaling automation
-- Manual testers transitioning into automation
-- Developers who want a shared testing control plane
-- Teams that want fast setup and local ownership
-
-## Practical outcomes
-
-- Faster onboarding and initial test creation
-- Better reuse through template steps and locator groups
-- Clear traceability from test definition to run result
-- Reduced framework plumbing for day-to-day QA work
+Use **Workspace** for a known sequence, [Chat](/getting-started/chat/) to look up existing coverage, or a [Journey](/getting-started/journey/) to review a proposed plan. The local app is designed for one operator on loopback. Keep shared execution and repository workflows separate from the local server.
