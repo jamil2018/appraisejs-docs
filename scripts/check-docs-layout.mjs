@@ -91,9 +91,9 @@ async function check(width, height, colorScheme) {
       width < 1152 ? "mobile-starlight-toc" : "starlight-toc",
     );
     if (width < 1152) await activate(toc.locator("summary"));
-    await activate(toc.locator('a[href="#register-the-site"]'));
-    await page.waitForURL("**/#register-the-site");
-    await reachable(page.locator("#register-the-site"));
+    await activate(toc.locator('a[href="#paste-the-address"]'));
+    await page.waitForURL("**/#paste-the-address");
+    await reachable(page.locator("#paste-the-address"));
 
     await activate(search);
     await page.getByPlaceholder("Search", { exact: true }).fill("Assert text");

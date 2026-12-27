@@ -1,5 +1,5 @@
 ---
-title: "Read the recorded report"
+title: "Read the report"
 next: false
 description: "Compare two recorded manual runs and find the first step that failed when the home page changed."
 ---
@@ -7,7 +7,7 @@ description: "Compare two recorded manual runs and find the first step that fail
 import RunEvidence from "../../../components/RunEvidence.astro";
 import AppScreen from "../../../components/AppScreen.astro";
 
-The [sample bookstore](/getting-started/quick-start/) promised visitors a **New arrivals** heading. These are real manual runs from a prepared project. A new draft has no run or report of its own.
+The [sample bookstore](/getting-started/quick-start/) promised visitors a **New arrivals** heading. These screenshots show two real runs of the same saved test.
 
 ## Find the first difference
 
@@ -25,7 +25,7 @@ Check the agreed wording before revising the test. If the requirement still says
 
 ## Change the page
 
-This exercise is optional. If you only have a draft, you can change the heading in your browser, but the draft cannot produce a report. To finish here, stop the sample server with **Ctrl+C** and [continue to the next guides](#what-to-try-next).
+This exercise is optional. To finish here, stop the sample server with **Ctrl+C** and [continue to the next guides](#what-to-try-next).
 
 To try the change, stop the sample server with **Ctrl+C** in the bookstore terminal and run the replacement below. Leave AppraiseJS running.
 
@@ -37,14 +37,9 @@ Reload [the bookstore](http://127.0.0.1:4173/). You should see **Best sellers** 
 
 ## Run the same check again
 
-<details>
-<summary>Repeat the run with a runnable case</summary>
-
 Create a new run named `Storefront recheck`. Select **Storefront**, **Local**, one worker and **Chromium**. The clip stops just before execution. After reviewing the selection, choose **Start**. Compare both entries under **Reports**.
 
 <AppScreen name="configure" />
-
-</details>
 
 ## Restore the bookstore
 
@@ -54,4 +49,4 @@ Stop the sample server and restart it with [the original command](/getting-start
 
 - Follow the [Northstar Books walkthrough](/getting-started/northstar/) to see how the two results inform a release decision and what to retest after a shared change.
 - [Review the same requirement in a Journey](/getting-started/journey/) with a connected provider.
-- [Investigate a failure](/getting-started/troubleshooting/) or [review an eligible CI export](/run-and-analyze/reports/#take-an-approved-check-to-ci).
+- [Investigate a failure](/getting-started/troubleshooting/) or [run Journey tests in GitHub Actions](/run-and-analyze/github-actions/).

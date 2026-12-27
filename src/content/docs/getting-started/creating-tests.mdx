@@ -1,11 +1,11 @@
 ---
-title: "Save a test draft"
+title: "Write a test yourself"
 description: "Create a Storefront suite and check the home page heading with Navigate to URL and Assert text."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-After [setting up the sample app](/getting-started/quick-start/), you’ll save two steps in a draft. One opens the home page and the other checks its heading. You can reopen the draft to inspect both steps. This build blocks publishing the first case in a new project, so the next chapter uses a separate recorded run.
+A test you write in the editor can check any step you choose. Here you’ll check the home page heading of the [sample bookstore](/getting-started/quick-start/#start-the-bookstore) with two steps. One opens the page and the other reads its heading. You don’t need an AI provider.
 
 <details>
 <summary>Preview the two steps</summary>
@@ -16,7 +16,9 @@ After [setting up the sample app](/getting-started/quick-start/), you’ll save 
 
 ## Organize the test
 
-A module groups related work. A suite tells AppraiseJS which tests to run together. You’ll save a draft under this suite.
+You need a project for the site. [Your first test](/getting-started/quick-start/) creates one, or you can [register the site](/getting-started/onboarding/).
+
+A module groups related work. A suite tells AppraiseJS which tests to run together.
 
 1. In **Workspace**, choose the plus beside **Modules**. Name the module `Catalog` and save.
 2. Expand **Catalog → Test suites** and choose **New suite**. Name it `Storefront`, confirm the module is **Catalog**, and save it empty.
@@ -29,16 +31,14 @@ Open **Catalog → Locators → New locator**. A locator tells the browser which
 
 You should see **Page heading** with the selector `h1` under **Home page**. This page has just one heading.
 
-<span id="create-the-test-case"></span>
-## Save a draft in a new project
+<span id="save-a-draft-in-a-new-project"></span>
+## Create the test case
 
-A scenario is the ordered list of steps the browser will follow. Start with the draft editor so you can keep your work.
+1. Choose **Dashboard → Create scenario** to open the manual editor.
+2. Enter `Visitors see New arrivals` as the title and `Open / and check that h1 contains New arrivals.` as the description.
+3. Under **Test Suites**, select **Storefront**. Choose **Continue**.
 
-1. Open **Catalog → Test suites → Storefront → New scenario**.
-2. Enter `Visitors see New arrivals` under **Scenario name**. In **What should this scenario check?**, enter `Open / and check that h1 contains New arrivals.`
-3. Choose **Save draft**. Open the draft if needed, then choose **Continue** to edit its steps.
-
-<AppScreen name="fresh" />
+<AppScreen name="manual" />
 
 ## Add two steps
 
@@ -50,23 +50,12 @@ A scenario is the ordered list of steps the browser will follow. Start with the 
 
 ## Save and check the flow
 
-Choose **Save draft** again. Under **Scenario drafts**, reopen **Visitors see New arrivals** and choose **Continue**. Check that the graph connects navigation to the text check. We used optional Gherkin labels in the screenshot, so the wording may differ.
+Check that the graph connects navigation to the text check, then choose **Save**. The test appears under **Test scenarios** and is ready to run.
 
-<AppScreen name="saved-flow" />
-
-**Stop here in the app.** The saved draft shows **Draft · Not runnable**. Storefront still lists **0 scenarios**. The next chapter uses an existing runnable case in a separate project.
-
-[Follow the recorded run →](/getting-started/running-tests/)
-
-<details>
-<summary>Why can’t I use Save to publish this test?</summary>
-
-In a clean project on `appraise-1.0` at `8bbf04a`, we also tried **Dashboard → Create scenario**, selected **Storefront** and entered both steps. The final **Save** returned “Shared resource mutation requires exact coverage and association proof.” No runnable case was created.
-
-<AppScreen name="manual" />
 <AppScreen name="flow" />
-<AppScreen name="save-error" />
 
-If you reached this error, copy any unsaved inputs before leaving. The draft editor above saves a separate record. It won’t automatically import your previous edits.
+If you’re not finished, a suite’s **New scenario → Save draft** keeps a separate draft. A draft can’t run until you save it as a test case.
 
-</details>
+Once a project has its first Journey, its existing tests are locked. You can still add tests, but [changes to existing ones are refused](/getting-started/troubleshooting/#an-edit-to-a-saved-test-is-refused).
+
+[Run the test →](/getting-started/running-tests/)

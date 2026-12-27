@@ -1,0 +1,47 @@
+---
+title: "Choose how much AppraiseJS does alone"
+description: "Decide which Journey steps wait for your approval and whether tests may change data without asking."
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import AppScreen from "../../../components/AppScreen.astro";
+
+**Autonomy** decides when a [Journey](/getting-started/journey/) stops and waits for you. Set it in the Chat or Journey composer. New chats and Journeys start with **Ask at each step**.
+
+<AppScreen name="autonomy" />
+
+| Setting | Criteria, scenarios and first test run | Changes to data on the site |
+| --- | --- | --- |
+| **Ask at each step** (default) | You approve each one. | Each test asks first. |
+| **Ask before changes** | AppraiseJS approves and starts them. | Each test asks first. |
+| **Full autonomy** | AppraiseJS approves and starts them. | Sent without asking. |
+
+<Aside type="danger" title="Full autonomy can place orders, make payments and delete data">
+With **Full autonomy**, tests do these things on the site without asking you. You may not be able to undo them. Use it only on a test site where every order, payment and deletion is acceptable. Never use it on a live store or with real customer data.
+</Aside>
+
+The control stays highlighted while **Full autonomy** is on.
+
+## When a test asks to change data
+
+At the first two settings, a test that is about to change data pauses. The **Run cockpit** shows the site, the address and the data the test wants to send.
+
+- **Allow once** sends that request and the test continues.
+- **Don’t allow** sends nothing and the test fails with [Permission needed](/run-and-analyze/reports/#what-the-failure-labels-mean).
+
+If you don’t answer within ten minutes, nothing is sent. Orders, payments and deletions carry a warning that they may be impossible to undo.
+
+## Change the setting
+
+The setting in Chat applies to Journeys you start from that chat. In an open Journey, you can change it at any time.
+
+- **If you raise it**, AppraiseJS also approves a review that is already waiting. **Full autonomy** also sends a change that is already waiting.
+- **If you lower it**, the new setting applies from the next review or change.
+
+The Journey conversation lists each step AppraiseJS took and each change it sent. An assistant can’t change the setting.
+
+## What always waits for you
+
+At every setting, AppraiseJS stops for open questions, sign-in, personal details, criteria it can’t check, reruns and the final report.
+
+Tests you run in [GitHub Actions](/run-and-analyze/github-actions/#tests-that-change-data) ignore this setting. They skip changes unless you allow them there.

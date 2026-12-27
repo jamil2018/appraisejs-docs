@@ -69,10 +69,10 @@ export default defineConfig({
             {
               label: "First test",
               items: [
-                { label: "Set up the sample app", link: "/getting-started/quick-start/" },
-                { label: "Save a test draft", link: "/getting-started/creating-tests/" },
-                { label: "Follow a recorded run", link: "/getting-started/running-tests/" },
-                { label: "Read the recorded report", link: "/getting-started/viewing-reports/" },
+                { label: "Create your first test", link: "/getting-started/quick-start/" },
+                { label: "Write a test yourself", link: "/getting-started/creating-tests/" },
+                { label: "Run a saved test", link: "/getting-started/running-tests/" },
+                { label: "Read the report", link: "/getting-started/viewing-reports/" },
               ],
             },
           ],
@@ -84,6 +84,7 @@ export default defineConfig({
             { label: "Chat and provider setup", link: "/getting-started/chat/" },
             { label: "Plan a Journey (preview)", link: "/getting-started/journey/" },
             { label: "Run tests and close the Journey", link: "/getting-started/finish-journey/" },
+            { label: "Autonomy", link: "/getting-started/autonomy/" },
           ],
         },
         {
@@ -134,7 +135,8 @@ export default defineConfig({
           items: [
             { label: "Overview", link: "/run-and-analyze/" },
             { label: "Test runs", link: "/run-and-analyze/test-runs/" },
-            { label: "Reports, export and CI", link: "/run-and-analyze/reports/" },
+            { label: "Reports", link: "/run-and-analyze/reports/" },
+            { label: "Run tests in GitHub Actions", link: "/run-and-analyze/github-actions/" },
             { label: "Dashboard", link: "/run-and-analyze/dashboard/" },
           ],
         },
@@ -144,6 +146,7 @@ export default defineConfig({
           items: [
             { label: "All guides", link: "/guides/" },
             { label: "Register your app", link: "/getting-started/onboarding/" },
+            { label: "Share tests through Git", link: "/guides/share-tests-with-git/" },
             { label: "Northstar Books walkthrough", link: "/getting-started/northstar/" },
             { label: "Compare two runs", link: "/getting-started/manual-testing/" },
             { label: "Investigate a failure", link: "/getting-started/troubleshooting/" },

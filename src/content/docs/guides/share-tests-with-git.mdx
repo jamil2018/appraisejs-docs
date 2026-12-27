@@ -1,0 +1,60 @@
+---
+title: "Share tests through Git"
+description: "Publish tests to a branch your team tracks, receive changes and fix a refused Git sign-in."
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+Two or more people can work on the same tests, each with their own copy of AppraiseJS. The tests travel as files in `appraise/collaboration/` on a branch you all track.
+
+<Aside type="caution" title="Agree on existing tests before the first Journey">
+Once a project has its first Journey, its existing tests are locked. You can add tests, but AppraiseJS refuses to save edits to existing ones or to receive a teammate’s changes to them. Nothing is changed when it refuses.
+</Aside>
+
+## Connect a repository
+
+Each person needs their own clone, with a remote that already has the branch you’ll share. The **Register project** form doesn’t accept a folder, so register the clone from a terminal. Keep AppraiseJS running and run this command in the `appraisejs-core` folder:
+
+```sh
+node packages/appraisejs/dist/cli.js project add ../my-store --display-name "My store"
+```
+
+This writes a local `.appraisejs/` folder into the clone. Don’t commit it.
+
+1. In AppraiseJS, select the project and [add an environment](/build-tests/environments/) with the address of the site to test.
+2. Open **Integrations → Repository**.
+3. Under **Collaboration agent**, enter the branch and remote, then choose **Connect**.
+
+## Publish and receive
+
+Open **Integrations → Changes**. **Sync** shows how many changes are incoming and outgoing. **Check now** looks at the remote again without changing your files or tests. The main button is the next step:
+
+- **Receive** lists what is new on the branch. **Apply received changes** updates your project.
+- **Publish** lists what you changed. **Publish changes** commits and pushes with your Git identity.
+- **Resolve** opens the tests that you and a teammate both changed. Choose **Keep yours** or **Use incoming** for each one.
+- **Finish publishing** pushes a commit that an earlier publish left in your clone.
+
+Receive before you publish. AppraiseJS won’t publish over shared changes you haven’t received. The first time you need a Git permission, such as commit or push, the button names it and turns it on.
+
+After you receive changes, choose **Run the affected tests**. Changes that merge without a conflict can still disagree with each other.
+
+## If Git refuses your sign-in
+
+AppraiseJS uses the Git credentials on your computer. When **Publish** or **Receive** fails, it tells you why.
+
+| Message | What to do |
+| --- | --- |
+| Git could not sign in to the remote. | Repair your Git credentials. Running `git fetch` in the clone shows whether they work. |
+| The remote repository was not found, or your Git sign-in has no access to it. | Check the remote address, then check that your account can open the repository. |
+| Git could not reach the remote. | Check your connection. |
+| The remote refused the push. | The branch may be protected. Ask the person who manages it. |
+| Git does not know who you are. | Set `user.name` and `user.email` in the clone. |
+| A Git hook or commit signing refused the commit. | Run `git commit` yourself to see the message. |
+
+If a publish stopped partway, fix the cause and choose **Check and try again**, or **Finish publishing** if you cancelled. AppraiseJS doesn’t repeat a commit or push that already finished.
+
+## What Git sharing doesn’t include
+
+Sharing covers the tests in AppraiseJS, including tests you wrote yourself. It doesn’t create Playwright files. The [Playwright export for CI](/run-and-analyze/github-actions/#before-you-export) is separate and accepts only approved Journey tests, so tests you wrote yourself can’t be exported.
+
+Don’t resolve merge conflicts in `appraise/collaboration/` by hand. Restore the folder from the last good commit and receive again.

@@ -25,7 +25,7 @@ A [project](/getting-started/onboarding/) holds the tests and run history for on
 
 In **Workspace**, open a [test case](/build-tests/test-cases/) to review its actions and expected outcomes. Open a [report](/run-and-analyze/reports/) to see which steps ran and what the browser observed.
 
-In the [first test guide](/getting-started/quick-start/), you’ll save a draft without an AI provider, then read a report from a separate recorded run.
+To get started, [paste the address of a page](/getting-started/quick-start/). AppraiseJS creates a test for its heading and runs it. You don’t need an AI provider.
 
 <span id="what-if-i-dont-know-which-report-to-open"></span>
 ## Finding existing tests in Chat
@@ -53,7 +53,7 @@ A passing result applies to the checks the test performed. For example, suppose 
 <span id="what-can-i-take-into-ci"></span>
 ## Export and continuous integration
 
-For compatible tests, you can review the Playwright or Selenium source the compiler generates. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) packages eligible, approved Journey scenarios as a standalone Playwright project. You can review a proposed GitHub Actions setup before adding it to a repository.
+For compatible tests, you can review the Playwright or Selenium source the compiler generates. [Export & CI](/run-and-analyze/github-actions/#download-the-tests) packages approved Journey tests as a standalone Playwright project. The download includes a workflow that [runs them in GitHub Actions](/run-and-analyze/github-actions/) without an AI key.
 
 <span id="what-happens-on-the-next-change"></span>
 ## Selecting tests after a change
@@ -63,6 +63,6 @@ For compatible tests, you can review the Playwright or Selenium source the compi
 <span id="who-controls-the-workspace"></span>
 ## Local use and provider access
 
-You can run AppraiseJS locally and inspect its [Apache-licensed source](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b). You can [connect a supported provider account](/getting-started/chat/#connect-a-provider) where your subscription and operating system allow it.
+You can run AppraiseJS locally and inspect its [Apache-licensed source](https://github.com/jamil2018/appraisejs-core/tree/ad53144b620587e2fc400bae125548acade41f3e). You can [connect a supported provider account](/getting-started/chat/#connect-a-provider) where your subscription and operating system allow it.
 
 Provider-assisted work can send your messages and relevant project context to the provider. Sign in through the provider and keep credentials out of Chat, requirements and shared test data.

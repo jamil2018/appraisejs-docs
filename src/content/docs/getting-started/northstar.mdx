@@ -11,7 +11,7 @@ import RunComparison from "../../../components/RunComparison.astro";
 
 **Northstar Books** is a fictional bookstore about to release a new home page. The team promised signed-out visitors a main heading that says **New arrivals**. Both versions load. Can the team ship the change?
 
-Compare these two manual runs of the same saved test in a prepared project. You can follow the evidence without installing anything.
+Compare these two manual runs of the same saved test. You can follow the evidence without installing anything.
 
 <RunComparison />
 
@@ -34,7 +34,7 @@ If the brief only said “promote new books”, the [Journey preview](/getting-s
 
 Starting a Journey permits exploration. Once you approve the proposed criterion and scenario, [run permission](/getting-started/finish-journey/#give-permission-to-run) is a separate decision. Check the target and effects before granting it. The manual runs above illustrate the evidence to look for.
 
-For compatible checks, the team can review generated Playwright or Selenium source. [Export & CI](/run-and-analyze/reports/#take-an-approved-check-to-ci) supports an optional GitHub Actions setup pull request for eligible Playwright exports.
+For compatible checks, the team can review generated Playwright or Selenium source. The Playwright export includes a workflow that [runs approved Journey tests in GitHub Actions](/run-and-analyze/github-actions/).
 
 <span id="working-on-an-existing-project"></span>
 ## When the next change lands
@@ -59,8 +59,6 @@ With a registered Git checkout, ask **Chat** “Which tests are affected by thes
 ## Quick start
 
 <nav class="start-paths not-content" aria-label="Try AppraiseJS">
-  <a href="/getting-started/installation/"><strong>Save the bookstore test as a draft</strong><span>No provider · Save a draft and follow a recorded run</span></a>
+  <a href="/getting-started/installation/"><strong>Create your first test</strong><span>No provider · Paste a web address and get a passing test</span></a>
   <a href="/getting-started/journey/"><strong>Review a requirement with an assistant</strong><span>Guided Journey preview · Connected provider required</span></a>
 </nav>
-
-**Fresh project limitation.** On the [reviewed build](/getting-started/creating-tests/#save-a-draft-in-a-new-project), you can save and reopen both steps. Publishing the first runnable case is blocked. The two recorded reports come from a separate prepared project.

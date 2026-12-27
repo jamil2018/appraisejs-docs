@@ -1,0 +1,87 @@
+---
+title: "Run tests in GitHub Actions"
+description: "Export approved Journey tests as a Playwright project that runs on every push, once a day and on demand."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+The Playwright export contains your approved Journey tests and a GitHub Actions workflow that runs them. The workflow doesn’t need AppraiseJS or an AI key.
+
+## Before you export
+
+The export covers the whole project and is limited to 50 tests. Every saved test must come from an approved [Journey](/getting-started/journey/) scenario that finished **Test preparation**. If anything is missing, the page says **Export blocked** and lists each item to fix.
+
+**Tests from outside a Journey can’t be exported.** That includes tests you wrote in the editor and a [first test](/getting-started/quick-start/) created from a web address. A single one blocks the export for the whole project, and a test that has already run can’t be deleted. For a site you want to test in CI, [register the project](/getting-started/onboarding/) without a first test and create its tests with Journeys.
+
+## Download the tests
+
+Open **Integrations → Export & CI** and choose **Download tests**. The ZIP contains two items:
+
+- `appraise-playwright/` is a standalone Playwright project.
+- `.github/workflows/appraise-playwright.yml` is the workflow that runs it.
+
+<AppScreen name="export-ci" />
+
+## Add the workflow to your repository
+
+1. Copy both items into the root of your repository, keeping their paths. If either path already exists, compare the files before you replace anything.
+2. In GitHub, open **Settings → Secrets and variables → Actions → Variables**. Add a repository variable named `APPRAISE_BASE_URL` with the address of the site to test. You only need to do this once.
+3. Commit and push the files.
+
+Use the address of a test deployment that GitHub can reach, without a username, password, `?` or `#`. The runner can’t open `localhost` on your computer. If the variable is missing, the run fails and tells you to set it.
+
+**Set up GitHub Actions** on the export page compares the files with your registered local checkout. It can also open a draft pull request, but only if GitHub access is configured on the computer that runs AppraiseJS. Otherwise, copy the files yourself.
+
+## When the tests run
+
+| Trigger | Details |
+| --- | --- |
+| Push | Every push to any branch that contains the workflow. |
+| Daily | 03:17 UTC, on the default branch only. GitHub pauses the timer in a public repository after 60 days without activity. |
+| Manual | Choose **Run workflow** on the workflow’s page in the **Actions** tab. |
+
+You can change the `on` section of the workflow. If you edit the file, AppraiseJS no longer shows its status under **Test Runs → GitHub Actions status**.
+
+## Read the results
+
+Each run saves an artifact called `appraise-playwright-results`, even when a test fails. Anyone who can read the repository can download it.
+
+Open `cucumber-report.json` in the artifact. It’s a Cucumber JSON report, so tools that read that format can display it. For each failed check, it contains:
+
+- the step that failed
+- the expected result and what the browser saw
+- a screenshot of the page at that moment
+
+Each test has three tags that connect the result to AppraiseJS:
+
+| Tag | What it identifies |
+| --- | --- |
+| `@appraise-brief:…` | The Journey brief the test comes from. |
+| `@appraise-test:…` | The test. It stays the same when you revise the test or export it again. |
+| `@appraise-revision:…` | The approved version that ran. |
+
+## Tests that change data
+
+Some Journey tests change data, such as adding an item to a cart. In AppraiseJS a person can approve each change. Nobody can do that in CI, so these tests are skipped and the report gives the reason.
+
+To run them, add a repository variable named `APPRAISE_ALLOW_CHANGES` with the value `true`. The tests then send those changes to the site in `APPRAISE_BASE_URL` without asking, so do this only for a site where that is safe. The [autonomy setting](/getting-started/autonomy/) in AppraiseJS has no effect on exported tests.
+
+## Run the export on your computer
+
+Use Node.js 22. From `appraise-playwright/`, install the project and run it against your site:
+
+```sh
+npm ci
+npx --no-install playwright install chromium
+APPRAISE_BASE_URL=https://staging.example.com npm test
+```
+
+In PowerShell, set the address first with `$env:APPRAISE_BASE_URL='https://staging.example.com'`, then run `npm test`.
+
+## Update an export
+
+Exported tests are a copy. When you approve a new version of a test, or the site’s data changes, prepare the test again and download a new export. Compare it with the files in your repository before replacing them.
+
+## Selenium
+
+Selenium has no project export or workflow. You can [download the source of a single prepared test](/run-and-analyze/reports/#inspect-the-prepared-source) for Playwright or Selenium and run it with your own setup.

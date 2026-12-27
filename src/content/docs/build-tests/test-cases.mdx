@@ -1,6 +1,6 @@
 ---
 title: "Test cases"
-description: "Save a draft, inspect a scenario and check suite membership before running a test."
+description: "Create a test, inspect a scenario and check suite membership before running a test."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
@@ -9,9 +9,11 @@ A test case is a saved scenario. Each step performs an action or checks an expec
 
 ## Choose a starting point
 
-In a new project, open a [test suite](/build-tests/test-suites/) and choose **New scenario → Save draft**. The [draft guide](/getting-started/creating-tests/#save-a-draft-in-a-new-project) covers naming the scenario and adding steps. Drafts stay out of runs.
+The quickest start is to [paste a web address](/getting-started/quick-start/). AppraiseJS saves a two-step test that you can edit.
 
-**Dashboard → Create scenario** opens the manual editor. On the documented build, the final save in a fresh project fails with a [publishing error](/getting-started/troubleshooting/#publishing-error-on-the-first-test-case). If you already have a runnable case, open it under **Test scenarios** to review or edit its steps.
+To build a test from scratch, open the manual editor and choose **Save** when the steps are ready. [Write a test yourself](/getting-started/creating-tests/) covers each step. To set unfinished work aside, open a [test suite](/build-tests/test-suites/) and choose **New scenario → Save draft**. Drafts stay out of runs.
+
+Open an existing case under **Test scenarios** to review or edit its steps. Once the project has its first Journey, [existing tests are locked](/getting-started/troubleshooting/#an-edit-to-a-saved-test-is-refused).
 
 ### Select across suites
 
