@@ -3,7 +3,6 @@ title: "Create your first test"
 description: "Paste a web address to get a saved, passing browser test without an AI provider."
 ---
 
-import { Aside } from "@astrojs/starlight/components";
 import AppScreen from "../../../components/AppScreen.astro";
 
 Give AppraiseJS the address of a page and it creates a browser test for you. The test opens the page and checks its heading. You don’t need an AI provider.
@@ -11,13 +10,6 @@ Give AppraiseJS the address of a page and it creates a browser test for you. The
 ## Before you begin
 
 [Install AppraiseJS and Chromium](/getting-started/installation/) and leave AppraiseJS running on port **3000**. Use a page you own or are authorized to test. If you don’t have one handy, start the sample below.
-
-<Aside type="note" title="Planning to run tests in GitHub Actions?">
-  A first test currently blocks the [CI
-  export](/run-and-analyze/github-actions/#before-you-export) for its project,
-  and it can’t be deleted once it has run. Try it on the sample bookstore, then
-  [register your own site without a first test](/getting-started/onboarding/).
-</Aside>
 
 <span id="start-the-bookstore"></span>
 
@@ -79,15 +71,14 @@ AppraiseJS drops everything after `?` or `#` in the address, so a page that depe
 <span id="prepare-the-journey"></span>
 ## Before you start a Journey
 
-Two things change for the project’s existing tests, including this one:
+Two things change once the project has a Journey:
 
-- **They lock.** After the first Journey, you can add tests but you can’t save changes to the ones you already have. Make your edits first.
-- **They block the CI export.** [The export](/run-and-analyze/github-actions/#before-you-export) includes only Journey tests and stops if the project has any other saved test. A test that has already run can’t be deleted.
-
-If you plan to run Journey tests in GitHub Actions, [register your app](/getting-started/onboarding/) without a first test instead.
+- **Existing tests lock.** You can add tests, but you can’t save changes to the ones you already have, including this one. Make your edits first.
+- **An unfinished Journey blocks the [CI export](/run-and-analyze/github-actions/#if-the-export-is-blocked).** Your existing tests can be exported again when the Journey’s tests are approved and prepared.
 
 ## Next steps
 
 - [Write a test yourself](/getting-started/creating-tests/) to check more than a heading.
 - [See how Journeys work](/journeys/) to plan tests with an AI assistant.
+- [Run this test in GitHub Actions](/run-and-analyze/github-actions/) on every push.
 - [Read a report](/getting-started/viewing-reports/) to see what a failure looks like.

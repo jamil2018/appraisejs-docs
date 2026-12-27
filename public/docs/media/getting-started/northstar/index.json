@@ -475,14 +475,15 @@
       "screen": "Export & CI",
       "route": "/collaboration/export-ci",
       "task": "export",
-      "alt": "Northstar Books has no approved test changes ready to export. GitHub Actions setup is unavailable.",
-      "caption": "This fresh project contains only a draft. Review the requirements shown here before setting up GitHub Actions.",
-      "width": 1920,
-      "height": 1200,
+      "alt": "Export & CI lists two tests in the export, each with its steps. The one that clicks is marked as skipped until APPRAISE_ALLOW_CHANGES is true. A third test is not in the export because step 2 can’t be exported yet.",
+      "caption": "Two saved tests are ready. The third uses a hover step, so the page says why it is left out.",
+      "width": 1440,
+      "height": 1205,
       "file": "export-ci.webp",
       "kind": "screenshot",
-      "tags": ["screenshot", "export", "fresh project", "export & ci"],
-      "usedOn": ["/run-and-analyze/github-actions/"]
+      "tags": ["screenshot", "export", "export & ci"],
+      "usedOn": ["/run-and-analyze/github-actions/"],
+      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
     },
     "first-address": {
       "screen": "Projects",

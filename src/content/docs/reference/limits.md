@@ -8,7 +8,7 @@ Read this page before you rely on AppraiseJS for a team or a release.
 ## Before you test a real site
 
 - **Full autonomy orders, pays and deletes without asking.** Use it only on a test site where every order, payment and deletion is acceptable. Never use it on a live store or with real customer data. [Compare the settings](/getting-started/autonomy/).
-- **Exported tests run without your approval.** They skip changes to data unless you set `APPRAISE_ALLOW_CHANGES`. Set it only for a site where that is safe. [Read about tests that change data](/run-and-analyze/github-actions/#tests-that-change-data).
+- **Exported tests run without your approval.** Journey tests that change data, and other tests that click or press keys, are skipped unless you set `APPRAISE_ALLOW_CHANGES`. Set it only for a site where that is safe. [Read about tests that change data](/run-and-analyze/github-actions/#tests-that-change-data).
 - Test only sites you own or have permission to test.
 
 ## Release status
@@ -26,8 +26,9 @@ Read this page before you rely on AppraiseJS for a team or a release.
 
 ## CI export
 
-- The [Playwright export](/run-and-analyze/github-actions/#before-you-export) accepts only approved Journey tests, up to 50 in a project.
-- One test from outside a Journey, including a first test, blocks the export for the whole project.
+- The [Playwright export](/run-and-analyze/github-actions/#before-you-export) works for projects with up to 50 saved tests.
+- Some tests are [left out](/run-and-analyze/github-actions/#tests-that-are-left-out), such as those with a hover step, a custom step or what looks like a password.
+- An unfinished Journey blocks the export for the whole project.
 - Selenium has no project export. You can download the source of one prepared test at a time.
 
 ## Your computer and your data
