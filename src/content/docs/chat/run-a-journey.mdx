@@ -1,0 +1,87 @@
+---
+title: "Run a Journey from Chat"
+description: "Write a request that becomes a good brief, approve each stage in words and choose how many approvals you want."
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import AppScreen from "../../../components/AppScreen.astro";
+
+One message can take you from an idea to a tested result. This page shows what to write, what to answer at each stage and how to let AppraiseJS take the routine approvals.
+
+You need a [project](/getting-started/onboarding/) and a [connected provider](/getting-started/providers/). To practice on a sample shop, start with [your first Journey](/getting-started/journey/).
+
+## Write a request that works
+
+Open **Chats → New chat** and begin with “Test”. Say who is visiting, what they do, the text that proves it worked and the page to start on:
+
+> Test adding The Long Tide to the cart as a signed-out visitor. “The Long Tide is in your cart” should appear. Check https://staging.example.com/books/the-long-tide.
+
+The more exact the expected text, the better the test. Compare these:
+
+| Request                                                                                 | What you’re likely to get                                          |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| “Test checkout”                                                                         | A brief with no page or result. The assistant has to ask or guess. |
+| “Test that the cart page works”                                                         | A check that the page opens, which passes while the cart is wrong. |
+| “Test adding The Long Tide to the cart. “The Long Tide is in your cart” should appear.” | A check that fails if the wrong book is added.                     |
+
+Not sure what to test? Ask “How should I test checkout?” first. When you’re ready, type “Test” and the feature.
+
+AppraiseJS turns the message into a brief you can edit. Check the **Autonomy** setting and the model, then choose **Start journey**. The conversation continues in the Journey.
+
+## Approve each stage in words
+
+At **Ask at each step**, the Journey stops three times. The buttons on each card and these messages do the same thing:
+
+1. **The criteria.** Read each action and the text that should appear. Type `Approve criteria`.
+2. **The scenarios.** Expand **How the scenarios verify the requirements**. Type `Approve scenarios`.
+3. **The run.** Choose **Review run permission** and check the site. Type `Allow and run these tests`.
+
+<AppScreen name="chat-approvals" />
+
+Use the exact words. “Looks good” is a comment to the assistant and approves nothing. If you type the run permission before you open its card, AppraiseJS asks you to review the card first.
+
+## Answer, ask and correct
+
+You can talk to the assistant at any stage. Its answers never change what you’re reviewing.
+
+| You want to…                  | Do this                                                              |
+| ----------------------------- | -------------------------------------------------------------------- |
+| Answer an open question       | Type `Answer:` and your answer, such as “Answer: show all posts”     |
+| Understand a proposal         | Ask, such as “Why do you check the heading?”                         |
+| Change a criterion            | Choose **Request change** beside it, describe the change and send it |
+| Give the assistant a spec     | Attach a `.txt`, `.md` or `.json` file of up to 6 KB                 |
+| Stop a run                    | Type `Stop this run`                                                 |
+| See what the browser recorded | Type `Show me where` when the run has finished                       |
+
+<span id="let-appraisejs-approve-the-routine-steps"></span>
+
+## Let AppraiseJS approve the routine steps
+
+Set **Autonomy** to **Ask before changes** before you send your request. AppraiseJS then approves the criteria and scenarios and starts the run itself. It writes down each step it took:
+
+<AppScreen name="chat-autonomy" />
+
+Counting what you do for one test that places an order:
+
+| Autonomy                       | You type                        | You choose                                                   |
+| ------------------------------ | ------------------------------- | ------------------------------------------------------------ |
+| **Ask at each step** (default) | The request and three approvals | **Start journey**, **Review run permission**, **Allow once** |
+| **Ask before changes**         | The request                     | **Start journey**, **Allow once**                            |
+
+A test that only reads a page doesn’t ask for **Allow once**. Either way, you review the final report before the Journey closes.
+
+The trade-off is real. The criteria are where you catch a test that checks the wrong thing, and with this setting nobody reads them first. Read them in the report before you rely on the result.
+
+<Aside
+  type="danger"
+  title="Full autonomy doesn’t ask before orders, payments or deletions"
+>
+  **Full autonomy** also removes **Allow once**. Tests can place orders, make
+  payments and delete data without asking, and you may not be able to undo it.
+  Use it only on a test site. [Compare the settings](/getting-started/autonomy/)
+  first.
+</Aside>
+
+## When the Journey finishes
+
+Open **Results** in the Journey to see each test and its steps. If one failed, [ask Chat why](/chat/failures-and-reruns/). If everything holds up, choose **Approve report and close journey**. You keep the tests, and you can [run them in GitHub Actions](/run-and-analyze/github-actions/).

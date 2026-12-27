@@ -5,9 +5,9 @@ description: "Choose a local or remote site, check its environment and find your
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-A project holds one site’s settings, tests and run history. The quickest way to create one is to [paste a web address](/getting-started/quick-start/), which also gives you a first test.
+A project holds one site’s settings, tests and run history. Register your site and AppraiseJS opens a new [Journey](/journeys/) for it.
 
-Use **Register project** when you want to choose the name and address yourself, or start without a test. If you don’t have a website handy, [start the sample bookstore](/getting-started/quick-start/#start-the-bookstore).
+If you don’t have a website handy, use [the sample shop](/getting-started/journey/#start-the-sample-shop). If you paste an address into the box on the **Projects** page instead, you get a project and [a small test of that page](/getting-started/quick-start/).
 
 ## Choose an app type
 
@@ -28,10 +28,16 @@ Open [**Settings → Manage environments**](/run-and-analyze/settings/#check-a-t
 
 ## Find your way around
 
-Registration can open **New journey**. Check the selected project before you begin.
+Check the selected project before you begin.
 
-- **Chats → New journey** opens a guided preview for reviewing requirements and scenarios. [Connect a provider](/getting-started/providers/) before writing your brief. Starting a Journey allows exploration. Running the tests requires separate permission.
-- **Chats → New chat** lets you [look up tests and results](/getting-started/chat/) without a provider. Try `/scenarios` to count saved scenarios. A new project can have zero.
+- **Chats → New chat** is where you [work by typing](/getting-started/chat/): ask for a test, approve it and look up results.
+- **Chats → New journey** opens an empty brief. [Connect a provider](/getting-started/providers/) before you write it. Starting a Journey allows exploration. Running the tests requires separate permission.
 - **Workspace** opens from the stacked layers icon in the left rail. Here you can organize scenarios into suites, inspect saved requirements in **Project knowledge**, or [write a test yourself](/getting-started/creating-tests/).
 
-[Plan a Journey with the sample site](/getting-started/journey/) or [return to the guides](/guides/).
+## Ask for your first test
+
+Pick one thing a visitor does that would hurt if it broke, such as adding an item to the cart. In **Chats → New chat**, begin with “Test”, then name the action, the text that proves it worked and the page:
+
+> Test adding The Long Tide to the cart as a signed-out visitor. “The Long Tide is in your cart” should appear. Check https://staging.example.com/books/the-long-tide.
+
+Journey tests start signed out, so begin with a page that doesn’t need a sign-in. [Run a Journey from Chat](/chat/run-a-journey/) covers what comes next.

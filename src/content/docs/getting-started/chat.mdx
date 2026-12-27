@@ -1,55 +1,99 @@
 ---
-title: "Use Chat"
-description: "Look up tests, runs and reports with built-in commands, or ask in your own words with an AI provider."
+title: "Work in Chat"
+description: "Start tests, approve them, find out why one failed and run it again, by typing what you want."
+prev: false
 ---
 
+import { Card, CardGrid } from "@astrojs/starlight/components";
 import AppScreen from "../../../components/AppScreen.astro";
 
-Chat answers questions about the tests, runs and reports in your project. Built-in commands work without an AI provider:
+You can do most of your testing work in AppraiseJS by typing. Ask for a test and Chat turns your message into a [Journey](/journeys/). Approve the work in words, ask why a test failed, and call up the same test again.
 
-| Command      | What you get                                  |
-| ------------ | --------------------------------------------- |
-| `/scenarios` | How many tests are saved                      |
-| `/runs`      | Recent runs and their results                 |
-| `/report`    | Whether a report is available, and its result |
+<AppScreen name="chat-film" eager />
 
-With a [connected provider](/getting-started/providers/), you can ask in your own words:
+To start, open **Chats → New chat** and check the project. A plain request needs a [connected AI provider](/getting-started/providers/). Provider replies in Chat are in preview.
 
-- “Check the latest test results for password reset”
-- “Which tests are affected by these changes?”
-- “Review obsolete tests for Billing”
+## What it looks like
 
-Provider-assisted Chat is in preview.
+This is one conversation, from a request to a finding. The replies are the ones AppraiseJS gives.
 
-## Count saved scenarios
+| You type                                                                               | What happens                                                                           |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| “Test ordering Paper Lanterns. The confirmation must say Paper Lanterns is on its way” | A brief appears. Choose **Start journey**.                                             |
+| “Approve criteria”                                                                     | _Test approach revision 1 approved._ The assistant designs the test.                   |
+| “Approve scenarios”                                                                    | _1 scenario approved._ AppraiseJS prepares the test. Choose **Review run permission**. |
+| “Allow and run these tests”                                                            | _Run permission recorded._ The test runs, and asks before it places the order.         |
+| “Show recent failed runs”, then “Why did it fail?” in a new chat                       | The approved expectation, what the browser observed and what to check next.            |
+| “Rerun that check”                                                                     | The approved test, ready for you to allow again.                                       |
 
-Open **Chats → New chat**, confirm your project and send `/scenarios` on its own. Choose **Open Test scenarios** to inspect the saved cases. An empty project should have none.
+## What you can do
 
-The screenshots here use **Northstar Books**, a [sample bookstore](/getting-started/quick-start/) with one saved manual test of its home page. Running that test twice still counts as one scenario.
+<CardGrid>
+  <Card title="Run a Journey by typing" icon="comment-alt">
+    Go from one message to a tested result, and let AppraiseJS take the routine approvals.
 
-<AppScreen name="chat" />
+    [Run a Journey from Chat](/chat/run-a-journey/)
 
-## Look up results
+  </Card>
+  <Card title="Understand a failure" icon="magnifier">
+    Ask what failed and why, open the exact step and call up the test again.
 
-Send `/runs` to find recent runs or `/report` to look for report evidence. Check the run name and status. A newer pending run can appear ahead of a completed one.
+    [Failures and reruns](/chat/failures-and-reruns/)
 
-Bare commands work locally. When you use **Ask agent**, AppraiseJS can send your question and a project summary to the selected provider. Keep credentials and private test data out of messages.
+  </Card>
+  <Card title="Ask about your project" icon="open-book">
+    “How did checkout do in the last run?” Chat looks up your tests, runs and reports to answer.
+
+    [Questions Chat can answer](/chat/commands/#ask-a-question)
+
+  </Card>
+  <Card title="Set up the workspace" icon="pencil">
+    Create environments, modules, suites and tags with one message each.
+
+    [Messages Chat understands](/chat/commands/)
+
+  </Card>
+</CardGrid>
+
+<span id="decide-what-to-retest"></span>
+
+After a code change, ask “Which tests are affected by these changes?” Chat compares your commits with each test’s last run and suggests what to run again. [Decide what to retest](/guides/decide-what-to-retest/) shows how to read the answer.
+
+## What still needs a click
+
+Chat does the finding, explaining and preparing. A few steps stay with you, mostly because they reach your site or can’t be undone:
+
+| Step                                 | Why it isn’t a message                                                                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| **Start journey**                    | You confirm the brief first. Pressing Enter in the brief also works.                                          |
+| **Review run permission**            | You see the site and the tests before you type the permission.                                                |
+| **Allow once**                       | It sends one real change, such as an order. [Autonomy](/getting-started/autonomy/) decides whether tests ask. |
+| **Rerun this approved check**        | A rerun reaches the site again, so it needs fresh permission.                                                 |
+| **Approve report and close journey** | Closing makes the report final.                                                                               |
+| **Save** in an editor                | Chat can open or prefill a form for a test, a suite or a locator. You save it.                                |
+| Deleting or archiving a test         | Chat finds the tests. You confirm on the card.                                                                |
+| Exporting tests                      | Chat can’t export. Use [Integrations → Export & CI](/run-and-analyze/github-actions/).                        |
+
+The assistant can’t do any of these for you either. Its replies never approve, run or delete anything.
 
 <span id="chatgpt"></span>
 <span id="claude-code"></span>
 <span id="grok-build"></span>
 <span id="provider-tools-on-windows"></span>
+<span id="connect-a-provider"></span>
 
-## Connect a provider
+## What your provider sees
 
-To ask questions in your own words or plan a Journey, [connect ChatGPT, Claude Code or Grok Build](/getting-started/providers/). That page lists which providers work on your system and what they can see.
+A message to the assistant goes to your provider, with recent messages from the same chat and a limited summary of what Chat looked up. Keep passwords and private test data out of messages. [What the provider receives](/getting-started/providers/#what-the-provider-receives) has the details.
 
-## Find saved requirements
+AppraiseJS answers [exact messages](/chat/commands/) such as “Why did it fail?” and `/runs` itself, from your saved results. Those send nothing to the provider.
 
-In **Workspace → Project knowledge**, search for requirements saved from Journeys. Northstar Books has only independent runs, so there are no revisions yet.
+<span id="count-saved-scenarios"></span>
+<span id="look-up-results"></span>
+<span id="find-saved-requirements"></span>
 
-<AppScreen name="knowledge" />
+## Next steps
 
-## Decide what to retest
-
-After a code change, ask “Which tests are affected by these changes?” Chat compares your commits with the version each test last ran against. [Decide what to retest](/guides/decide-what-to-retest/) shows how to read the answer, and how to find tests you no longer need.
+- New here? [Run your first Journey](/getting-started/journey/). It uses Chat all the way through.
+- [Run a Journey from Chat](/chat/run-a-journey/) on your own site.
+- Keep [Messages Chat understands](/chat/commands/) open while you learn the wording.

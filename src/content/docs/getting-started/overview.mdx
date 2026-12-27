@@ -41,39 +41,33 @@ AppraiseJS didn’t spot the weak check for you. It showed you the check in word
 - **The browser decides, not the agent.** AppraiseJS runs the tests in a real browser and records what it saw. An agent can’t mark its own work as passed.
 - **The history stays.** A Journey keeps your brief, each version of the requirements, the approvals and every run. A failure stays on record after a rerun passes, and a report still describes the test that ran, even if you change the test later.
 
-AppraiseJS is open source and runs on your computer. You can also use it without an agent and write the tests yourself.
+AppraiseJS is open source, runs on your computer and works with the ChatGPT, Claude Code or Grok Build account you already have.
 
 ## What you can do
 
 <CardGrid>
-  <Card title="Get a test from a web address" icon="rocket">
-    Paste an address. AppraiseJS writes a test for the page, runs it in Chromium and shows the result, with no AI provider.
+  <Card title="Turn one request into tests" icon="rocket">
+    Say what a visitor should be able to do. In a Journey, your agent explores the site, proposes checks and builds the tests, and you approve what matters.
 
-    [Create your first test](/getting-started/quick-start/)
-
-  </Card>
-  <Card title="Plan tests with an agent" icon="puzzle">
-    Write a short brief. The agent explores your site and proposes checks. You approve each stage of the Journey.
-
-    [How Journeys work](/journeys/)
+    [Run your first Journey](/getting-started/journey/)
 
   </Card>
-  <Card title="Build tests without code" icon="pencil">
-    Add steps in a visual editor, pick page elements in the browser and reuse 127 built-in steps.
+  <Card title="Work by chatting" icon="comment-alt">
+    Ask for a test in your own words and approve each stage by typing. When it fails, ask “Why did it fail?” and call it up again.
 
-    [Write a test yourself](/getting-started/creating-tests/)
+    [What Chat can do](/getting-started/chat/)
+
+  </Card>
+  <Card title="Choose how much your agent does alone" icon="setting">
+    Approve every stage, or let the routine ones through and only step in when a test wants to change data.
+
+    [Set the autonomy](/getting-started/autonomy/)
 
   </Card>
   <Card title="Know why a test failed" icon="magnifier">
     Each failure gets a likely cause, such as a bug, a changed page or a flaky test, and what to do next.
 
-    [What the labels mean](/run-and-analyze/reports/#what-the-failure-labels-mean)
-
-  </Card>
-  <Card title="Run in GitHub Actions" icon="github">
-    Export your tests as a Playwright project with a ready-made workflow. CI needs no AI key.
-
-    [Set up CI](/run-and-analyze/github-actions/)
+    [Failures and reruns](/chat/failures-and-reruns/)
 
   </Card>
   <Card title="Retest only what changed" icon="random">
@@ -82,9 +76,15 @@ AppraiseJS is open source and runs on your computer. You can also use it without
     [Decide what to retest](/guides/decide-what-to-retest/)
 
   </Card>
+  <Card title="Keep the tests in CI" icon="github">
+    Export approved tests as a Playwright project with a ready-made GitHub Actions workflow.
+
+    [Set up CI](/run-and-analyze/github-actions/)
+
+  </Card>
 </CardGrid>
 
-You can also [share tests through Git](/guides/share-tests-with-git/), [review code changes](/guides/review-code-changes/) in the same app and [ask Chat](/getting-started/chat/) about results.
+When you want full control over a test, [write it step by step](/getting-started/creating-tests/) in a visual editor with 127 built-in steps. You can also [share tests through Git](/guides/share-tests-with-git/) and [review code changes](/guides/review-code-changes/) in the same app.
 
 <span id="when-do-i-need-a-journey"></span>
 <span id="do-i-need-to-remember-the-whole-testing-workflow"></span>
@@ -92,12 +92,14 @@ You can also [share tests through Git](/guides/share-tests-with-git/), [review c
 
 ## Choose where to start
 
-| If you…                            | Start here                                                | AI provider |
-| ---------------------------------- | --------------------------------------------------------- | ----------- |
-| Want to see it work                | [Create your first test](/getting-started/quick-start/)   | Not needed  |
-| Know the exact steps to test       | [Write a test yourself](/getting-started/creating-tests/) | Not needed  |
-| Have a goal and want help planning | [Plan a Journey](/getting-started/journey/)               | Needed      |
-| Want tests in GitHub Actions       | [Export your tests](/run-and-analyze/github-actions/)     | Not needed  |
+| If you want to…                        | Start here                                                    |
+| -------------------------------------- | ------------------------------------------------------------- |
+| See what your agent can do for testing | [Run your first Journey](/getting-started/journey/)           |
+| Work mostly by typing                  | [Work in Chat](/getting-started/chat/)                        |
+| Test your own site                     | [Register your app](/getting-started/onboarding/)             |
+| Look around before you install         | [Northstar Books walkthrough](/getting-started/northstar/)    |
+| Check one page quickly                 | [Paste its address](/getting-started/quick-start/)            |
+| Write exact steps yourself             | [Write a test step by step](/getting-started/creating-tests/) |
 
 <span id="how-the-workspace-fits-together"></span>
 <span id="the-project-workspace"></span>

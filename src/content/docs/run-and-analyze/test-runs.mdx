@@ -5,7 +5,9 @@ description: "Limit scope by suite or tag and follow execution in the run cockpi
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-For an independent run you need at least one runnable test. If you don’t have one, [create your first test](/getting-started/quick-start/). To keep results attached to an approved Journey, [authorize the run inside that Journey](/getting-started/finish-journey/#give-permission-to-run).
+A run executes saved tests in a real browser and saves a report. Use this page to run tests you already have, as often as you like.
+
+A Journey runs its own tests. [Allow that run inside the Journey](/getting-started/finish-journey/#give-permission-to-run) or [from Chat](/chat/run-a-journey/), so the result counts towards what you approved.
 
 Use **Dashboard → All project runs** for the entire project, or expand a module and choose **Runs** to focus on its tests.
 
@@ -26,3 +28,15 @@ Confirm the target and selection before choosing **Start**. Open **Run cockpit**
 Choose **View technical logs**. Use **Search run logs** to filter loaded messages. In a long log, **Earlier** and **Later** change the loaded range. Choose **Latest** to follow new lines. Close and reopen the panel to reconnect an interrupted stream.
 
 Once execution finishes, choose **View Report** to [review the evidence](/run-and-analyze/reports/). Changes to a saved case require another run.
+
+## Follow up in Chat
+
+You start a run of saved tests on this screen. Once it finishes, Chat can take over:
+
+| Type                                               | You get                                          |
+| -------------------------------------------------- | ------------------------------------------------ |
+| `/runs`                                            | Runs in the past seven days, counted by result   |
+| `Show recent failed runs`, then `Why did it fail?` | The expectation, what happened and the next step |
+| `Which tests are affected by these changes?`       | Tests to run again after recent commits          |
+
+[See a failure explained, start to finish](/chat/failures-and-reruns/).

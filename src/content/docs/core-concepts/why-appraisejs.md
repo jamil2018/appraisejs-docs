@@ -13,4 +13,8 @@ If the team approved the new wording, revise the expectation and run the test ag
 
 ## Choose a workflow
 
-Use [Chat](/getting-started/chat/) to locate related tests. If the expected behavior is clear, [edit the scenario](/build-tests/test-cases/) in Workspace. If the change needs agreement, the [Journey preview](/getting-started/journey/) guides you through reviewing requirements and scenarios with a connected provider. You authorize the run separately.
+Ask [Chat](/chat/failures-and-reruns/) why the test failed. The answer separates what was expected from what the page did, which is the question you need to settle.
+
+- **The app is wrong.** Fix it, then type `Rerun that check`. The same approved test runs again.
+- **The expectation is out of date.** [Edit the scenario](/build-tests/test-cases/) in Workspace, or start a new [Journey](/chat/run-a-journey/) if the test is locked.
+- **Nobody is sure.** Look up the original requirement in [Project knowledge](/journeys/reports/#find-a-requirement-later) and take it to the person who owns the feature.

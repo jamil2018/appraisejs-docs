@@ -70,8 +70,12 @@ export default defineConfig({
             },
             { label: "Install", link: "/getting-started/installation/" },
             {
-              label: "Create your first test",
-              link: "/getting-started/quick-start/",
+              label: "Run your first Journey",
+              link: "/getting-started/journey/",
+            },
+            {
+              label: "Fix, rerun and close it",
+              link: "/getting-started/finish-journey/",
             },
             {
               label: "Register your app",
@@ -85,11 +89,41 @@ export default defineConfig({
           ],
         },
         {
-          label: "Tutorial",
+          label: "Work in Chat",
+          collapsed: true,
+          items: [
+            { label: "What Chat can do", link: "/getting-started/chat/" },
+            { label: "Run a Journey from Chat", link: "/chat/run-a-journey/" },
+            {
+              label: "Failures and reruns",
+              link: "/chat/failures-and-reruns/",
+            },
+            { label: "Messages Chat understands", link: "/chat/commands/" },
+          ],
+        },
+        {
+          label: "Journeys",
+          collapsed: true,
+          items: [
+            { label: "How Journeys work", link: "/journeys/" },
+            {
+              label: "What a Journey can check",
+              link: "/journeys/what-you-can-check/",
+            },
+            { label: "Autonomy", link: "/getting-started/autonomy/" },
+            { label: "Journey Reports", link: "/journeys/reports/" },
+          ],
+        },
+        {
+          label: "Write tests yourself",
           collapsed: true,
           items: [
             {
-              label: "Write a test yourself",
+              label: "Check one page quickly",
+              link: "/getting-started/quick-start/",
+            },
+            {
+              label: "Write a test step by step",
               link: "/getting-started/creating-tests/",
             },
             {
@@ -108,25 +142,6 @@ export default defineConfig({
               label: "Northstar Books walkthrough",
               link: "/getting-started/northstar/",
             },
-          ],
-        },
-        {
-          label: "Journeys and Chat",
-          collapsed: true,
-          items: [
-            { label: "How Journeys work", link: "/journeys/" },
-            { label: "Plan a Journey", link: "/getting-started/journey/" },
-            {
-              label: "Run tests and close the Journey",
-              link: "/getting-started/finish-journey/",
-            },
-            {
-              label: "What a Journey can check",
-              link: "/journeys/what-you-can-check/",
-            },
-            { label: "Autonomy", link: "/getting-started/autonomy/" },
-            { label: "Journey Reports", link: "/journeys/reports/" },
-            { label: "Chat", link: "/getting-started/chat/" },
           ],
         },
         {

@@ -5,6 +5,7 @@ import ChartColumn from "@lucide/astro/icons/chart-column";
 import BookOpen from "@lucide/astro/icons/book-open";
 import GitPullRequest from "@lucide/astro/icons/git-pull-request";
 import GraduationCap from "@lucide/astro/icons/graduation-cap";
+import Waypoints from "@lucide/astro/icons/waypoints";
 import Layers from "@lucide/astro/icons/layers";
 import Braces from "@lucide/astro/icons/braces";
 
@@ -12,8 +13,9 @@ type Entry = App.Locals["starlightRoute"]["sidebar"][number];
 
 const icons: Record<string, typeof Compass> = {
   "/getting-started/overview/": Compass,
-  "/getting-started/creating-tests/": GraduationCap,
-  "/journeys/": MessagesSquare,
+  "/getting-started/chat/": MessagesSquare,
+  "/journeys/": Waypoints,
+  "/getting-started/quick-start/": GraduationCap,
   "/build-tests/": FlaskConical,
   "/run-and-analyze/": ChartColumn,
   "/run-and-analyze/github-actions/": GitPullRequest,

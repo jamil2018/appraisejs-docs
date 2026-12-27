@@ -1,0 +1,82 @@
+---
+title: "Failures and reruns in Chat"
+description: "Ask what failed, get the evidence behind it and run the same approved test again after a fix."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+When a test fails, you want to know whether the app is broken, the test is wrong or the site was down. Chat answers from the recorded run, so you don’t have to dig through logs.
+
+## Find the failure
+
+In **Chats → New chat**, type:
+
+```text
+Show recent failed runs
+```
+
+You get the runs that failed in the past seven days. If there’s one, ask straight away:
+
+```text
+Why did it fail?
+```
+
+<AppScreen name="chat-why" />
+
+If several runs failed, choose **Attach** beside the one you mean and ask again.
+
+## Read the answer
+
+This is the answer from the screenshot, line by line:
+
+| Line                                                                   | What it tells you                                                                 |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **Approved expectation:** “Paper Lanterns is on its way” is visible.   | The check you approved. Start here: is this still what the app should do?         |
+| **Observed:** The runner recorded this approved step as failed.        | What the browser recorded, not what the assistant thinks.                         |
+| **Unknowns:** The recorded failure alone does not establish its cause. | AppraiseJS says when it can’t tell why.                                           |
+| **Next step:** Check how the confirmation page picks the book title.   | The next step from the Journey’s review, or a general one if there was no review. |
+
+The codes below identify the exact scenario, approval and report. **Open failed step** shows the step in its report, with a screenshot when there is one.
+
+This works for approved Journey tests with a saved report. For other tests, Chat links to the report, where a [failure label](/run-and-analyze/reports/#what-the-failure-labels-mean) suggests the likely cause.
+
+## Decide what to do
+
+- **The app is wrong.** Fix it, then run the same test again. Don’t change the test: a pass only means something if the check stayed the same.
+- **The expectation is out of date.** Start a new Journey with the new wording. The old result keeps its original expectation.
+- **The site or sign-in was the problem.** Fix the [environment](/build-tests/environments/) and run again.
+
+## Run the test again
+
+In the same chat, type:
+
+```text
+Rerun that check
+```
+
+<AppScreen name="chat-rerun" />
+
+Chat finds the approved test and checks that it still matches the failure. Then it’s your turn:
+
+1. Choose **Rerun this approved check** and read the steps and the target.
+2. Choose **Review run permission**, then **Allow and rerun**.
+3. If you see **Open Journey to start the rerun**, follow it and choose **Allow discovery and run retry**. AppraiseJS repeats the test’s actions once to check the page.
+4. Choose **Allow once** if the test asks to change data.
+
+Go back to the chat and type:
+
+```text
+What happened to the rerun?
+```
+
+You get both results: the original failure and the new run. The failure isn’t overwritten.
+
+## If Chat asks which run
+
+Inside a Journey’s own conversation, “Why did it fail?” can answer “Which run do you mean?” Ask in a new chat after “Show recent failed runs”, or name the run: “Why did run _ID_ fail?” The run’s page shows its ID.
+
+## Related pages
+
+- [Investigate a failure](/getting-started/troubleshooting/) when the browser or the report is the problem.
+- [Read a report](/run-and-analyze/reports/) for the failure labels and comparing two runs.
+- [Decide what to retest](/guides/decide-what-to-retest/) after a code change.

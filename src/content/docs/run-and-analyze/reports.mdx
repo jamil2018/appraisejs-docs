@@ -19,7 +19,7 @@ Compare **Total Tests**, **Passed**, **Failed** and **Untested** with your selec
 
 ## What the failure labels mean
 
-Each failed test in a report has a label, what happened, the reason for the label and what to do next. Journey **Results** use the same labels. AppraiseJS works them out from recorded results, without an AI provider. A label is a suggestion and never changes the result.
+Each failed test in a report has a label, what happened, the reason for the label and what to do next. Journey **Results** use the same labels. AppraiseJS works them out from recorded results. A label is a suggestion and never changes the result.
 
 <AppScreen name="failure-label" />
 
@@ -33,6 +33,10 @@ Each failed test in a report has a label, what happened, the reason for the labe
 | **Cause unclear**         | The results don’t point to one cause.                                                                                         | Open the failed step and compare its screenshot and error with the page.                   |
 
 A test that has never passed is usually **Cause unclear**, because there is no earlier pass to compare it with. AppraiseJS compares up to 10 earlier runs with the same steps, elements, browser and environment.
+
+## Ask why it failed
+
+In [Chat](/chat/failures-and-reruns/), type `Show recent failed runs`, choose the run and ask `Why did it fail?`. The answer names what the test expected, what the page did, what isn’t known and what to do next.
 
 ## Investigate one scenario
 

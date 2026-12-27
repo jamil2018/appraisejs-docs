@@ -9,9 +9,15 @@ A test case is a saved test. Each step performs an action or checks a result. On
 
 Check one outcome per test, so a failure is easy to explain.
 
+| Hard to act on when it fails | Better                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| “Test the cart”              | “Adding a book shows its title in the cart”                                |
+| “Checkout works”             | “A signed-out visitor who orders Paper Lanterns sees that title confirmed” |
+| “The home page looks right”  | “The home page heading says New arrivals”                                  |
+
 ## Choose a starting point
 
-The quickest start is to [paste a web address](/getting-started/quick-start/). AppraiseJS saves a two-step test that you can edit.
+To have your agent write the test, [describe it in Chat](/chat/run-a-journey/). You review the requirement and the steps before anything runs.
 
 To build a test from scratch, open the manual editor and choose **Save** when the steps are ready. [Write a test yourself](/getting-started/creating-tests/) covers each step. To set unfinished work aside, open a [test suite](/build-tests/test-suites/) and choose **New scenario → Save draft**. Drafts stay out of runs.
 
@@ -34,3 +40,17 @@ Use **Graph** to follow connections or **Linear** to inspect order. Use the plus
 Open **Test scenarios** in the module. Check the suite and choose **Preview** to inspect the selected case. **Last run** leads to historical evidence. [Start another run](/run-and-analyze/test-runs/) after making edits.
 
 <AppScreen name="authoring" />
+
+## Find a test from Chat
+
+| Type                                         | You get                            |
+| -------------------------------------------- | ---------------------------------- |
+| `Find test cases named checkout`             | Tests with that name               |
+| `Check the latest test results for checkout` | How they did in the latest run     |
+| `Create a test case for checkout`            | The test editor, for you to finish |
+
+[See every message](/chat/commands/).
+
+## Next step
+
+[Run the test](/run-and-analyze/test-runs/), or [put it in a suite](/build-tests/test-suites/) with the tests it belongs with.

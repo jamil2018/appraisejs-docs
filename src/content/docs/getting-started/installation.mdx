@@ -17,8 +17,7 @@ AppraiseJS runs on your own computer and opens in your browser. Setup takes thre
 - [Node.js](https://nodejs.org/) 22, which includes npm. Check with `node --version`.
 - [Git](https://git-scm.com/).
 - A computer only you use. AppraiseJS accepts connections from that computer alone.
-
-You don’t need an AI provider. You can [connect one](/getting-started/providers/) later.
+- An account with ChatGPT, Claude Code or Grok Build, so your agent can plan tests. You [connect it](/getting-started/providers/) after installing. ChatGPT works on macOS, Windows and Linux. The other two need macOS or Windows.
 
 <span id="get-the-matching-version"></span>
 
@@ -62,11 +61,15 @@ These commands create a new database file, add the built-in steps and download C
 npm run dev:web
 ```
 
-Leave this terminal open and visit [http://127.0.0.1:3000](http://127.0.0.1:3000/). You should see **Get your first passing test** on the **Projects** page.
+Leave this terminal open and visit [http://127.0.0.1:3000](http://127.0.0.1:3000/). You should see the **Projects** page, which asks for a web address.
 
 If something else happens, see [AppraiseJS won’t open](/getting-started/troubleshooting/#appraisejs-wont-open).
 
-[Create your first test →](/getting-started/quick-start/)
+## What to do next
+
+[Run your first Journey →](/getting-started/journey/)
+
+It takes you from this empty page to a test your agent wrote, on a sample shop with a real bug in it. The web address box on the **Projects** page is a shortcut that [checks one page](/getting-started/quick-start/). You can skip it.
 
 <details>
 <summary>Running a production build instead</summary>
