@@ -29,7 +29,7 @@ export default defineConfig({
         alt: "",
       },
       description:
-        "Create browser tests from a web address or a short brief, run them on your computer and export them to GitHub Actions.",
+        "AppraiseJS is an operating system for quality engineering. Author, review and run end-to-end tests with your AI agents, and see exactly what each test checks.",
       customCss: [
         "./src/styles/theme.css",
         "./src/styles/global.css",

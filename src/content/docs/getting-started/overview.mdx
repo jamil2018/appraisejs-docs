@@ -1,6 +1,6 @@
 ---
 title: "What is AppraiseJS?"
-description: "AppraiseJS turns a web address or a short brief into browser tests you can read, run on your computer and export to CI."
+description: "AppraiseJS is an operating system for quality engineering. Author, review and run end-to-end tests with your AI agents, and see exactly what each test checks."
 prev: false
 ---
 
@@ -8,13 +8,24 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 import AppScreen from "../../../components/AppScreen.astro";
 import WalkthroughLink from "../../../components/WalkthroughLink.astro";
 
-AppraiseJS creates and runs browser tests for your web app. Paste a web address to get your first test, or describe a goal and let an AI assistant plan the tests with you. You approve what gets checked, and a real browser decides whether it passed.
+AI agents are excellent at testing. They are just as good at testing the wrong thing. Every test can pass while the thing you care about is never checked, and the more tests an agent writes, the harder that is to notice.
 
-It’s open source and runs on your computer.
+AppraiseJS is an operating system for quality engineering. You and your agents use it to author, review and run end-to-end tests in one place. It keeps the history of every test, so you can see exactly what each one checks and what happened each time it ran.
+
+You keep the speed of agent-written tests, and you can trust them because you understand them.
 
 <WalkthroughLink />
 
 <AppScreen name="journey-results" eager />
+
+## How it earns your trust
+
+- **You agree on the goal first.** In a [Journey](/journeys/), an agent turns your brief into criteria you can read. By default, it designs no tests until you approve them.
+- **You can see what each test proves.** Tests are written as plain steps, such as “open this page” and “check this text”. For a Journey test, you also see which requirement it verifies and what would make it fail.
+- **The browser decides, not the agent.** AppraiseJS runs the tests in a real browser and records what it saw. An agent can’t mark its own work as passed.
+- **The history stays.** A Journey keeps your brief, each version of the requirements, the approvals and every run. A failure stays on record after a rerun passes, and a report still describes the test that ran, even if you change the test later.
+
+AppraiseJS is open source and runs on your computer. You can also use it without an agent and write the tests yourself.
 
 ## What you can do
 
@@ -25,8 +36,8 @@ It’s open source and runs on your computer.
     [Create your first test](/getting-started/quick-start/)
 
   </Card>
-  <Card title="Plan tests with an assistant" icon="puzzle">
-    Write a short brief. The assistant explores your site and proposes checks. You approve each stage of the Journey.
+  <Card title="Plan tests with an agent" icon="puzzle">
+    Write a short brief. The agent explores your site and proposes checks. You approve each stage of the Journey.
 
     [How Journeys work](/journeys/)
 

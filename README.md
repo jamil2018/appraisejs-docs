@@ -1,6 +1,6 @@
 # AppraiseJS Docs
 
-The documentation website for [AppraiseJS](https://github.com/jamil2018/appraisejs-core) — a tool for designing browser tests visually, generating real Playwright and Cucumber artifacts, and keeping execution local-first.
+The documentation website for [AppraiseJS](https://github.com/jamil2018/appraisejs-core) — an operating system for quality engineering, where you and your AI agents author, review and run end-to-end tests.
 
 The site is built with [Astro](https://astro.build) and the [Starlight](https://starlight.astro.build) documentation theme, styled with Tailwind CSS v4, and deployed to Vercel.
 
