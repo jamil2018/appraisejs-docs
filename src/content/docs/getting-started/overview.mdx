@@ -16,7 +16,23 @@ You keep the speed of agent-written tests, and you can trust them because you un
 
 <WalkthroughLink />
 
-<AppScreen name="journey-results" eager />
+## A passing test can still miss the bug
+
+You ask an agent to test buying a book called _Paper Lanterns_. It proposes a test that clicks **Buy now** and checks that “Thank you” appears. If you accept it as it is, the test passes.
+
+<AppScreen name="value-passed" eager />
+
+But the shop has a bug. It orders a different book, _The Long Tide_. “Thank you” appears either way, so this test can’t tell you.
+
+In AppraiseJS, you read the check before the test is built: click “Buy now”, then “Thank you” appears. It never mentions the book. You ask for a change, and the agent proposes a check that does.
+
+<AppScreen name="value-review" />
+
+Run against the same shop, the new test fails, because the page never says that _Paper Lanterns_ is on its way. You found the bug before a customer did.
+
+<AppScreen name="value-failed" />
+
+AppraiseJS didn’t spot the weak check for you. It showed you the check in words you could judge, while it was still easy to change.
 
 ## How it earns your trust
 

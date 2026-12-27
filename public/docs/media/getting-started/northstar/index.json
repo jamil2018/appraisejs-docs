@@ -2,7 +2,7 @@
   "branch": "appraise-1.0",
   "revision": "8bbf04adead263e818fd866fb74f6044141cdc2b",
   "project": "Northstar Books",
-  "source": "Local Chrome captures. The two recorded manual runs used a prepared project. Fresh-project captures include a separate Northstar Books Demo and an isolated Northstar Books database with a saved draft. No CI job was run. Captures with their own revision come from a fresh database on that revision, using a sample bookstore. In the journey-* captures a script stands in for the AI provider. The app, the browser checks, the requests and the results are real, and journey-film shortens the waiting time.",
+  "source": "Local Chrome captures. The two recorded manual runs used a prepared project. Fresh-project captures include a separate Northstar Books Demo and an isolated Northstar Books database with a saved draft. No CI job was run. Captures with their own revision come from a fresh database on that revision, using a sample bookstore. In the journey-* and value-* captures a script stands in for the AI provider. The app, the browser checks, the requests and the results are real, and journey-film shortens the waiting time.",
   "media": {
     "register": {
       "screen": "Register project",
@@ -567,7 +567,7 @@
       "file": "journey-results.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "review", "journey results"],
-      "usedOn": ["/getting-started/overview/"],
+      "usedOn": ["/getting-started/finish-journey/"],
       "revision": "ad53144b620587e2fc400bae125548acade41f3e"
     },
     "journey-report": {
@@ -656,6 +656,48 @@
       "tags": ["screenshot", "review", "local code review"],
       "usedOn": ["/guides/review-code-changes/"],
       "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+    },
+    "value-passed": {
+      "screen": "First test",
+      "route": "/test-runs/:id",
+      "task": "run",
+      "alt": "Run passed. One test passed and none failed.",
+      "caption": "The test looks for “Thank you” and finds it.",
+      "width": 700,
+      "height": 108,
+      "file": "value-passed.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "run", "first test"],
+      "usedOn": ["/getting-started/overview/"],
+      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+    },
+    "value-review": {
+      "screen": "Acceptance criteria",
+      "route": "/quality-journeys/:id",
+      "task": "review",
+      "alt": "Version 2 of the criterion expects “Paper Lanterns is on its way”. The previous wording, “Thank you” appears, is shown with the feedback that asked for the change.",
+      "caption": "The new check, the old one and your reason stay together. The agent’s proposals are scripted for this capture.",
+      "width": 858,
+      "height": 446,
+      "file": "value-review.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "review", "acceptance criteria"],
+      "usedOn": ["/getting-started/overview/"],
+      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+    },
+    "value-failed": {
+      "screen": "Revised test",
+      "route": "/test-runs/:id",
+      "task": "run",
+      "alt": "Run failed. No test passed and one failed.",
+      "caption": "Same shop, same bug. This time the test fails.",
+      "width": 700,
+      "height": 108,
+      "file": "value-failed.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "run", "revised test"],
+      "usedOn": ["/getting-started/overview/"],
+      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
     }
   }
 }
