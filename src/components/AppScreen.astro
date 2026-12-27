@@ -19,7 +19,7 @@ const CaptionIcon = video ? Play : PanelsTopLeft;
   data-task={task}
   data-tags={asset.tags.join(", ")}
   data-route={route}
-  data-revision={catalog.revision}
+  data-revision={"revision" in asset ? asset.revision : catalog.revision}
 >
   <div class="capture">
     <slot />

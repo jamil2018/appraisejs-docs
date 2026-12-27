@@ -12,6 +12,10 @@ These guides cover individual tasks. You can start with your own project or use 
 
 If you need to agree on a new requirement before writing the test, [plan a Journey](/getting-started/journey/). This preview uses a connected AI provider and requires separate permission to run tests.
 
+## Work with a team
+
+[Share tests through Git](/guides/share-tests-with-git/) to publish your tests to a branch and receive your teammates’ changes. To check every push, [run Journey tests in GitHub Actions](/run-and-analyze/github-actions/).
+
 ## Review a release
 
 The [Northstar Books walkthrough](/getting-started/northstar/) follows a bookstore team reviewing a change to its home page. See how the expected heading, two recorded browser runs and a later code change inform the release decision.

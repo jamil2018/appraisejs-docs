@@ -17,6 +17,8 @@ Continue in the [Journey preview](/getting-started/journey/) after approving the
 
 Stay in the Journey so the run stays attached to the approved requirement. **Dashboard → Create run** starts a separate, independent run.
 
+If a test is about to change data, the run pauses and shows the request in the **Run cockpit**. Choose **Allow once** to send it or **Don’t allow** to stop that test. With [Full autonomy](/getting-started/autonomy/), changes are sent without this question.
+
 ## Verify the evidence
 
 Open **Results** and expand the test. Follow the navigation step first, then the heading check. Open a finding to inspect its run. If the requirement is unverified, expand **View recorded check outcomes** when available.
@@ -55,7 +57,7 @@ Look for **Journey closed**. Open **History** to retrace the requirement, approv
 
 ## What carries forward
 
-Find the requirement revision in **Workspace → Project knowledge**. Use the saved Journey to see the decisions behind it. For an eligible check, [review the source and CI setup](/run-and-analyze/reports/#take-an-approved-check-to-ci). On the next change, [compare the affected tests with their own run history](/getting-started/chat/#decide-what-to-retest).
+Find the requirement revision in **Workspace → Project knowledge**. Use the saved Journey to see the decisions behind it. You can also [run approved Journey tests in GitHub Actions](/run-and-analyze/github-actions/). On the next change, [compare the affected tests with their own run history](/getting-started/chat/#decide-what-to-retest).
 
 ## Reuse a Journey setup
 

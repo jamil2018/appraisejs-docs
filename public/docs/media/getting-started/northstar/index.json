@@ -2,7 +2,7 @@
   "branch": "appraise-1.0",
   "revision": "8bbf04adead263e818fd866fb74f6044141cdc2b",
   "project": "Northstar Books",
-  "source": "Local Chrome captures. The two recorded manual runs used a prepared project. Fresh-project captures include a separate Northstar Books Demo and an isolated Northstar Books database with a saved draft. No provider Journey or CI job was run.",
+  "source": "Local Chrome captures. The two recorded manual runs used a prepared project. Fresh-project captures include a separate Northstar Books Demo and an isolated Northstar Books database with a saved draft. No provider Journey or CI job was run. Captures with their own revision come from a fresh database on that revision, using the sample bookstore.",
   "media": {
     "register": {
       "screen": "Register project",
@@ -20,7 +20,7 @@
         "register project"
       ],
       "usedOn": [
-        "/getting-started/quick-start/"
+        "/getting-started/onboarding/"
       ]
     },
     "journey": {
@@ -138,7 +138,6 @@
         "environments"
       ],
       "usedOn": [
-        "/getting-started/quick-start/",
         "/run-and-analyze/settings/"
       ]
     },
@@ -668,87 +667,6 @@
         "/getting-started/creating-tests/"
       ]
     },
-    "fresh": {
-      "screen": "Scenario details",
-      "route": "/authoring/drafts/:id",
-      "task": "draft",
-      "alt": "Visitors see New arrivals in Catalog / Storefront is marked Draft · Not runnable.",
-      "caption": "Save draft keeps your work. A draft does not appear in a run.",
-      "width": 1391,
-      "height": 495,
-      "file": "fresh.webp",
-      "project": "Northstar Books Demo",
-      "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "draft",
-        "scenario details"
-      ],
-      "usedOn": [
-        "/getting-started/creating-tests/"
-      ]
-    },
-    "disabled": {
-      "screen": "Create run",
-      "route": "/test-runs/create",
-      "task": "draft",
-      "alt": "Prepare tests before creating an independent run appears above the selection controls.",
-      "caption": "Refresh choices after a runnable case has been added to the suite.",
-      "width": 1407,
-      "height": 290,
-      "file": "disabled.webp",
-      "project": "Northstar Books Demo",
-      "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "draft",
-        "create run"
-      ],
-      "usedOn": [
-        "/getting-started/troubleshooting/"
-      ]
-    },
-    "save-error": {
-      "screen": "Create New Test Case",
-      "route": "/test-cases/create",
-      "task": "draft",
-      "alt": "Shared resource mutation requires exact coverage and association proof.",
-      "caption": "The app rejected the save before execution. Changing browser settings won’t resolve this error.",
-      "width": 662,
-      "height": 218,
-      "file": "save-error.webp",
-      "project": "Northstar Books Demo",
-      "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "draft",
-        "create new test case"
-      ],
-      "usedOn": [
-        "/getting-started/creating-tests/",
-        "/getting-started/troubleshooting/"
-      ]
-    },
-    "saved-flow": {
-      "screen": "Saved draft",
-      "route": "/authoring/drafts/:id",
-      "task": "authoring",
-      "alt": "Visitors see New arrivals reopened with two connected steps and Draft · Not runnable above the graph.",
-      "caption": "The steps survive a reload. The suite still has zero runnable scenarios.",
-      "width": 1920,
-      "height": 1200,
-      "file": "saved-flow.webp",
-      "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "fresh project",
-        "saved draft"
-      ],
-      "usedOn": [
-        "/getting-started/creating-tests/"
-      ]
-    },
     "export-ci": {
       "screen": "Export & CI",
       "route": "/collaboration/export-ci",
@@ -766,8 +684,88 @@
         "export & ci"
       ],
       "usedOn": [
-        "/run-and-analyze/reports/"
+        "/run-and-analyze/github-actions/"
       ]
+    },
+    "first-address": {
+      "screen": "Projects",
+      "route": "/projects",
+      "task": "setup",
+      "alt": "The Projects page asks for a web address. It contains http://127.0.0.1:4173 next to Create and run test.",
+      "caption": "This form appears while AppraiseJS has no projects.",
+      "width": 1920,
+      "height": 1200,
+      "file": "first-address.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "setup",
+        "projects"
+      ],
+      "usedOn": [
+        "/getting-started/quick-start/"
+      ],
+      "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
+    },
+    "first-passed": {
+      "screen": "Test run details",
+      "route": "/test-runs/[id]",
+      "task": "run",
+      "alt": "Run passed with one passing test, followed by buttons to connect an AI provider, start a Quality Journey or edit the test.",
+      "caption": "Provider setup is offered only after the test has passed.",
+      "width": 1920,
+      "height": 1200,
+      "file": "first-passed.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "run",
+        "test run details"
+      ],
+      "usedOn": [
+        "/getting-started/quick-start/"
+      ],
+      "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
+    },
+    "failure-label": {
+      "screen": "Test run report",
+      "route": "/reports/[id]",
+      "task": "report",
+      "alt": "A failed check labeled Likely a bug. The page text did not include New arrivals and the same unchanged test passed before.",
+      "caption": "The bookstore heading changed after a passing run.",
+      "width": 1920,
+      "height": 1200,
+      "file": "failure-label.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "report",
+        "test run report"
+      ],
+      "usedOn": [
+        "/run-and-analyze/reports/"
+      ],
+      "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
+    },
+    "autonomy": {
+      "screen": "New journey",
+      "route": "/quality-journeys/new",
+      "task": "journey",
+      "alt": "Autonomy menu with Ask at each step selected, Ask before changes, and Full autonomy highlighted as a warning.",
+      "caption": "Full autonomy is highlighted because its changes may be impossible to undo.",
+      "width": 1920,
+      "height": 1200,
+      "file": "autonomy.webp",
+      "kind": "screenshot",
+      "tags": [
+        "screenshot",
+        "journey",
+        "new journey"
+      ],
+      "usedOn": [
+        "/getting-started/autonomy/"
+      ],
+      "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
     }
   }
 }

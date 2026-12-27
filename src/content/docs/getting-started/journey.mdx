@@ -19,6 +19,8 @@ Our example is **Northstar Books**, a fictional bookstore with one public page. 
 2. [Register the sample bookstore](/getting-started/quick-start/). Return here when **Local** points to port **4173**.
 3. Complete [provider setup](/getting-started/chat/#connect-a-provider) and check that the model list appears.
 
+Starting a Journey [locks the project’s existing tests](/getting-started/quick-start/#before-you-start-a-journey), so finish any edits first.
+
 Use the **Standard** Journey. The proposed wording is illustrative. This guide does not include a live provider run.
 
 <span id="write-a-brief"></span>
@@ -31,6 +33,8 @@ Open **Chats → New journey**. Select **Northstar Books** and check the **Local
 Give the assistant a goal and boundaries it can use when exploring the site.
 
 > As a signed-out visitor, I want to see “New arrivals” in the main heading of the home page. Check only the home page. Leave all data unchanged.
+
+Leave **Autonomy** on **Ask at each step** for this exercise, so that every approval below is yours. [Compare the settings](/getting-started/autonomy/) before you raise it.
 
 Check the address before choosing **Start journey**. This allows the assistant to explore the site. You’ll approve the actual test run later.
 
@@ -58,6 +62,27 @@ Choose **Approve criteria** only when the rule specifies the heading and its exp
 Choose **Request change**, explain which heading to check and choose **Send change**. Read the revision before approving.
 
 </details>
+
+### Write text AppraiseJS can check
+
+Expected text can include ordinary symbols, such as `Total: $25`. AppraiseJS can’t check text that contains any of these:
+
+- quotation marks (`"`), `@`, a backslash (`\`) or `>>`
+- a number with six or more digits in a row, or a code of 32 or more characters
+- the words “password”, “token”, “secret” or “bearer”
+- more than 120 characters
+
+Numbers, codes and those words are refused because they could be private. **Pages to check** names the text and the reason. Choose **Ask for criteria Appraise can check**, or use **Request change** to pick different text from the page.
+
+## Cover several pages
+
+One Journey can cover up to eight pages of the same site. Name them in the brief:
+
+> Check the cart at https://shop.example/cart, /cart/empty and /cart/full.
+
+Each criterion names its page. **Pages to check** lists them all before you approve.
+
+Each test starts signed out, opens one page and takes one action, which can follow a link to another page. A test can’t take several actions in a row, such as adding an item and then opening the cart. Signing in so the assistant can explore doesn’t sign the tests in.
 
 ## Inspect the page
 

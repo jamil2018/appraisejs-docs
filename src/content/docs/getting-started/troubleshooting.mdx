@@ -5,7 +5,7 @@ description: "Find the first missing checkpoint from startup to the saved report
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Start with the last step that worked. If you can save a draft but cannot create a runnable case, check the [publishing error](#publishing-error-on-the-first-test-case). If the browser ran, compare the [failed step](#the-text-check-fails) with the expected result or [locate the missing report](#theres-no-report).
+Start with the last step that worked. If AppraiseJS refuses a web address, check [why the first test isn’t created](#the-first-test-isnt-created). If the browser ran, compare the [failed step](#the-text-check-fails) with the expected result or [locate the missing report](#theres-no-report).
 
 ## AppraiseJS won’t open
 
@@ -13,22 +13,31 @@ Read the server terminal for the actual port and first error. A fresh checkout n
 
 ## I see a provider prompt
 
-Choose **Workspace** in the left rail. You can [save a test draft](/getting-started/creating-tests/) or [run a published test](/run-and-analyze/test-runs/) without a provider. A draft cannot run. For the Journey preview, [connect a provider](/getting-started/chat/#connect-a-provider).
+Choose **Workspace** in the left rail. You can [write a test](/getting-started/creating-tests/) and [run it](/run-and-analyze/test-runs/) without a provider. For the Journey preview, [connect a provider](/getting-started/chat/#connect-a-provider).
+
+## The first test isn’t created
+
+Read the message under the **Web address** field and compare it with [the reasons an address is refused](/getting-started/quick-start/#if-the-address-is-refused). If it says the test browser isn’t installed, run `npm run install-playwright -- chromium` from the core checkout and try again.
 
 <span id="the-app-refuses-to-save-my-first-case"></span>
-## Publishing error on the first test case
+<span id="publishing-error-on-the-first-test-case"></span>
+## An edit to a saved test is refused
 
-On `appraise-1.0` at `8bbf04a`, we reproduced “Shared resource mutation requires exact coverage and association proof.” The final **Save** in **Dashboard → Create scenario** failed after both steps were entered.
+Once a project has its first Journey, AppraiseJS locks the tests, suites, modules and locators that already exist. The message starts with “This project has a Quality Journey, so its existing test assets are locked” and nothing is changed. You can still add a new test with the steps you want.
 
-<AppScreen name="save-error" />
+A test that has already run can’t be deleted either, because its runs and reports refer to it.
 
-The app could not verify that it was safe to change the suite. Keep the editor open and copy any unsaved inputs before leaving. [Save a separate draft](/getting-started/creating-tests/#save-a-draft-in-a-new-project) to keep working. A project with only drafts cannot start an independent run. Preserve the database and include the app revision and exact error when reporting the issue.
+## I don’t know what a failure means
 
-<AppScreen name="disabled" />
+Read the label on the failed test in its report. [The failure labels](/run-and-analyze/reports/#what-the-failure-labels-mean) explain whether to look at the app, the test or the environment first.
+
+## Git refuses to publish or receive
+
+AppraiseJS shows the reason Git gave. [Match the message](/guides/share-tests-with-git/#if-git-refuses-your-sign-in) to find the fix.
 
 ## My test is missing
 
-Check the active project and module. If the test is under **Scenario drafts**, it cannot appear in a run. If publishing failed, [check the save error](#publishing-error-on-the-first-test-case). For a runnable case, [check suite membership](/build-tests/test-suites/#attach-a-case), then switch from **By Tags** to **By Test Suites** in **Create run**.
+Check the active project and module. If the test is under **Scenario drafts**, it cannot appear in a run. For a runnable case, [check suite membership](/build-tests/test-suites/#attach-a-case), then switch from **By Tags** to **By Test Suites** in **Create run**.
 
 ## The browser won’t start
 
@@ -40,6 +49,4 @@ Compare the displayed text with the expected value, including capitalization. Ve
 
 ## There’s no report
 
-A saved draft has no report. For the first test guide, [read the separate recorded report](/getting-started/viewing-reports/).
-
-If you started a test, reopen the original run. Record the run ID, environment and earliest error from [the technical logs](/run-and-analyze/test-runs/#inspect-the-logs). If the run finished without saved evidence, keep the outcome unresolved. Start a separate run after fixing the cause so you can compare them.
+A saved draft has no report, because a draft can’t run. If you started a test, reopen the original run. Record the run ID, environment and earliest error from [the technical logs](/run-and-analyze/test-runs/#inspect-the-logs). If the run finished without saved evidence, keep the outcome unresolved. Start a separate run after fixing the cause so you can compare them.

@@ -5,23 +5,21 @@ description: "Run the appraise-1.0 branch locally with SQLite and Chromium."
 
 Use Git, Node.js 22 and npm on a single-user machine. This guide runs AppraiseJS locally on loopback with a new SQLite database. You don’t need an AI provider.
 
-**Before you install**
-
-On the documented revision (`8bbf04a`), you can save and reopen a test draft. A [publishing error](/getting-started/troubleshooting/#publishing-error-on-the-first-test-case) prevents a fresh project from running its first case. The guide uses a separate project for the [recorded report](/getting-started/viewing-reports/), which you can read without installing anything.
+AppraiseJS 1.0 isn’t released yet. These steps install a fixed revision of its development branch.
 
 ## Get the matching version
 
 ```sh
 git clone --branch appraise-1.0 --single-branch https://github.com/jamil2018/appraisejs-core.git
 cd appraisejs-core
-git switch --detach 8bbf04adead263e818fd866fb74f6044141cdc2b
+git switch --detach 93efe676b08cfc6ade385ca882c7979aea159057
 npm ci
 npm --prefix packages/appraisejs ci
 npm --prefix packages/create-appraisejs ci
 npm run setup-env
 ```
 
-The checkout pins the revision used for the screenshots. Run the remaining commands from this folder.
+The checkout pins the revision these guides were checked against. Run the remaining commands from this folder.
 
 ## Prepare the database
 
@@ -42,9 +40,9 @@ Wait for the migrations to finish and check the step sync summary for errors. Th
 npm run dev:web
 ```
 
-Leave this terminal open. Visit [AppraiseJS on port 3000](http://127.0.0.1:3000/) and look for **Register project**. If you already have a project, use the plus beside the project selector.
+Leave this terminal open. Visit [AppraiseJS on port 3000](http://127.0.0.1:3000/) and look for **Get your first passing test** on the **Projects** page.
 
-Continue with the [first test guide](/getting-started/quick-start/) to set up a sample bookstore in a second terminal, or [register your own app](/getting-started/onboarding/).
+[Paste a web address to create your first test](/getting-started/quick-start/), or [register your app](/getting-started/onboarding/) without one.
 
 <details>
 <summary>Running a production build instead</summary>

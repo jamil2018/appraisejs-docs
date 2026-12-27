@@ -3,15 +3,19 @@ title: "Register your app"
 description: "Choose a local or remote site, check its environment and find your way around AppraiseJS."
 ---
 
-After [installation](/getting-started/installation/), open [AppraiseJS](http://127.0.0.1:3000/). **Register project** asks which website you want to test. A project holds that site’s settings, tests and run history.
+import AppScreen from "../../../components/AppScreen.astro";
 
-If you don’t have a website handy, [start the Quick start sample](/getting-started/quick-start/) and register it there. You only need one project to follow the guide.
+A project holds one site’s settings, tests and run history. The quickest way to create one is to [paste a web address](/getting-started/quick-start/), which also gives you a first test.
+
+Use **Register project** when you want a project without a test, for example because you plan to [export Journey tests to CI](/run-and-analyze/github-actions/#before-you-export). If you don’t have a website handy, [start the sample bookstore](/getting-started/quick-start/#start-the-bookstore).
 
 ## Choose an app type
 
-Use a site you have permission to test. If a project is already open, choose the plus beside the project selector to add another.
+Use a site you have permission to test. On the **Projects** page, choose **Register project**. If a project is already open, choose the plus beside the project selector.
 
-- **Local app** works for a development server on this computer. Enter a project name and the address where your site is running. You can leave the address blank and add it before testing.
+<AppScreen name="register" />
+
+- **Local app** works for a development server on this computer. Enter a project name and the address where your site is running. You can leave the address blank and add it before testing. A local address can belong to one project only.
 - **Remote app** works for a hosted site such as a staging deployment. Enter its address in **Remote app URL**. Give the project a name you’ll recognize in the selector.
 
 Leave **Playwright** selected and choose **Register project**. Playwright controls the browser during a test.
@@ -28,6 +32,6 @@ Registration can open **New journey**. Check the selected project before you beg
 
 - **Chats → New journey** opens a guided preview for reviewing requirements and scenarios. [Connect a provider](/getting-started/chat/#connect-a-provider) before writing your brief. Starting a Journey allows exploration. Running the tests requires separate permission.
 - **Chats → New chat** lets you [look up tests and results](/getting-started/chat/) without a provider. Try `/scenarios` to count saved scenarios. A new project can have zero.
-- **Workspace** opens from the stacked layers icon in the left rail. Here you can organize scenarios into suites, inspect saved requirements in **Project knowledge**, or [draft a test manually](/build-tests/test-cases/).
+- **Workspace** opens from the stacked layers icon in the left rail. Here you can organize scenarios into suites, inspect saved requirements in **Project knowledge**, or [write a test yourself](/getting-started/creating-tests/).
 
 [Plan a Journey with the sample site](/getting-started/journey/) or [return to the guides](/guides/).
