@@ -802,6 +802,19 @@
       border-left: 2px solid var(--signal);
       background: var(--wash);
     }
+    .sl-markdown-content > :is(table, details, .card-grid) + p {
+      margin-top: 1.25rem;
+    }
+
+    .sl-markdown-content .card {
+      padding: 1.25rem;
+    }
+
+    .sl-markdown-content .card .title {
+      font-size: 1.125rem;
+      line-height: 1.35;
+    }
+
     .sl-markdown-content table:not(:where(.not-content *)) {
       border-radius: 0;
       border: none;

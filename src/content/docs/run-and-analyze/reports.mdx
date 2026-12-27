@@ -23,14 +23,14 @@ Each failed test in a report has a label, what happened, the reason for the labe
 
 <AppScreen name="failure-label" />
 
-| Label | When you see it | What to do |
-| --- | --- | --- |
-| **Likely a bug** | The page showed the wrong result and the same unchanged test passed before, or a Journey’s review found a problem in the app. | Check the app at the failed step. If the new behavior is intended, update the test. |
-| **Page probably changed** | The test can’t find an element it used before, or finds several where it expects one. | Open the page. Update the test if the change was intended. |
-| **Likely flaky** | The same step failed, passed and failed again without a change to the test. | Run it again. An app that was fixed and then broke again looks the same, so rule that out. |
-| **Environment problem** | The site couldn’t be reached, sign-in details or test data were missing, or the runner stopped. | Fix the cause, then run the test again. |
-| **Permission needed** | The test asked to change something and didn’t get permission. | Run it again and allow the change if you want it made. |
-| **Cause unclear** | The results don’t point to one cause. | Open the failed step and compare its screenshot and error with the page. |
+| Label                     | When you see it                                                                                                               | What to do                                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **Likely a bug**          | The page showed the wrong result and the same unchanged test passed before, or a Journey’s review found a problem in the app. | Check the app at the failed step. If the new behavior is intended, update the test.        |
+| **Page probably changed** | The test can’t find an element it used before, or finds several where it expects one.                                         | Open the page. Update the test if the change was intended.                                 |
+| **Likely flaky**          | The same step failed, passed and failed again without a change to the test.                                                   | Run it again. An app that was fixed and then broke again looks the same, so rule that out. |
+| **Environment problem**   | The site couldn’t be reached, sign-in details or test data were missing, or the runner stopped.                               | Fix the cause, then run the test again.                                                    |
+| **Permission needed**     | The test asked to change something and didn’t get permission.                                                                 | Run it again and allow the change if you want it made.                                     |
+| **Cause unclear**         | The results don’t point to one cause.                                                                                         | Open the failed step and compare its screenshot and error with the page.                   |
 
 A test that has never passed is usually **Cause unclear**, because there is no earlier pass to compare it with. AppraiseJS compares up to 10 earlier runs with the same steps, elements, browser and environment.
 
@@ -41,6 +41,12 @@ Filter by test case title and open **View Logs**. Find the first failing step. I
 <AppScreen name="mismatch" />
 
 Use **Download recorded run artifacts** when available. Review logs and screenshots for sensitive information before sharing them. Keep the original report and [run the corrected case separately](/run-and-analyze/test-runs/).
+
+## Compare two reports
+
+To see what changed between two runs, open **Reports** and expand **Compare reports**. Choose a **Baseline report** and a **Candidate report**, then **Compare**. You see the outcome of each test side by side.
+
+The lists offer the reports on the current page. For the final report of a Journey, see [Journey Reports](/journeys/reports/).
 
 ## Take an approved check to CI
 

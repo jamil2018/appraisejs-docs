@@ -1,27 +1,24 @@
 ---
-title: "Guides"
-description: "Set up your own site, follow a recorded release review or investigate a failed test."
-prev: false
+title: "Find a guide"
+description: "Pick a task and go straight to the page that covers it."
 ---
 
-These guides cover individual tasks. You can start with your own project or use the recorded examples without installing AppraiseJS.
+<span id="work-with-your-application"></span><span id="investigate-a-failure"></span><span id="review-a-release"></span><span id="work-with-a-team"></span>
 
-## Work with your application
+| I want to…                                  | Read                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| Set up my own site                          | [Register your app](/getting-started/onboarding/)                    |
+| Connect ChatGPT, Claude Code or Grok Build  | [Connect an AI provider](/getting-started/providers/)                |
+| Plan tests with an assistant                | [Plan a Journey](/getting-started/journey/)                          |
+| Decide what a Journey may do without asking | [Autonomy](/getting-started/autonomy/)                               |
+| Write a test step by step                   | [Write a test yourself](/getting-started/creating-tests/)            |
+| Find out why a test failed                  | [Investigate a failure](/getting-started/troubleshooting/)           |
+| Compare a result with an earlier one        | [Compare two reports](/run-and-analyze/reports/#compare-two-reports) |
+| Know what to run after a code change        | [Decide what to retest](/guides/decide-what-to-retest/)              |
+| Run tests on every push                     | [Run tests in GitHub Actions](/run-and-analyze/github-actions/)      |
+| Work on the same tests with a teammate      | [Share tests through Git](/guides/share-tests-with-git/)             |
+| Read a diff or pull request                 | [Review code changes](/guides/review-code-changes/)                  |
 
-[Register your app](/getting-started/onboarding/) after installation. Choose a local or hosted site, check its address and find the tests and settings for that project.
+## See it without installing
 
-If you need to agree on a new requirement before writing the test, [plan a Journey](/getting-started/journey/). This preview uses a connected AI provider and requires separate permission to run tests.
-
-## Work with a team
-
-[Share tests through Git](/guides/share-tests-with-git/) to publish your tests to a branch and receive your teammates’ changes. To check every push, [run Journey tests in GitHub Actions](/run-and-analyze/github-actions/).
-
-## Review a release
-
-The [Northstar Books walkthrough](/getting-started/northstar/) follows a bookstore team reviewing a change to its home page. See how the expected heading, two recorded browser runs and a later code change inform the release decision.
-
-To examine the evidence directly, [compare the two runs](/getting-started/manual-testing/). Both runs used the same saved test in a prepared project.
-
-## Investigate a failure
-
-[Trace a failed test](/getting-started/troubleshooting/) from the site address through the recorded steps. Once you find the first difference, check the expected value against the requirement before changing the test.
+The [Northstar Books walkthrough](/getting-started/northstar/) follows a small bookstore through a release. Two recorded runs of the same test show how one changed heading affects the decision.

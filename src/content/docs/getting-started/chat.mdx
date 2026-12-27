@@ -1,16 +1,25 @@
 ---
-title: "Use Chat and connect a provider"
-prev: false
-description: "Look up project records in Chat, connect an AI provider or plan a guided Journey."
+title: "Use Chat"
+description: "Look up tests, runs and reports with built-in commands, or ask in your own words with an AI provider."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Chat lets you find saved tests and review recent results in the selected project. After you [register your app](/getting-started/onboarding/), open **New chat** to [list scenarios](#count-saved-scenarios) or [look up runs and reports](#look-up-results). These commands work locally without an AI account.
+Chat answers questions about the tests, runs and reports in your project. Built-in commands work without an AI provider:
 
-A Journey guides you through a testing goal. [Plan a Journey](/getting-started/journey/) to agree on requirements and review proposed scenarios. Starting it permits the assistant to explore the site. You decide separately whether to [run the tests and review the results](/getting-started/finish-journey/).
+| Command      | What you get                                  |
+| ------------ | --------------------------------------------- |
+| `/scenarios` | How many tests are saved                      |
+| `/runs`      | Recent runs and their results                 |
+| `/report`    | Whether a report is available, and its result |
 
-Journeys and provider-assisted Chat are in preview. [Connect a provider](#connect-a-provider) before writing a Journey brief.
+With a [connected provider](/getting-started/providers/), you can ask in your own words:
+
+- “Check the latest test results for password reset”
+- “Which tests are affected by these changes?”
+- “Review obsolete tests for Billing”
+
+Provider-assisted Chat is in preview.
 
 ## Count saved scenarios
 
@@ -26,57 +35,14 @@ Send `/runs` to find recent runs or `/report` to look for report evidence. Check
 
 Bare commands work locally. When you use **Ask agent**, AppraiseJS can send your question and a project summary to the selected provider. Keep credentials and private test data out of messages.
 
+<span id="chatgpt"></span>
+<span id="claude-code"></span>
+<span id="grok-build"></span>
+<span id="provider-tools-on-windows"></span>
+
 ## Connect a provider
 
-Keep credentials out of Chat. Your provider can receive recent messages and relevant project information.
-
-Open **Integrations → AI providers**. Select a provider, complete its sign-in and return to check the model list. If a window closes early, choose **Cancel sign-in** before trying again.
-
-| Provider | macOS | Windows | Linux |
-| --- | --- | --- | --- |
-| **ChatGPT** | Yes | Yes | Yes |
-| **Claude Code** | Yes | Yes | No |
-| **Grok Build** | Yes | Yes | No |
-
-AppraiseJS keeps its own sign-in for each provider. Being signed in to a provider’s desktop app or command line isn’t enough.
-
-### ChatGPT
-
-Choose **Connect ChatGPT** and authorize the account you want to use. Your computer needs a place to store the sign-in:
-
-- **macOS** uses Keychain.
-- **Windows** uses Credential Manager. You need Node.js 22.13 or later and a user folder on an NTFS drive.
-- **Linux** uses a desktop with Secret Service and `secret-tool`.
-
-AppraiseJS renews the sign-in while you use it. Sign in again if you haven’t used it for 30 days.
-
-### Claude Code
-
-Install the native Claude Code command line first. On Windows, you can use Anthropic’s installer or `winget install Anthropic.ClaudeCode`. Then stop AppraiseJS, build it with `npm run build` and start it with Claude Code turned on.
-
-On macOS:
-
-```sh
-APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true npm run start
-```
-
-In PowerShell on Windows:
-
-```powershell
-$env:APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED='true'; npm run start
-```
-
-### Grok Build
-
-AppraiseJS downloads the Grok Build command line when you open **AI providers**. The first download can be large. If you see **Preparing**, wait for the provider window. You only need to choose Connect once.
-
-### Provider tools on Windows
-
-Claude Code and Grok Build have tools of their own that can read files, run commands and open websites. AppraiseJS always starts them with those tools turned off, on macOS and Windows. There is no setting for this in AppraiseJS.
-
-The tools matter more on Windows. macOS also blocks both programs from reading your other files and limits where they can connect. Windows has no equivalent, so there AppraiseJS relies on the programs to respect the setting. If that isn’t acceptable on your computer, use ChatGPT, which doesn’t run a program on your computer.
-
-If no models appear, check the account and system requirements, then choose **Try again**. A successful Chat lookup alone doesn’t confirm Journey readiness. [Plan your first Journey](/getting-started/journey/) and select the provider and model again in the Journey itself.
+To ask questions in your own words or plan a Journey, [connect ChatGPT, Claude Code or Grok Build](/getting-started/providers/). That page lists which providers work on your system and what they can see.
 
 ## Find saved requirements
 
@@ -86,10 +52,4 @@ In **Workspace → Project knowledge**, search for requirements saved from Journ
 
 ## Decide what to retest
 
-For a registered Git repository, ask “Which tests are affected by these changes?” Expand **Suggested retests** and compare the changed lines, imported files and last tested commit for each case. The comparison uses committed history. Uncommitted edits and runtime dependencies can be missing.
-
-Imagine that a shared price formatter changed. Search ran after the edit and Checkout ran before it. Compare the recorded commit for each test with the commit that changed the formatter. A test-time estimate is weaker evidence. Confirm what was actually deployed before relying on the local checkout.
-
-In **New journey**, describe your goal and expand **Additional regression coverage** if offered. Review the shared change and both import paths, then select the affected case and choose **Include selected**. This adds it to planning. You still approve the criteria, scenario and [run permission](/getting-started/finish-journey/#give-permission-to-run) separately. Choose **Keep original scope** to leave it out.
-
-If two tests look equivalent, inspect both before archiving anything. A suggestion in Chat leaves the saved tests intact.
+After a code change, ask “Which tests are affected by these changes?” Chat compares your commits with the version each test last ran against. [Decide what to retest](/guides/decide-what-to-retest/) shows how to read the answer, and how to find tests you no longer need.

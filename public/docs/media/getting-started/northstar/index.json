@@ -2,7 +2,7 @@
   "branch": "appraise-1.0",
   "revision": "8bbf04adead263e818fd866fb74f6044141cdc2b",
   "project": "Northstar Books",
-  "source": "Local Chrome captures. The two recorded manual runs used a prepared project. Fresh-project captures include a separate Northstar Books Demo and an isolated Northstar Books database with a saved draft. No provider Journey or CI job was run. Captures with their own revision come from a fresh database on that revision, using the sample bookstore.",
+  "source": "Local Chrome captures. The two recorded manual runs used a prepared project. Fresh-project captures include a separate Northstar Books Demo and an isolated Northstar Books database with a saved draft. No CI job was run. Captures with their own revision come from a fresh database on that revision, using a sample bookstore. In the journey-* captures a script stands in for the AI provider. The app, the browser checks, the requests and the results are real, and journey-film shortens the waiting time.",
   "media": {
     "register": {
       "screen": "Register project",
@@ -14,14 +14,8 @@
       "height": 1104,
       "file": "register.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "setup",
-        "register project"
-      ],
-      "usedOn": [
-        "/getting-started/onboarding/"
-      ]
+      "tags": ["screenshot", "setup", "register project"],
+      "usedOn": ["/getting-started/onboarding/"]
     },
     "journey": {
       "screen": "New journey",
@@ -33,14 +27,8 @@
       "height": 1200,
       "file": "journey.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "preview",
-        "new journey"
-      ],
-      "usedOn": [
-        "/getting-started/journey/"
-      ]
+      "tags": ["screenshot", "preview", "new journey"],
+      "usedOn": ["/getting-started/journey/"]
     },
     "chat": {
       "screen": "New chat",
@@ -52,14 +40,8 @@
       "height": 468,
       "file": "chat.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "lookup",
-        "new chat"
-      ],
-      "usedOn": [
-        "/getting-started/chat/"
-      ]
+      "tags": ["screenshot", "lookup", "new chat"],
+      "usedOn": ["/getting-started/chat/"]
     },
     "workspace": {
       "screen": "Workspace",
@@ -71,16 +53,8 @@
       "height": 1200,
       "file": "workspace.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "setup",
-        "workspace"
-      ],
-      "usedOn": [
-        "/build-tests/",
-        "/getting-started/manual-testing/",
-        "/getting-started/overview/"
-      ]
+      "tags": ["screenshot", "setup", "workspace"],
+      "usedOn": ["/build-tests/", "/getting-started/manual-testing/"]
     },
     "dashboard": {
       "screen": "Dashboard",
@@ -93,15 +67,8 @@
       "file": "dashboard.webp",
       "kind": "screenshot",
       "outcome": "passed",
-      "tags": [
-        "screenshot",
-        "result",
-        "dashboard",
-        "passed"
-      ],
-      "usedOn": [
-        "/run-and-analyze/"
-      ]
+      "tags": ["screenshot", "result", "dashboard", "passed"],
+      "usedOn": ["/run-and-analyze/"]
     },
     "settings": {
       "screen": "Settings",
@@ -113,14 +80,8 @@
       "height": 1200,
       "file": "settings.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "setup",
-        "settings"
-      ],
-      "usedOn": [
-        "/run-and-analyze/settings/"
-      ]
+      "tags": ["screenshot", "setup", "settings"],
+      "usedOn": ["/run-and-analyze/settings/"]
     },
     "environments": {
       "screen": "Environments",
@@ -132,14 +93,8 @@
       "height": 735,
       "file": "environments.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "setup",
-        "environments"
-      ],
-      "usedOn": [
-        "/run-and-analyze/settings/"
-      ]
+      "tags": ["screenshot", "setup", "environments"],
+      "usedOn": ["/run-and-analyze/settings/"]
     },
     "suites": {
       "screen": "Test suites",
@@ -151,14 +106,8 @@
       "height": 735,
       "file": "suites.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "test suites"
-      ],
-      "usedOn": [
-        "/core-concepts/"
-      ]
+      "tags": ["screenshot", "authoring", "test suites"],
+      "usedOn": ["/core-concepts/"]
     },
     "locators": {
       "screen": "Locators",
@@ -170,14 +119,8 @@
       "height": 735,
       "file": "locators.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "locators"
-      ],
-      "usedOn": [
-        "/build-tests/locators/"
-      ]
+      "tags": ["screenshot", "authoring", "locators"],
+      "usedOn": ["/build-tests/locators/"]
     },
     "case": {
       "screen": "Test scenario",
@@ -189,14 +132,8 @@
       "height": 1200,
       "file": "case.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "test scenario"
-      ],
-      "usedOn": [
-        "/build-tests/test-cases/"
-      ]
+      "tags": ["screenshot", "authoring", "test scenario"],
+      "usedOn": ["/build-tests/test-cases/"]
     },
     "flow": {
       "screen": "Scenario flow",
@@ -208,11 +145,7 @@
       "height": 1200,
       "file": "flow.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "scenario flow"
-      ],
+      "tags": ["screenshot", "authoring", "scenario flow"],
       "usedOn": [
         "/getting-started/creating-tests/",
         "/getting-started/manual-testing/"
@@ -228,14 +161,8 @@
       "height": 570,
       "file": "graph.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "scenario flow"
-      ],
-      "usedOn": [
-        "/getting-started/creating-tests/"
-      ]
+      "tags": ["screenshot", "authoring", "scenario flow"],
+      "usedOn": ["/getting-started/creating-tests/"]
     },
     "suite": {
       "screen": "Select Test Suites",
@@ -247,11 +174,7 @@
       "height": 630,
       "file": "suite.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "configuration",
-        "select test suites"
-      ],
+      "tags": ["screenshot", "configuration", "select test suites"],
       "usedOn": [
         "/getting-started/running-tests/",
         "/run-and-analyze/test-runs/"
@@ -267,11 +190,7 @@
       "height": 1200,
       "file": "run.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "configuration",
-        "create run"
-      ],
+      "tags": ["screenshot", "configuration", "create run"],
       "usedOn": [
         "/getting-started/manual-testing/",
         "/getting-started/running-tests/"
@@ -288,14 +207,8 @@
       "file": "configure.mp4",
       "poster": "configure.webp",
       "kind": "video",
-      "tags": [
-        "video",
-        "configuration",
-        "create run"
-      ],
-      "usedOn": [
-        "/getting-started/viewing-reports/"
-      ]
+      "tags": ["video", "configuration", "create run"],
+      "usedOn": ["/getting-started/viewing-reports/"]
     },
     "passed": {
       "screen": "Test Run Details",
@@ -308,15 +221,8 @@
       "file": "passed.webp",
       "kind": "screenshot",
       "outcome": "passed",
-      "tags": [
-        "screenshot",
-        "result",
-        "test run details",
-        "passed"
-      ],
-      "usedOn": [
-        "/getting-started/running-tests/"
-      ]
+      "tags": ["screenshot", "result", "test run details", "passed"],
+      "usedOn": ["/getting-started/running-tests/"]
     },
     "steps": {
       "screen": "Run cockpit",
@@ -329,14 +235,8 @@
       "file": "steps.webp",
       "kind": "screenshot",
       "outcome": "passed",
-      "tags": [
-        "screenshot",
-        "result",
-        "run cockpit",
-        "passed"
-      ],
+      "tags": ["screenshot", "result", "run cockpit", "passed"],
       "usedOn": [
-        "/getting-started/finish-journey/",
         "/getting-started/manual-testing/",
         "/getting-started/running-tests/",
         "/getting-started/viewing-reports/"
@@ -353,12 +253,7 @@
       "file": "report.webp",
       "kind": "screenshot",
       "outcome": "passed",
-      "tags": [
-        "screenshot",
-        "result",
-        "test run report",
-        "passed"
-      ],
+      "tags": ["screenshot", "result", "test run report", "passed"],
       "usedOn": [
         "/getting-started/manual-testing/",
         "/getting-started/viewing-reports/"
@@ -375,15 +270,8 @@
       "file": "reports.webp",
       "kind": "screenshot",
       "outcome": "passed",
-      "tags": [
-        "screenshot",
-        "result",
-        "reports",
-        "passed"
-      ],
-      "usedOn": [
-        "/run-and-analyze/reports/"
-      ]
+      "tags": ["screenshot", "result", "reports", "passed"],
+      "usedOn": ["/run-and-analyze/reports/"]
     },
     "authoring": {
       "screen": "Test scenarios",
@@ -396,15 +284,8 @@
       "file": "authoring.webp",
       "kind": "screenshot",
       "outcome": "passed",
-      "tags": [
-        "screenshot",
-        "result",
-        "test scenarios",
-        "passed"
-      ],
-      "usedOn": [
-        "/build-tests/test-cases/"
-      ]
+      "tags": ["screenshot", "result", "test scenarios", "passed"],
+      "usedOn": ["/build-tests/test-cases/"]
     },
     "mismatch": {
       "screen": "Run cockpit",
@@ -417,14 +298,8 @@
       "file": "mismatch.webp",
       "kind": "screenshot",
       "outcome": "failed",
-      "tags": [
-        "screenshot",
-        "result",
-        "run cockpit",
-        "failed"
-      ],
+      "tags": ["screenshot", "result", "run cockpit", "failed"],
       "usedOn": [
-        "/getting-started/finish-journey/",
         "/getting-started/manual-testing/",
         "/getting-started/northstar/",
         "/getting-started/viewing-reports/",
@@ -441,14 +316,8 @@
       "height": 1200,
       "file": "manual.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "create new test case"
-      ],
-      "usedOn": [
-        "/getting-started/creating-tests/"
-      ]
+      "tags": ["screenshot", "authoring", "create new test case"],
+      "usedOn": ["/getting-started/creating-tests/"]
     },
     "group": {
       "screen": "Create Locator",
@@ -460,14 +329,8 @@
       "height": 1200,
       "file": "group.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "create locator"
-      ],
-      "usedOn": [
-        "/getting-started/creating-tests/"
-      ]
+      "tags": ["screenshot", "authoring", "create locator"],
+      "usedOn": ["/getting-started/creating-tests/"]
     },
     "new-locator": {
       "screen": "Create Locator",
@@ -479,14 +342,8 @@
       "height": 1200,
       "file": "new-locator.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "create locator"
-      ],
-      "usedOn": [
-        "/build-tests/locators/"
-      ]
+      "tags": ["screenshot", "authoring", "create locator"],
+      "usedOn": ["/build-tests/locators/"]
     },
     "definitions": {
       "screen": "Step Definitions",
@@ -498,14 +355,8 @@
       "height": 1200,
       "file": "definitions.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "step definitions"
-      ],
-      "usedOn": [
-        "/reference/"
-      ]
+      "tags": ["screenshot", "authoring", "step definitions"],
+      "usedOn": ["/reference/"]
     },
     "tags": {
       "screen": "Create Tag",
@@ -517,14 +368,8 @@
       "height": 1200,
       "file": "tags.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "create tag"
-      ],
-      "usedOn": [
-        "/build-tests/test-cases/"
-      ]
+      "tags": ["screenshot", "authoring", "create tag"],
+      "usedOn": ["/build-tests/test-cases/"]
     },
     "template-test-cases": {
       "screen": "Create Case Template",
@@ -536,14 +381,8 @@
       "height": 1200,
       "file": "template-test-cases.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "create case template"
-      ],
-      "usedOn": [
-        "/build-tests/"
-      ]
+      "tags": ["screenshot", "authoring", "create case template"],
+      "usedOn": ["/build-tests/"]
     },
     "studio": {
       "screen": "Journey Configuration Studio",
@@ -555,14 +394,8 @@
       "height": 1200,
       "file": "studio.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "preview",
-        "journey configuration studio"
-      ],
-      "usedOn": [
-        "/getting-started/finish-journey/"
-      ]
+      "tags": ["screenshot", "preview", "journey configuration studio"],
+      "usedOn": ["/getting-started/finish-journey/"]
     },
     "knowledge": {
       "screen": "Project knowledge",
@@ -574,14 +407,8 @@
       "height": 1200,
       "file": "knowledge.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "lookup",
-        "project knowledge"
-      ],
-      "usedOn": [
-        "/getting-started/chat/"
-      ]
+      "tags": ["screenshot", "lookup", "project knowledge"],
+      "usedOn": ["/getting-started/chat/"]
     },
     "test-runs": {
       "screen": "Test Runs",
@@ -594,14 +421,8 @@
       "file": "test-runs.webp",
       "kind": "screenshot",
       "outcome": "mixed",
-      "tags": [
-        "screenshot",
-        "result",
-        "test runs",
-        "mixed"
-      ],
+      "tags": ["screenshot", "result", "test runs", "mixed"],
       "usedOn": [
-        "/getting-started/finish-journey/",
         "/getting-started/manual-testing/",
         "/getting-started/viewing-reports/"
       ]
@@ -616,14 +437,8 @@
       "height": 1200,
       "file": "step-definitions.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "create reusable step"
-      ],
-      "usedOn": [
-        "/reference/operations/install-template-steps-with-cli/"
-      ]
+      "tags": ["screenshot", "authoring", "create reusable step"],
+      "usedOn": ["/reference/operations/install-template-steps-with-cli/"]
     },
     "review": {
       "screen": "Test Run Report",
@@ -637,12 +452,7 @@
       "poster": "review.webp",
       "kind": "video",
       "outcome": "failed",
-      "tags": [
-        "video",
-        "result",
-        "test run report",
-        "failed"
-      ],
+      "tags": ["video", "result", "test run report", "failed"],
       "usedOn": [
         "/getting-started/viewing-reports/",
         "/run-and-analyze/reports/"
@@ -658,14 +468,8 @@
       "height": 1200,
       "file": "assertion.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "authoring",
-        "step details"
-      ],
-      "usedOn": [
-        "/getting-started/creating-tests/"
-      ]
+      "tags": ["screenshot", "authoring", "step details"],
+      "usedOn": ["/getting-started/creating-tests/"]
     },
     "export-ci": {
       "screen": "Export & CI",
@@ -677,15 +481,8 @@
       "height": 1200,
       "file": "export-ci.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "export",
-        "fresh project",
-        "export & ci"
-      ],
-      "usedOn": [
-        "/run-and-analyze/github-actions/"
-      ]
+      "tags": ["screenshot", "export", "fresh project", "export & ci"],
+      "usedOn": ["/run-and-analyze/github-actions/"]
     },
     "first-address": {
       "screen": "Projects",
@@ -697,14 +494,8 @@
       "height": 1200,
       "file": "first-address.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "setup",
-        "projects"
-      ],
-      "usedOn": [
-        "/getting-started/quick-start/"
-      ],
+      "tags": ["screenshot", "setup", "projects"],
+      "usedOn": ["/getting-started/quick-start/"],
       "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
     },
     "first-passed": {
@@ -717,14 +508,8 @@
       "height": 1200,
       "file": "first-passed.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "run",
-        "test run details"
-      ],
-      "usedOn": [
-        "/getting-started/quick-start/"
-      ],
+      "tags": ["screenshot", "run", "test run details"],
+      "usedOn": ["/getting-started/quick-start/"],
       "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
     },
     "failure-label": {
@@ -737,14 +522,8 @@
       "height": 1200,
       "file": "failure-label.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "report",
-        "test run report"
-      ],
-      "usedOn": [
-        "/run-and-analyze/reports/"
-      ],
+      "tags": ["screenshot", "report", "test run report"],
+      "usedOn": ["/run-and-analyze/reports/"],
       "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
     },
     "autonomy": {
@@ -757,15 +536,125 @@
       "height": 1200,
       "file": "autonomy.webp",
       "kind": "screenshot",
-      "tags": [
-        "screenshot",
-        "journey",
-        "new journey"
-      ],
-      "usedOn": [
-        "/getting-started/autonomy/"
-      ],
+      "tags": ["screenshot", "journey", "new journey"],
+      "usedOn": ["/getting-started/autonomy/"],
       "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
+    },
+    "journey-film": {
+      "screen": "A full Journey",
+      "route": "/quality-journeys/:id",
+      "task": "preview",
+      "alt": "A recording of one Journey: the brief, the approved criteria and scenarios, permission to add a book to the cart and place an order, three passed tests and the final report.",
+      "caption": "One minute, from brief to report, on a sample bookstore. The assistant’s replies are scripted for this recording and waiting time is cut. The browser checks and results are real.",
+      "width": 1920,
+      "height": 1200,
+      "file": "journey-film.mp4",
+      "poster": "journey-film.webp",
+      "kind": "video",
+      "tags": ["video", "preview", "a full journey"],
+      "usedOn": ["/journeys/"],
+      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+    },
+    "journey-results": {
+      "screen": "Journey results",
+      "route": "/quality-journeys/:id",
+      "task": "review",
+      "alt": "A Journey named Buy a book as a signed-out visitor, with three passed tests and 17 passed steps. Its brief, scenarios, run and reports are listed on the right.",
+      "caption": "Three approved scenarios, checked in a real browser on a sample bookstore. The assistant’s replies are scripted for this capture.",
+      "width": 1920,
+      "height": 1200,
+      "file": "journey-results.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "review", "journey results"],
+      "usedOn": ["/getting-started/overview/"],
+      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+    },
+    "journey-report": {
+      "screen": "Journey Report",
+      "route": "/reports",
+      "task": "review",
+      "alt": "A Journey Report with the verdict All approved requirements passed, counts for three requirements and three tests, and the test behind each requirement.",
+      "caption": "Each approved requirement is listed with the test that checked it and what the browser saw.",
+      "width": 1920,
+      "height": 1200,
+      "file": "journey-report.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "review", "journey report"],
+      "usedOn": ["/journeys/reports/"],
+      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+    },
+    "journey-allow": {
+      "screen": "Run cockpit",
+      "route": "/quality-journeys/:id",
+      "task": "run",
+      "alt": "A paused test asks to send POST /api/orders with one copy of Paper Lanterns. A warning says this looks like an order and may be impossible to undo. The buttons are Allow once and Don’t allow.",
+      "caption": "The test clicked Buy now. AppraiseJS holds the order until you answer.",
+      "width": 1000,
+      "height": 950,
+      "file": "journey-allow.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "run", "run cockpit"],
+      "usedOn": [
+        "/getting-started/autonomy/",
+        "/getting-started/finish-journey/"
+      ],
+      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+    },
+    "journey-criteria": {
+      "screen": "Requirements",
+      "route": "/quality-journeys/:id",
+      "task": "review",
+      "alt": "Three requirements for the bookstore, each with a Request change button, above the three pages to check and an Approve criteria button.",
+      "caption": "Use Request change to correct one requirement, or approve them together. The proposal is scripted for this capture.",
+      "width": 1000,
+      "height": 950,
+      "file": "journey-criteria.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "review", "requirements"],
+      "usedOn": ["/getting-started/journey/"],
+      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+    },
+    "journey-permission": {
+      "screen": "Run tests",
+      "route": "/quality-journeys/:id",
+      "task": "run",
+      "alt": "The Run tests card asks Allow these tests to run? It lists the Local target, three prepared scenarios and their effects, with buttons Allow these tests and Decline.",
+      "caption": "The tests stay ready until you allow them.",
+      "width": 1000,
+      "height": 990,
+      "file": "journey-permission.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "run", "run tests"],
+      "usedOn": ["/getting-started/finish-journey/"],
+      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+    },
+    "journey-refused": {
+      "screen": "Refused criteria",
+      "route": "/quality-journeys/:id",
+      "task": "review",
+      "alt": "A warning lists the criterion On /checkout, click Place order as one Appraise can’t check. Approve criteria is turned off.",
+      "caption": "Clicking a button on a checkout page isn’t supported, so AppraiseJS refuses it before you approve.",
+      "width": 1000,
+      "height": 960,
+      "file": "journey-refused.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "review", "refused criteria"],
+      "usedOn": ["/journeys/what-you-can-check/"],
+      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+    },
+    "code-review": {
+      "screen": "Local code review",
+      "route": "/collaboration/changes",
+      "task": "review",
+      "alt": "The Changes page shows one modified file, src/cart.ts, on the free-shipping branch, with one removed line and two added lines.",
+      "caption": "Read a change before you commit it. Notes you add stay in your browser.",
+      "width": 1440,
+      "height": 1170,
+      "file": "code-review.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "review", "local code review"],
+      "usedOn": ["/guides/review-code-changes/"],
+      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
     }
   }
 }

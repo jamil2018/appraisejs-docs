@@ -5,11 +5,9 @@ description: "Turn a bookstore visitor’s goal into an approved requirement and
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-A **Journey** is a guided review of one goal, from agreeing on requirements and tests to authorizing a run and checking its evidence.
+In this tutorial you give the assistant one goal, approve what it proposes and end up with a browser test that is ready to run. [How Journeys work](/journeys/) shows the whole process in a short video.
 
-Use one when the team needs to agree on what a feature should do and how to prove it. If you only want to ask what’s covered, use [Chat](/getting-started/chat/). If you already know the exact steps, [run a saved test](/run-and-analyze/test-runs/) or [draft one yourself](/build-tests/test-cases/).
-
-This preview requires a connected AI provider and a site you have permission to explore. The assistant proposes the checks. You review them and authorize execution separately.
+Journeys are in preview. You need a connected AI provider and a site you have permission to test.
 
 ## Before you start
 
@@ -17,11 +15,11 @@ Our example is **Northstar Books**, a fictional bookstore with one public page. 
 
 1. [Install AppraiseJS and Chromium](/getting-started/installation/) if needed.
 2. [Register the sample bookstore](/getting-started/quick-start/). Return here when **Local** points to port **4173**.
-3. Complete [provider setup](/getting-started/chat/#connect-a-provider) and check that the model list appears.
+3. Complete [provider setup](/getting-started/providers/) and check that the model list appears.
 
 Starting a Journey [locks the project’s existing tests](/getting-started/quick-start/#before-you-start-a-journey), so finish any edits first.
 
-Use the **Standard** Journey. The proposed wording is illustrative. This guide does not include a live provider run.
+Use the **Standard** Journey. Your assistant’s wording will differ from the examples here.
 
 <span id="write-a-brief"></span>
 ## Describe the visitor’s goal
@@ -36,7 +34,7 @@ Give the assistant a goal and boundaries it can use when exploring the site.
 
 Leave **Autonomy** on **Ask at each step** for this exercise, so that every approval below is yours. [Compare the settings](/getting-started/autonomy/) before you raise it.
 
-Check the address before choosing **Start journey**. This allows the assistant to explore the site. You’ll approve the actual test run later.
+Check the address before choosing **Start journey**. This allows the assistant to explore the site. You’ll approve the actual test run later. If a page may hold sensitive information, such as a checkout, AppraiseJS asks again before it explores it.
 
 <details>
 <summary>Asked about additional regression coverage?</summary>
@@ -54,6 +52,10 @@ Open **Review criteria**. Look for a rule you could verify yourself.
 
 > When a signed-out visitor opens `/`, the visible main heading contains “New arrivals”.
 
+The screen below shows the criteria for a Journey that covers three pages.
+
+<AppScreen name="journey-criteria" />
+
 Choose **Approve criteria** only when the rule specifies the heading and its expected text. The approved rule guides scenario design even if the current site shows the wrong words.
 
 <details>
@@ -63,26 +65,10 @@ Choose **Request change**, explain which heading to check and choose **Send chan
 
 </details>
 
-### Write text AppraiseJS can check
+<span id="write-text-appraisejs-can-check"></span>
+<span id="cover-several-pages"></span>
 
-Expected text can include ordinary symbols, such as `Total: $25`. AppraiseJS can’t check text that contains any of these:
-
-- quotation marks (`"`), `@`, a backslash (`\`) or `>>`
-- a number with six or more digits in a row, or a code of 32 or more characters
-- the words “password”, “token”, “secret” or “bearer”
-- more than 120 characters
-
-Numbers, codes and those words are refused because they could be private. **Pages to check** names the text and the reason. Choose **Ask for criteria Appraise can check**, or use **Request change** to pick different text from the page.
-
-## Cover several pages
-
-One Journey can cover up to eight pages of the same site. Name them in the brief:
-
-> Check the cart at https://shop.example/cart, /cart/empty and /cart/full.
-
-Each criterion names its page. **Pages to check** lists them all before you approve.
-
-Each test starts signed out, opens one page and takes one action, which can follow a link to another page. A test can’t take several actions in a row, such as adding an item and then opening the cart. Signing in so the assistant can explore doesn’t sign the tests in.
+If **Approve criteria** is off, the review lists what AppraiseJS can’t check. See [what a Journey can check](/journeys/what-you-can-check/) for the pages, actions and text it accepts, and how to cover up to eight pages at once.
 
 ## Inspect the page
 
@@ -101,10 +87,10 @@ If an earlier Journey checked the same control with different expected text, you
 
 In **Scenario design**, the assistant turns the rule and page inspection into steps. In **Scenario review**, expand **How the scenarios verify the requirements**. Trace the requirement through both steps.
 
-| Step | What to look for | Why it matters |
-| --- | --- | --- |
-| Open the home page | Navigate to `/` in **Local** | Each scenario starts in a fresh browser context. |
-| Check the heading | Find the main heading and check that its text contains `New arrivals` | **Best sellers** should fail this check even if the page opens. |
+| Step               | What to look for                                                      | Why it matters                                                  |
+| ------------------ | --------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Open the home page | Navigate to `/` in **Local**                                          | Each scenario starts in a fresh browser context.                |
+| Check the heading  | Find the main heading and check that its text contains `New arrivals` | **Best sellers** should fail this check even if the page opens. |
 
 Approve the scenario only when both steps are present. If **Allow once** appears, read the request before granting permission. It covers that individual action only.
 
@@ -120,9 +106,20 @@ Inspect the saved assertion before reusing it. **Keep both** preserves both case
 **Test preparation** maps the approved steps to browser operations. You should see **Local**, the main heading as the target and **New arrivals** as the expected text. This test needs no credentials or data changes. If the prepared test points to another site or asks to submit a form, stop and revisit the proposal.
 
 <span id="read-the-outcome"></span>
-[Run the prepared test and close the Journey →](/getting-started/finish-journey/)
+[Run the prepared test and close the Journey
+→](/getting-started/finish-journey/)
 
 <aside class="journey-shortcuts">
-  <a id="reuse-a-journey-setup" href="/getting-started/finish-journey/#reuse-a-journey-setup">Reuse a Journey setup</a>
-  <a id="resume-after-an-interruption" href="/getting-started/finish-journey/#resume-after-an-interruption">Resume after an interruption</a>
+  <a
+    id="reuse-a-journey-setup"
+    href="/getting-started/finish-journey/#reuse-a-journey-setup"
+  >
+    Reuse a Journey setup
+  </a>
+  <a
+    id="resume-after-an-interruption"
+    href="/getting-started/finish-journey/#resume-after-an-interruption"
+  >
+    Resume after an interruption
+  </a>
 </aside>

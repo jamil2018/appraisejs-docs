@@ -1,23 +1,33 @@
 ---
 title: "Run tests and close the Journey"
-next: false
 description: "Authorize a prepared test, verify its evidence against the requirement and review the final report."
 ---
 
-import RunEvidence from "../../../components/RunEvidence.astro";
 import AppScreen from "../../../components/AppScreen.astro";
 
-Continue in the [Journey preview](/getting-started/journey/) after approving the scenario and inspecting the prepared test. The bookstore example opens a public home page and checks its main heading. A connected provider is required. The recorded comparison below comes from independent manual runs.
+Continue here after you [approve the scenario](/getting-started/journey/). You’ll allow the run, check what the browser saw and close the Journey.
 
 ## Give permission to run
 
-1. In the Journey chat, check **Environment** is **Local** and open **Review run permission**.
-2. Confirm the selection contains the home page check, targets port **4173** and leaves site data unchanged. If the scope has changed, review it before continuing.
-3. Choose **Allow and run these tests**. Follow progress in **Run tests**. If offered, choose **Check for results** to refresh the status.
+1. Under **Run tests**, check that **Execution environment** is **Local** and choose **Run tests**. Nothing runs yet.
+2. Under **Allow these tests to run?**, check the target, the number of scenarios and the effects. Choose **Allow these tests**.
+3. Choose **Run tests** again to start. Follow progress in the **Run cockpit**.
+
+<AppScreen name="journey-permission" />
+
+**Effects** lists what the tests do in the browser. Here that is opening pages and clicking buttons.
+
+If you started the Journey from a chat, the buttons differ. Choose **Review run permission**, check the scope, then choose **Allow and run these tests**.
 
 Stay in the Journey so the run stays attached to the approved requirement. **Dashboard → Create run** starts a separate, independent run.
 
-If a test is about to change data, the run pauses and shows the request in the **Run cockpit**. Choose **Allow once** to send it or **Don’t allow** to stop that test. With [Full autonomy](/getting-started/autonomy/), changes are sent without this question.
+### When a test wants to change data
+
+The bookstore test only reads a page. If a test is about to change something, such as placing an order, the run pauses and shows you the exact request.
+
+<AppScreen name="journey-allow" />
+
+Choose **Allow once** to send it or **Don’t allow** to stop that test. With [Full autonomy](/getting-started/autonomy/), changes are sent without this question.
 
 ## Verify the evidence
 
@@ -25,9 +35,7 @@ Open **Results** and expand the test. Follow the navigation step first, then the
 
 Look for two checks. Did the browser open the page? Did it verify the heading? If the second check was skipped, the requirement is still unverified.
 
-<RunEvidence />
-
-[Open the recorded manual report](/getting-started/viewing-reports/) to see the individual steps. Use your own Journey’s evidence for the decision below.
+For an example of a page that opens but fails its heading check, see [the recorded comparison](/getting-started/viewing-reports/#find-the-first-difference).
 
 ## Review the report
 
@@ -65,7 +73,7 @@ If a risk remains and you’re authorized to accept it, enter a **Risk acceptanc
 
 </details>
 
-Look for **Journey closed**. Open **History** to retrace the requirement, approvals and evidence. You can now stop the sample server with **Ctrl+C**. The [recorded manual comparison](/getting-started/manual-testing/) needs no running server.
+Look for **Journey closed**. AppraiseJS opens the [Journey Report](/journeys/reports/), which links each requirement to the test that checked it. You can now stop the sample server with **Ctrl+C**. The [recorded manual comparison](/getting-started/manual-testing/) needs no running server.
 
 ## What carries forward
 

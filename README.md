@@ -83,7 +83,7 @@ If none is set, the build falls back to `https://appraisejs-docs.vercel.app`.
 
 ## Updating the app walkthrough
 
-The [Northstar Books catalog](public/docs/media/getting-started/northstar/index.json) records the core revision, project, route, task, outcome, caption and documentation pages for each capture. Use `AppScreen` in MDX and keep the catalog in sync. Run `node scripts/check-docs-media.mjs` and `npm run build` after editing a guide.
+The [Northstar Books catalog](public/docs/media/getting-started/northstar/index.json) records the core revision, project, route, task, outcome, caption and documentation pages for each capture. Use `AppScreen` in MDX and keep the catalog in sync. The `journey-*` captures use a scripted stand-in for the AI provider, so say so in the caption when a capture shows the assistant’s work. Run `node scripts/check-docs-media.mjs` and `npm run build` after editing a guide.
 
 Capture in an isolated project with disposable data. Keep fresh-project drafts separate from a prepared suite. The two recorded results came from running the same Chromium check against headings of “New arrivals” and “Best sellers”. Recheck the first-case save restriction on a fresh project before removing the draft guidance. Recordings are silent and user-controlled. Include the complete sequence in the surrounding text or caption and review each frame for private information.
 

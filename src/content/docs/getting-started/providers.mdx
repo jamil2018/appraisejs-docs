@@ -1,0 +1,66 @@
+---
+title: "Connect an AI provider"
+description: "Sign in to ChatGPT, Claude Code or Grok Build so AppraiseJS can plan Journeys and answer questions in Chat."
+---
+
+Connect an AI provider to plan tests with a [Journey](/journeys/) or ask questions in [Chat](/getting-started/chat/). You use your own provider account.
+
+You don’t need a provider to [create a first test](/getting-started/quick-start/), write tests, run them, read reports or run exported tests in CI.
+
+## Choose a provider
+
+Open **Integrations → AI providers**. Select a provider, complete its sign-in and return to check the model list. If a window closes early, choose **Cancel sign-in** before trying again.
+
+| Provider        | macOS | Windows | Linux |
+| --------------- | ----- | ------- | ----- |
+| **ChatGPT**     | Yes   | Yes     | Yes   |
+| **Claude Code** | Yes   | Yes     | No    |
+| **Grok Build**  | Yes   | Yes     | No    |
+
+AppraiseJS keeps its own sign-in for each provider. Being signed in to a provider’s desktop app or command line isn’t enough.
+
+## ChatGPT
+
+Choose **Connect ChatGPT** and authorize the account you want to use. Your computer needs a place to store the sign-in:
+
+- **macOS** uses Keychain.
+- **Windows** uses Credential Manager. You need Node.js 22.13 or later and a user folder on an NTFS drive.
+- **Linux** uses a desktop with Secret Service and `secret-tool`.
+
+AppraiseJS renews the sign-in while you use it. Sign in again if you haven’t used it for 30 days.
+
+## Claude Code
+
+Install the native Claude Code command line first. On Windows, you can use Anthropic’s installer or `winget install Anthropic.ClaudeCode`. Then stop AppraiseJS, build it with `npm run build` and start it with Claude Code turned on.
+
+On macOS:
+
+```sh
+APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true npm run start
+```
+
+In PowerShell on Windows:
+
+```powershell
+$env:APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED='true'; npm run start
+```
+
+## Grok Build
+
+AppraiseJS downloads the Grok Build command line when you open **AI providers**. The first download can be large. If you see **Preparing**, wait for the provider window. You only need to choose Connect once.
+
+## Provider tools on Windows
+
+Claude Code and Grok Build have tools of their own that can read files, run commands and open websites. AppraiseJS always starts them with those tools turned off, on macOS and Windows. There is no setting for this in AppraiseJS.
+
+The tools matter more on Windows. macOS also blocks both programs from reading your other files and limits where they can connect. Windows has no equivalent, so there AppraiseJS relies on the programs to respect the setting. If that isn’t acceptable on your computer, use ChatGPT, which doesn’t run a program on your computer.
+
+## What the provider receives
+
+Your provider can receive your recent messages and relevant project information. Keep passwords and private test data out of Chat, briefs and saved tests.
+
+Commands such as `/runs`, sent on their own, are answered on your computer and send nothing to the provider.
+
+## If no models appear
+
+Check the account and the system requirements above, then choose **Try again**. A working Chat reply doesn’t confirm that Journeys are ready, so check the provider and model again when you [start a Journey](/getting-started/journey/).

@@ -29,7 +29,7 @@ export default defineConfig({
         alt: "",
       },
       description:
-        "AppraiseJS documentation for visual test modeling, orchestration, execution, and reporting workflows.",
+        "Create browser tests from a web address or a short brief, run them on your computer and export them to GitHub Actions.",
       customCss: [
         "./src/styles/theme.css",
         "./src/styles/global.css",
@@ -64,27 +64,69 @@ export default defineConfig({
           label: "Get started",
           collapsed: true,
           items: [
-            { label: "Overview", link: "/getting-started/overview/" },
-            { label: "Install AppraiseJS", link: "/getting-started/installation/" },
             {
-              label: "First test",
-              items: [
-                { label: "Create your first test", link: "/getting-started/quick-start/" },
-                { label: "Write a test yourself", link: "/getting-started/creating-tests/" },
-                { label: "Run a saved test", link: "/getting-started/running-tests/" },
-                { label: "Read the report", link: "/getting-started/viewing-reports/" },
-              ],
+              label: "What is AppraiseJS?",
+              link: "/getting-started/overview/",
+            },
+            { label: "Install", link: "/getting-started/installation/" },
+            {
+              label: "Create your first test",
+              link: "/getting-started/quick-start/",
+            },
+            {
+              label: "Register your app",
+              link: "/getting-started/onboarding/",
+            },
+            {
+              label: "Connect an AI provider",
+              link: "/getting-started/providers/",
+            },
+            { label: "Find a guide", link: "/guides/" },
+          ],
+        },
+        {
+          label: "Tutorial",
+          collapsed: true,
+          items: [
+            {
+              label: "Write a test yourself",
+              link: "/getting-started/creating-tests/",
+            },
+            {
+              label: "Run a saved test",
+              link: "/getting-started/running-tests/",
+            },
+            {
+              label: "Read the report",
+              link: "/getting-started/viewing-reports/",
+            },
+            {
+              label: "Compare two runs",
+              link: "/getting-started/manual-testing/",
+            },
+            {
+              label: "Northstar Books walkthrough",
+              link: "/getting-started/northstar/",
             },
           ],
         },
         {
-          label: "Chat and Journeys",
+          label: "Journeys and Chat",
           collapsed: true,
           items: [
-            { label: "Chat and provider setup", link: "/getting-started/chat/" },
-            { label: "Plan a Journey (preview)", link: "/getting-started/journey/" },
-            { label: "Run tests and close the Journey", link: "/getting-started/finish-journey/" },
+            { label: "How Journeys work", link: "/journeys/" },
+            { label: "Plan a Journey", link: "/getting-started/journey/" },
+            {
+              label: "Run tests and close the Journey",
+              link: "/getting-started/finish-journey/",
+            },
+            {
+              label: "What a Journey can check",
+              link: "/journeys/what-you-can-check/",
+            },
             { label: "Autonomy", link: "/getting-started/autonomy/" },
+            { label: "Journey Reports", link: "/journeys/reports/" },
+            { label: "Chat", link: "/getting-started/chat/" },
           ],
         },
         {
@@ -95,16 +137,17 @@ export default defineConfig({
             { label: "Test cases", link: "/build-tests/test-cases/" },
             {
               label: "Set up a project",
-              collapsed: true,
               items: [
-                { label: "Project settings", link: "/run-and-analyze/settings/" },
+                {
+                  label: "Project settings",
+                  link: "/run-and-analyze/settings/",
+                },
                 { label: "Environments", link: "/build-tests/environments/" },
                 { label: "Modules", link: "/build-tests/modules/" },
               ],
             },
             {
               label: "Organize tests",
-              collapsed: true,
               items: [
                 { label: "Test suites", link: "/build-tests/test-suites/" },
                 { label: "Tags", link: "/build-tests/tags/" },
@@ -112,44 +155,67 @@ export default defineConfig({
             },
             {
               label: "Find page elements",
-              collapsed: true,
               items: [
                 { label: "Locators", link: "/build-tests/locators/" },
-                { label: "Locator groups", link: "/build-tests/locator-groups/" },
+                {
+                  label: "Locator groups",
+                  link: "/build-tests/locator-groups/",
+                },
               ],
             },
             {
               label: "Reuse steps and tests",
-              collapsed: true,
               items: [
-                { label: "Step definitions", link: "/build-tests/template-steps/" },
-                { label: "Step categories", link: "/build-tests/template-step-groups/" },
-                { label: "Case templates", link: "/build-tests/template-test-cases/" },
+                {
+                  label: "Step definitions",
+                  link: "/build-tests/template-steps/",
+                },
+                {
+                  label: "Step categories",
+                  link: "/build-tests/template-step-groups/",
+                },
+                {
+                  label: "Case templates",
+                  link: "/build-tests/template-test-cases/",
+                },
               ],
             },
           ],
         },
         {
-          label: "Runs and reports",
+          label: "Run and review",
           collapsed: true,
           items: [
             { label: "Overview", link: "/run-and-analyze/" },
             { label: "Test runs", link: "/run-and-analyze/test-runs/" },
             { label: "Reports", link: "/run-and-analyze/reports/" },
-            { label: "Run tests in GitHub Actions", link: "/run-and-analyze/github-actions/" },
+            {
+              label: "Investigate a failure",
+              link: "/getting-started/troubleshooting/",
+            },
+            {
+              label: "Decide what to retest",
+              link: "/guides/decide-what-to-retest/",
+            },
             { label: "Dashboard", link: "/run-and-analyze/dashboard/" },
           ],
         },
         {
-          label: "Guides",
+          label: "CI and teamwork",
           collapsed: true,
           items: [
-            { label: "All guides", link: "/guides/" },
-            { label: "Register your app", link: "/getting-started/onboarding/" },
-            { label: "Share tests through Git", link: "/guides/share-tests-with-git/" },
-            { label: "Northstar Books walkthrough", link: "/getting-started/northstar/" },
-            { label: "Compare two runs", link: "/getting-started/manual-testing/" },
-            { label: "Investigate a failure", link: "/getting-started/troubleshooting/" },
+            {
+              label: "Run tests in GitHub Actions",
+              link: "/run-and-analyze/github-actions/",
+            },
+            {
+              label: "Share tests through Git",
+              link: "/guides/share-tests-with-git/",
+            },
+            {
+              label: "Review code changes",
+              link: "/guides/review-code-changes/",
+            },
           ],
         },
         {
@@ -157,9 +223,19 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: "Projects, tests and runs", link: "/core-concepts/" },
-            { label: "Reviewing changes", link: "/core-concepts/why-appraisejs/" },
-            { label: "Authoring workflows", link: "/core-concepts/comparison/" },
-            { label: "From a scenario to a report", link: "/core-concepts/architecture-overview/" },
+            {
+              label: "Reviewing changes",
+              link: "/core-concepts/why-appraisejs/",
+            },
+            {
+              label: "Authoring workflows",
+              link: "/core-concepts/comparison/",
+            },
+            {
+              label: "From a scenario to a report",
+              link: "/core-concepts/architecture-overview/",
+            },
+            { label: "Glossary", link: "/core-concepts/glossary/" },
           ],
         },
         {
@@ -167,6 +243,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: "Reference index", link: "/reference/" },
+            { label: "Limits and safety", link: "/reference/limits/" },
             {
               label: "Built-in steps",
               collapsed: true,
@@ -175,15 +252,30 @@ export default defineConfig({
                   label: "Step inputs",
                   link: "/reference/step-references/step-parameter-conventions/",
                 },
-                { label: "Click and pointer actions", link: "/reference/step-references/click-steps/" },
-                { label: "Input and keyboard", link: "/reference/step-references/input-steps/" },
+                {
+                  label: "Click and pointer actions",
+                  link: "/reference/step-references/click-steps/",
+                },
+                {
+                  label: "Input and keyboard",
+                  link: "/reference/step-references/input-steps/",
+                },
                 {
                   label: "Navigation and tabs",
                   link: "/reference/step-references/navigation-steps/",
                 },
-                { label: "Waits and synchronization", link: "/reference/step-references/wait-steps/" },
-                { label: "Storage, files and diagnostics", link: "/reference/step-references/storage-steps/" },
-                { label: "Hover", link: "/reference/step-references/hover-steps/" },
+                {
+                  label: "Waits and synchronization",
+                  link: "/reference/step-references/wait-steps/",
+                },
+                {
+                  label: "Storage, files and diagnostics",
+                  link: "/reference/step-references/storage-steps/",
+                },
+                {
+                  label: "Hover",
+                  link: "/reference/step-references/hover-steps/",
+                },
                 {
                   label: "Random data",
                   link: "/reference/step-references/random-data-steps/",

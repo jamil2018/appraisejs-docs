@@ -1,0 +1,32 @@
+---
+title: "Journey Reports"
+description: "Read the final report of a closed Journey, from each approved requirement to the test that proved it."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+When you [close a Journey](/getting-started/finish-journey/#close-the-journey), AppraiseJS saves a **Journey Report**. It shows what you asked for, what you approved, which tests ran and what they found. Use it to explain why a change was considered ready.
+
+Open **Reports** and choose the Journey under **Journey Reports**. Until a person closes the Journey, its results stay a draft.
+
+<AppScreen name="journey-report" />
+
+## What’s in the report
+
+| Section                    | What it tells you                                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Original brief**         | The goal as you first wrote it.                                                                      |
+| **Verdict**                | How many tests passed or failed in the closing run. A test that covers two requirements counts once. |
+| **Requirements and tests** | Each approved expectation, the tests that cover it and what the browser saw.                         |
+| **Changed files**          | Files exported to your project, separate from the files each run used.                               |
+| **Execution history**      | Every run and rerun, with its time and result.                                                       |
+
+To see the conversation and approvals behind the report, choose **View Journey timeline**.
+
+## Trust the verdict
+
+- A requirement isn’t covered just because one of its tests passed. Look for results marked as unverified or missing.
+- If someone closed the Journey by accepting a risk, the failure is still shown as a failure.
+- A rerun gets credit only for the tests it ran. The first failure stays in the history.
+
+For the result of an ordinary run, see [Reports](/run-and-analyze/reports/).
