@@ -1,0 +1,106 @@
+---
+title: "Messages Chat understands"
+description: "The exact wording for looking up results, creating records and running Journeys, plus the questions a provider can answer."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+Chat reads messages in two ways. AppraiseJS recognizes the exact messages on this page and answers them itself. Anything else goes to your [AI provider](/getting-started/providers/), which can look things up in your project and explain them.
+
+Type `Show chat commands` to see examples in the app.
+
+<span id="ask-a-question"></span>
+
+## Ask a question
+
+With a connected provider, ask in your own words. Name the feature the way your suites and tests do:
+
+- “How did the password reset tests do in the last run?”
+- “What’s in our latest report?”
+- “Which checkout scenarios do we have, and what’s missing?”
+- “How should I test a discount code?”
+
+The provider can look up tests, runs, reports and Journeys in this project. It can’t see other projects, approve anything or run a test.
+
+## Look up tests and results
+
+| Type                                               | You get                                            |
+| -------------------------------------------------- | -------------------------------------------------- |
+| `/scenarios`                                       | How many tests are saved                           |
+| `/runs` or `Show run stats for the last 7 days`    | Runs in the past seven days, counted by result     |
+| `/report`                                          | The latest saved report, its result and a link     |
+| `Show recent reports`                              | The latest reports                                 |
+| `Compare reports ID and ID`                        | How many tests changed outcome between two reports |
+| `Check the latest test results for password reset` | The latest run of one feature                      |
+| `Find test cases named checkout`                   | Matching tests, suites, runs or reports            |
+| `What happened to run ID?`                         | The run’s status and result                        |
+
+A slash command answers on the spot. Add a question to send a short summary to your provider: `/runs explain the failure rate`.
+
+This is `/scenarios` in a project with one test:
+
+<AppScreen name="chat" />
+
+## Work on failures
+
+| Type                          | You get                                          |
+| ----------------------------- | ------------------------------------------------ |
+| `Show recent failed runs`     | Failed runs from the past seven days             |
+| `Why did it fail?`            | The expectation, what happened and the next step |
+| `Rerun that check`            | The approved test, ready for your permission     |
+| `What happened to the rerun?` | The original result and the new one              |
+
+[Failures and reruns](/chat/failures-and-reruns/) walks through these with real answers.
+
+## Run a Journey
+
+| Type                        | When                                                       |
+| --------------------------- | ---------------------------------------------------------- |
+| `Test` and what to check    | In a new chat. AppraiseJS prepares a brief                 |
+| `Answer:` and your answer   | The assistant has an open question                         |
+| `Approve criteria`          | The criteria are ready for review                          |
+| `Approve scenarios`         | The scenarios are ready for review                         |
+| `Allow and run these tests` | You have opened **Review run permission**                  |
+| `Stop this run`             | Tests are running                                          |
+| `Show me where`             | The run has finished and you want to see the recorded step |
+
+[Run a Journey from Chat](/chat/run-a-journey/) explains each stage.
+
+## Set up your workspace
+
+These messages save a record straight away. Put names in quotes.
+
+| Record           | Type                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| Environment      | `Create an environment named "Staging" with base URL https://staging.example.com`          |
+| Module           | `Create a module named "Checkout"`                                                         |
+| Suite            | `Create a suite named "Checkout smoke" in module "Checkout"`                               |
+| Tag              | `Create a tag named "Smoke" with expression @smoke`                                        |
+| Locator group    | `Create a locator group "Cart page" in module "Checkout" for route "/cart"`                |
+| Test             | `Create test case "Guest pays by card" from template "Checkout"`                           |
+| Tests in a suite | `Add cases "Pay by card", "Pay by invoice" to suite "Checkout smoke" in module "Checkout"` |
+
+<AppScreen name="chat-workspace" />
+
+To rename something, name it the same way: `Rename module "Checkout" to "Payments"`. Once a project has its first Journey, [existing records are locked](/getting-started/quick-start/#before-you-start-a-journey), so you can add new ones but not rename those.
+
+If you leave details out, Chat opens the form for you to finish and save. `Create a test case for checkout` opens the test editor, for example. `Open environments` or `Edit locator named "Checkout button"` takes you to a screen.
+
+## Find affected and obsolete tests
+
+| Type                                           | You get                                 |
+| ---------------------------------------------- | --------------------------------------- |
+| `Which tests are affected by these changes?`   | Tests to run again after recent commits |
+| `What changed since we last tested Search?`    | The same, for one feature               |
+| `Review obsolete tests for Billing`            | Tests that a newer one may replace      |
+| `"Pay in the cart" replaces "Pay at checkout"` | A suggested replacement to review       |
+| `Delete test case "Old checkout"`              | A card where you confirm the deletion   |
+
+[Decide what to retest](/guides/decide-what-to-retest/) explains the comparison. A test that has already run can’t be deleted.
+
+## If Chat doesn’t do what you meant
+
+- **It offers a Journey instead of a run.** “Test” starts something new. For an existing test, start with “Rerun”.
+- **It says the operation is unavailable.** Exporting, publishing and archiving have their own screens. Chat can’t do them.
+- **It asks for an exact name.** Two records may match. Use the full name in quotes, or an ID.
+- **It asks which project.** A chat belongs to one project. Open a chat in the other project, or type `Switch to project "Name"`.

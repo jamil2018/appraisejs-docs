@@ -5,7 +5,7 @@ description: "Wait for the state the next step depends on. A fixed delay can fin
 
 Wait for the state the next step depends on. A fixed delay can finish before a slow request returns.
 
-[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/8bbf04adead263e818fd866fb74f6044141cdc2b/packages/cucumber-runtime/src/step-definitions)
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/4d5680329ac8c1e22194f42704d8e08b021af7cc/packages/cucumber-runtime/src/step-definitions)
 
 ## Synchronization
 

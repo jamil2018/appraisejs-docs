@@ -10,14 +10,20 @@ import AppScreen from "../../../components/AppScreen.astro";
 
 <AppScreen name="autonomy" />
 
-| Setting | Criteria, scenarios and first test run | Changes to data on the site |
-| --- | --- | --- |
-| **Ask at each step** (default) | You approve each one. | Each test asks first. |
-| **Ask before changes** | AppraiseJS approves and starts them. | Each test asks first. |
-| **Full autonomy** | AppraiseJS approves and starts them. | Sent without asking. |
+| Setting                        | Criteria, scenarios and first test run | Changes to data on the site |
+| ------------------------------ | -------------------------------------- | --------------------------- |
+| **Ask at each step** (default) | You approve each one.                  | Each test asks first.       |
+| **Ask before changes**         | AppraiseJS approves and starts them.   | Each test asks first.       |
+| **Full autonomy**              | AppraiseJS approves and starts them.   | Sent without asking.        |
 
-<Aside type="danger" title="Full autonomy can place orders, make payments and delete data">
-With **Full autonomy**, tests do these things on the site without asking you. You may not be able to undo them. Use it only on a test site where every order, payment and deletion is acceptable. Never use it on a live store or with real customer data.
+<Aside
+  type="danger"
+  title="Full autonomy can place orders, make payments and delete data"
+>
+  With **Full autonomy**, tests do these things on the site without asking you.
+  You may not be able to undo them. Use it only on a test site where every
+  order, payment and deletion is acceptable. Never use it on a live store or
+  with real customer data.
 </Aside>
 
 The control stays highlighted while **Full autonomy** is on.
@@ -25,6 +31,8 @@ The control stays highlighted while **Full autonomy** is on.
 ## When a test asks to change data
 
 At the first two settings, a test that is about to change data pauses. The **Run cockpit** shows the site, the address and the data the test wants to send.
+
+<AppScreen name="journey-allow" />
 
 - **Allow once** sends that request and the test continues.
 - **Don’t allow** sends nothing and the test fails with [Permission needed](/run-and-analyze/reports/#what-the-failure-labels-mean).

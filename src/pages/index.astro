@@ -19,7 +19,7 @@ import "../components/home/home.css";
     <title>AppraiseJS — Generate tests that you trust</title>
     <meta
       name="description"
-      content="Analyze risks, review test steps and run browser tests with AppraiseJS. Follow an Acme checkout Journey from a failing receipt to local Playwright results."
+      content="AppraiseJS is the operating system for quality engineering. Author, review and run end-to-end tests with your AI agents, and see exactly what each test checks."
     />
     <link rel="canonical" href={new URL("/", Astro.site)} />
     <link rel="icon" href="/logo.svg" />
@@ -29,17 +29,20 @@ import "../components/home/home.css";
     <header id="landing-navbar">
       <a class="brand" href="/"><img src="/logo.svg" alt="" />AppraiseJS</a>
       <a href="/getting-started/overview/">Docs</a>
-      <a class="start" href="/getting-started/quick-start/">Quick start ↗</a>
+      <a class="start" href="/getting-started/journey/">First Journey ↗</a>
     </header>
     <main data-pagefind-body>
       <Journey />
       <section class="product-intro" id="how-it-works">
         <h2>
-          <span>AppraiseJS is the operating system for quality engineers.</span
+          <span
+            >Agents are excellent at testing. They are just as good at testing
+            the wrong thing.</span
           >{" "}
           <span
-            >Analyze risks, build and run tests, and verify that they catch the
-            failures that matter.</span
+            >AppraiseJS is the operating system for quality engineering. You and
+            your agents author, review and run end-to-end tests, and you can see
+            exactly what each one checks.</span
           >
         </h2>
       </section>
@@ -75,8 +78,9 @@ import "../components/home/home.css";
               line that fixes the receipt. The approved test stays unchanged.
             </p>
             <p>
-              After merge, a maintainer starts the Playwright workflow in GitHub
-              Actions. Follow that run in Appraise under Test Runs.
+              Your notes stay in your browser. The exported Playwright workflow
+              runs your tests in GitHub Actions on every push, once a day and on
+              demand.
             </p>
           </div>
           <Walkthrough kind="review" />

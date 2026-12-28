@@ -1,29 +1,43 @@
 ---
 title: "Install AppraiseJS"
-description: "Run the appraise-1.0 branch locally with SQLite and Chromium."
+description: "Set up AppraiseJS 1.0 on your computer from its development branch."
 ---
 
-Use Git, Node.js 22 and npm on a single-user machine. This guide runs AppraiseJS locally on loopback with a new SQLite database. You don’t need an AI provider.
+import { Aside } from "@astrojs/starlight/components";
 
-AppraiseJS 1.0 isn’t released yet. These steps install a fixed revision of its development branch.
+AppraiseJS runs on your own computer and opens in your browser. Setup takes three steps in a terminal.
 
-## Get the matching version
+<Aside type="note" title="AppraiseJS 1.0 isn’t released yet">
+  These steps install one fixed revision of its development branch. The version
+  on npm is older and doesn’t match these docs.
+</Aside>
+
+## What you need
+
+- [Node.js](https://nodejs.org/) 22, which includes npm. Check with `node --version`.
+- [Git](https://git-scm.com/).
+- A computer only you use. AppraiseJS accepts connections from that computer alone.
+- An account with ChatGPT, Claude Code or Grok Build, so your agent can plan tests. You [connect it](/getting-started/providers/) after installing. ChatGPT works on macOS, Windows and Linux. The other two need macOS or Windows.
+
+<span id="get-the-matching-version"></span>
+
+## Download AppraiseJS
 
 ```sh
 git clone --branch appraise-1.0 --single-branch https://github.com/jamil2018/appraisejs-core.git
 cd appraisejs-core
-git switch --detach ad53144b620587e2fc400bae125548acade41f3e
+git switch --detach 4d5680329ac8c1e22194f42704d8e08b021af7cc
 npm ci
 npm --prefix packages/appraisejs ci
 npm --prefix packages/create-appraisejs ci
 npm run setup-env
 ```
 
-The checkout pins the revision these guides were checked against. Run the remaining commands from this folder.
+Stay in the `appraisejs-core` folder for the next steps.
 
-## Prepare the database
+<span id="prepare-the-database"></span>
 
-Check `DATABASE_URL` in your shell and in `.env`. It should point to a new SQLite file for this checkout. If it points to an existing project, stop and back up that database before making changes.
+## Prepare the database and browser
 
 ```sh
 npm run generate-db-client
@@ -32,17 +46,30 @@ npm run sync-step-definitions
 npm run install-playwright -- chromium
 ```
 
-Wait for the migrations to finish and check the step sync summary for errors. The browser installation supplies Chromium for runnable tests.
+These commands create a new database file, add the built-in steps and download Chromium, the browser that runs your tests.
 
-## Start the app
+<Aside type="caution" title="Used AppraiseJS on this computer before?">
+  Check `DATABASE_URL` in your shell and in `.env` first. If it points to an
+  existing project, back up that database before you run these commands.
+</Aside>
+
+<span id="start-the-app"></span>
+
+## Start AppraiseJS
 
 ```sh
 npm run dev:web
 ```
 
-Leave this terminal open. Visit [AppraiseJS on port 3000](http://127.0.0.1:3000/) and look for **Get your first passing test** on the **Projects** page.
+Leave this terminal open and visit [http://127.0.0.1:3000](http://127.0.0.1:3000/). You should see the **Projects** page, which asks for a web address.
 
-[Paste a web address to create your first test](/getting-started/quick-start/), or [register your app](/getting-started/onboarding/) without one.
+If something else happens, see [AppraiseJS won’t open](/getting-started/troubleshooting/#appraisejs-wont-open).
+
+## What to do next
+
+[Run your first Journey →](/getting-started/journey/)
+
+It takes you from this empty page to a test your agent wrote, on a sample shop with a real bug in it. The web address box on the **Projects** page is a shortcut that [checks one page](/getting-started/quick-start/). You can skip it.
 
 <details>
 <summary>Running a production build instead</summary>

@@ -1,68 +1,130 @@
 ---
-title: "AppraiseJS overview"
-description: "Design browser tests, review results and decide what to retest when your application changes."
+title: "What is AppraiseJS?"
+description: "AppraiseJS is an operating system for quality engineering. Author, review and run end-to-end tests with your AI agents, and see exactly what each test checks."
 prev: false
 ---
 
-import QualityTrace from "../../../components/QualityTrace.astro";
+import { Card, CardGrid } from "@astrojs/starlight/components";
 import AppScreen from "../../../components/AppScreen.astro";
 import WalkthroughLink from "../../../components/WalkthroughLink.astro";
 
-AppraiseJS is an open-source operating system for quality engineering. It brings requirements, browser tests and run reports together in a project workspace.
+AI agents are excellent at testing. They are just as good at testing the wrong thing. Every test can pass while the thing you care about is never checked, and the more tests an agent writes, the harder that is to notice.
 
-You can agree on the expected behavior, write or review the steps that check it, and run the test. When the application changes, you can return to the recorded results to decide what to verify again.
+AppraiseJS is an operating system for quality engineering. You and your agents use it to author, review and run end-to-end tests in one place. It keeps the history of every test, so you can see exactly what each one checks and what happened each time it ran.
+
+You keep the speed of agent-written tests, and you can trust them because you understand them.
 
 <WalkthroughLink />
 
-<AppScreen name="workspace" eager>
-  <QualityTrace />
-</AppScreen>
+## A passing test can still miss the bug
 
-<span id="how-the-workspace-fits-together"></span>
-## The project workspace
+You ask an agent to test buying a book called _Paper Lanterns_. It proposes a test that clicks **Buy now** and checks that “Thank you” appears. If you accept it as it is, the test passes.
 
-A [project](/getting-started/onboarding/) holds the tests and run history for one application. Its environments specify where to run those tests, such as a local server or a staging site.
+<AppScreen name="value-passed" eager />
 
-In **Workspace**, open a [test case](/build-tests/test-cases/) to review its actions and expected outcomes. Open a [report](/run-and-analyze/reports/) to see which steps ran and what the browser observed.
+But the shop has a bug. It orders a different book, _The Long Tide_. “Thank you” appears either way, so this test can’t tell you.
 
-To get started, [paste the address of a page](/getting-started/quick-start/). AppraiseJS creates a test for its heading and runs it. You don’t need an AI provider.
+In AppraiseJS, you read the check before the test is built: click “Buy now”, then “Thank you” appears. It never mentions the book. You ask for a change, and the agent proposes a check that does.
 
-<span id="what-if-i-dont-know-which-report-to-open"></span>
-## Finding existing tests in Chat
+<AppScreen name="value-review" />
 
-[Chat](/getting-started/chat/) lets you look up tests, runs and reports in the selected project. Local commands such as `/runs` work without an AI provider. With a connected provider, you can ask which tests cover a feature and inspect the results it finds.
+Run against the same shop, the new test fails, because the page never says that _Paper Lanterns_ is on its way. You found the bug before a customer did.
+
+<AppScreen name="value-failed" />
+
+AppraiseJS didn’t spot the weak check for you. It showed you the check in words you could judge, while it was still easy to change.
+
+## How it earns your trust
+
+- **You agree on the goal first.** In a [Journey](/journeys/), an agent turns your brief into criteria you can read. By default, it designs no tests until you approve them.
+- **You can see what each test proves.** Tests are written as plain steps, such as “open this page” and “check this text”. For a Journey test, you also see which requirement it verifies and what would make it fail.
+- **The browser decides, not the agent.** AppraiseJS runs the tests in a real browser and records what it saw. An agent can’t mark its own work as passed.
+- **The history stays.** A Journey keeps your brief, each version of the requirements, the approvals and every run. A failure stays on record after a rerun passes, and a report still describes the test that ran, even if you change the test later.
+
+AppraiseJS is open source, runs on your computer and works with the ChatGPT, Claude Code or Grok Build account you already have.
+
+## What you can do
+
+<CardGrid>
+  <Card title="Turn one request into tests" icon="rocket">
+    Say what a visitor should be able to do. In a Journey, your agent explores the site, proposes checks and builds the tests, and you approve what matters.
+
+    [Run your first Journey](/getting-started/journey/)
+
+  </Card>
+  <Card title="Work by chatting" icon="comment-alt">
+    Ask for a test in your own words and approve each stage by typing. When it fails, ask “Why did it fail?” and call it up again.
+
+    [What Chat can do](/getting-started/chat/)
+
+  </Card>
+  <Card title="Choose how much your agent does alone" icon="setting">
+    Approve every stage, or let the routine ones through and only step in when a test wants to change data.
+
+    [Set the autonomy](/getting-started/autonomy/)
+
+  </Card>
+  <Card title="Know why a test failed" icon="magnifier">
+    Each failure gets a likely cause, such as a bug, a changed page or a flaky test, and what to do next.
+
+    [Failures and reruns](/chat/failures-and-reruns/)
+
+  </Card>
+  <Card title="Retest only what changed" icon="random">
+    AppraiseJS compares your commits with each test’s last run and suggests which tests to run again.
+
+    [Decide what to retest](/guides/decide-what-to-retest/)
+
+  </Card>
+  <Card title="Keep the tests in CI" icon="github">
+    Export approved tests as a Playwright project with a ready-made GitHub Actions workflow.
+
+    [Set up CI](/run-and-analyze/github-actions/)
+
+  </Card>
+</CardGrid>
+
+When you want full control over a test, [write it step by step](/getting-started/creating-tests/) in a visual editor with 127 built-in steps. You can also [share tests through Git](/guides/share-tests-with-git/) and [review code changes](/guides/review-code-changes/) in the same app.
 
 <span id="when-do-i-need-a-journey"></span>
 <span id="do-i-need-to-remember-the-whole-testing-workflow"></span>
-## Guided testing with a Journey
+<span id="guided-testing-with-a-journey"></span>
 
-A [Journey](/getting-started/journey/) guides you through one testing goal, from defining the expected behavior to reviewing the evidence. Journeys are in preview and require a supported AI provider.
+## Choose where to start
 
-1. **Define the requirement.** Starting a Journey allows the assistant to explore the selected site. You review and approve the proposed criteria.
-2. **Review the scenarios.** The assistant proposes checks for those criteria. You approve the scenarios and inspect the test steps AppraiseJS prepares.
-3. **Authorize the run.** Check the target and expected effects. Running the tests requires [separate permission](/getting-started/finish-journey/#give-permission-to-run).
-4. **Review the results.** Compare the recorded steps with the requirement and identify anything still unverified.
+| If you want to…                        | Start here                                                    |
+| -------------------------------------- | ------------------------------------------------------------- |
+| See what your agent can do for testing | [Run your first Journey](/getting-started/journey/)           |
+| Work mostly by typing                  | [Work in Chat](/getting-started/chat/)                        |
+| Test your own site                     | [Register your app](/getting-started/onboarding/)             |
+| Look around before you install         | [Northstar Books walkthrough](/getting-started/northstar/)    |
+| Check one page quickly                 | [Paste its address](/getting-started/quick-start/)            |
+| Write exact steps yourself             | [Write a test step by step](/getting-started/creating-tests/) |
 
-Use a Journey when the scope of a change needs review. If you already know the steps, you can [edit a test directly](/build-tests/) or [run an existing test](/run-and-analyze/test-runs/).
+<span id="how-the-workspace-fits-together"></span>
+<span id="the-project-workspace"></span>
+
+## How it fits together
+
+A [project](/getting-started/onboarding/) holds the tests and history for one site. Each **test** is a list of steps: open a page, click a button, check some text. A **run** performs those steps in a browser at the address you choose. Its **report** keeps what happened, even if you change the test later.
+
+New to the words? See the [glossary](/core-concepts/glossary/).
 
 <span id="did-we-prove-it"></span>
-## Interpreting a result
-
-A passing result applies to the checks the test performed. For example, suppose approved users of Topology, a test management app, should reach a success screen after signing in. A passing password test leaves single sign-on unverified, even if both methods lead to the same screen.
-
+<span id="interpreting-a-result"></span>
 <span id="what-can-i-take-into-ci"></span>
-## Export and continuous integration
-
-For compatible tests, you can review the Playwright or Selenium source the compiler generates. [Export & CI](/run-and-analyze/github-actions/#download-the-tests) packages approved Journey tests as a standalone Playwright project. The download includes a workflow that [runs them in GitHub Actions](/run-and-analyze/github-actions/) without an AI key.
-
+<span id="export-and-continuous-integration"></span>
 <span id="what-happens-on-the-next-change"></span>
-## Selecting tests after a change
-
-**Project knowledge** keeps requirement revisions from Journeys. Compare the agreed behavior with the saved test and its last report. If you registered a Git checkout, Chat can [suggest tests to revisit](/getting-started/chat/#decide-what-to-retest) based on committed changes and the revision each test last covered. You choose which tests to run.
-
+<span id="selecting-tests-after-a-change"></span>
+<span id="what-if-i-dont-know-which-report-to-open"></span>
+<span id="finding-existing-tests-in-chat"></span>
 <span id="who-controls-the-workspace"></span>
-## Local use and provider access
+<span id="local-use-and-provider-access"></span>
 
-You can run AppraiseJS locally and inspect its [Apache-licensed source](https://github.com/jamil2018/appraisejs-core/tree/ad53144b620587e2fc400bae125548acade41f3e). You can [connect a supported provider account](/getting-started/chat/#connect-a-provider) where your subscription and operating system allow it.
+## Before you rely on it
 
-Provider-assisted work can send your messages and relevant project context to the provider. Sign in through the provider and keep credentials out of Chat, requirements and shared test data.
+AppraiseJS 1.0 isn’t released yet, and Journeys are in preview. AppraiseJS is made for one person on one computer. If you connect an AI provider, your messages and relevant project information go to it.
+
+By default, a Journey asks you before every approval and every change to data. With **Full autonomy**, tests can place orders, make payments and delete data without asking, so use it only on a test site.
+
+[Limits and safety](/reference/limits/) lists what AppraiseJS can’t do yet. The source is [on GitHub](https://github.com/jamil2018/appraisejs-core/tree/4d5680329ac8c1e22194f42704d8e08b021af7cc) under the Apache 2.0 license.

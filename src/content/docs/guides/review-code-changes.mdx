@@ -1,0 +1,52 @@
+---
+title: "Review code changes"
+description: "Read local changes and GitHub pull requests next to your tests, and keep notes on exact lines."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+**Integrations → Changes** shows the code you are about to commit, in the same place as your tests. With GitHub connected, you can also open a pull request with its files, comments and checks.
+
+Register the project from a [local Git repository](/guides/share-tests-with-git/#connect-a-repository) first.
+
+## Review local changes
+
+Open **Integrations → Changes** and choose what to compare:
+
+- **Working tree** shows changes you haven’t staged.
+- **Staged** shows what your next commit will contain.
+
+Open a file to mark it as viewed. Select the number beside a changed line to write a note about that line.
+
+<AppScreen name="code-review" />
+
+If a change touches your [exported Playwright tests](/run-and-analyze/github-actions/), choose **By scenario**. It puts the approved steps next to the test code that changed, so you can see whether the code still checks what you agreed to.
+
+Notes stay in your browser. They aren’t posted to GitHub or sent to an AI provider.
+
+## Open a pull request
+
+AppraiseJS reads GitHub through the GitHub CLI on your computer.
+
+1. Install the [GitHub CLI](https://cli.github.com/) and run `gh auth login --hostname github.com`.
+2. Start AppraiseJS with GitHub turned on:
+
+   ```sh
+   APPRAISE_GITHUB_CLI_ENABLED=1 npm run dev:web
+   ```
+
+3. Open **Integrations → Repository** and choose **Verify GitHub read access**. Under **Connection options**, set the branch your pull requests merge into.
+4. In **Integrations → Changes**, enter the **Pull request number** and choose **Open pull request**.
+
+You see the changed files, the comments and the checks for the latest commit. Merge on GitHub, which also knows your required checks.
+
+## Limits
+
+- The preview shows up to 24 text files, each up to 48 KB and 400 lines.
+- A pull request must come from the connected repository and target the saved branch. Forks aren’t supported.
+- AppraiseJS doesn’t resolve merge conflicts in your application code.
+- An AI review of a diff isn’t available.
+
+## Next step
+
+Once you’ve read the diff, ask Chat “Which tests are affected by these changes?” to [decide what to retest](/guides/decide-what-to-retest/). It looks at commits, so commit first.

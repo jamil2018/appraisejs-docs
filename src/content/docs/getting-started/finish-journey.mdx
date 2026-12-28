@@ -1,58 +1,60 @@
 ---
-title: "Run tests and close the Journey"
-next: false
-description: "Authorize a prepared test, verify its evidence against the requirement and review the final report."
+title: "Fix, rerun and close the Journey"
+description: "Run the same test against the fixed shop, check the evidence and close the Journey with its history."
 ---
 
-import RunEvidence from "../../../components/RunEvidence.astro";
 import AppScreen from "../../../components/AppScreen.astro";
 
-Continue in the [Journey preview](/getting-started/journey/) after approving the scenario and inspecting the prepared test. The bookstore example opens a public home page and checks its main heading. A connected provider is required. The recorded comparison below comes from independent manual runs.
+Your [first Journey](/getting-started/journey/) found that the shop confirms the wrong book. Now you fix the shop, run the same test again and close the Journey with both results on record.
 
-## Give permission to run
+## Fix the shop
 
-1. In the Journey chat, check **Environment** is **Local** and open **Review run permission**.
-2. Confirm the selection contains the home page check, targets port **4173** and leaves site data unchanged. If the scope has changed, review it before continuing.
-3. Choose **Allow and run these tests**. Follow progress in **Run tests**. If offered, choose **Check for results** to refresh the status.
+In the shop’s terminal, press **Ctrl+C** and start it with the bug fixed:
 
-Stay in the Journey so the run stays attached to the approved requirement. **Dashboard → Create run** starts a separate, independent run.
+```sh
+node northstar-books.mjs --fixed
+```
 
-If a test is about to change data, the run pauses and shows the request in the **Run cockpit**. Choose **Allow once** to send it or **Don’t allow** to stop that test. With [Full autonomy](/getting-started/autonomy/), changes are sent without this question.
+In your own project, this is where you or your coding agent fix the app.
+
+## Run the test again from Chat
+
+Open **Chats → New chat** and send these messages one at a time:
+
+1. `Show recent failed runs` lists the run that failed.
+2. `Why did it fail?` answers with the approved expectation, what the browser observed and what to check next.
+3. `Rerun that check` finds the approved test and shows a review.
+
+A rerun can place another order, so the last part is yours:
+
+1. Choose **Rerun this approved check**, then **Review run permission**, then **Allow and rerun**.
+2. Follow **Open Journey to start the rerun** and choose **Allow discovery and run retry**. AppraiseJS checks the page again before it runs the test.
+3. Choose **Allow once** when the test asks to place the order.
+
+This time the confirmation names _Paper Lanterns_, and the test passes. The first failure stays in the Journey’s history. Back in the chat, `What happened to the rerun?` gives you both results.
+
+You didn’t change the test between the two runs. That’s what makes the pass mean something.
 
 ## Verify the evidence
 
-Open **Results** and expand the test. Follow the navigation step first, then the heading check. Open a finding to inspect its run. If the requirement is unverified, expand **View recorded check outcomes** when available.
+Open **Results** and expand the test. Follow its steps in order. Open a finding to inspect its run. If the requirement is unverified, expand **View recorded check outcomes** when available.
 
-Look for two checks. Did the browser open the page? Did it verify the heading? If the second check was skipped, the requirement is still unverified.
+<AppScreen name="journey-results" />
 
-<RunEvidence />
-
-[Open the recorded manual report](/getting-started/viewing-reports/) to see the individual steps. Use your own Journey’s evidence for the decision below.
+Look for three things: the browser opened the right page, clicked **Buy now** and found “Paper Lanterns is on its way”. If the last check was skipped, the requirement is still unverified, even if nothing failed.
 
 ## Review the report
 
-Compare the assistant’s report with the step evidence. A successful page load alone cannot establish that the heading was correct.
+Compare the assistant’s report with the step evidence. The report should say which book the confirmation named. A page that opened isn’t proof of the right order.
 
 <details>
 <summary>If the report or test needs correcting</summary>
 
-If the report treats a page load as proof of the heading, choose **Request report changes**, explain which check is missing and select **Request changes**.
+If the report treats a page load as proof of the order, choose **Request report changes**, explain which check is missing and select **Request changes**.
 
 If the test targeted the wrong element, inspect any proposed correction before choosing **Approve test correction**. A corrected test needs fresh run permission. If the page itself is wrong, fix the page and verify the result again before claiming success.
 
 </details>
-
-## Run a failed test again
-
-You can ask for a rerun in three places:
-
-- **On the failed run’s page**, choose **Review run permission**, check the steps and target, then choose **Allow and rerun**.
-- **In Chat**, ask to run the failed test again and review the request.
-- **In the Journey’s report**, open **Run details and reruns → Propose a rerun**.
-
-The rerun may wait for you before it starts, because AppraiseJS first repeats the test’s browser actions to check the page. The waiting run and Chat both link to the Journey. Open it and choose **Allow discovery and run retry**. These actions reach the site, so check the target first.
-
-A rerun gets its own report. The original failure stays in the Journey’s history.
 
 ## Close the Journey
 
@@ -65,11 +67,54 @@ If a risk remains and you’re authorized to accept it, enter a **Risk acceptanc
 
 </details>
 
-Look for **Journey closed**. Open **History** to retrace the requirement, approvals and evidence. You can now stop the sample server with **Ctrl+C**. The [recorded manual comparison](/getting-started/manual-testing/) needs no running server.
+Look for **Journey closed**. AppraiseJS opens the [Journey Report](/journeys/reports/), which links each requirement to the test that checked it. You can now stop the shop with **Ctrl+C**.
 
 ## What carries forward
 
-Find the requirement revision in **Workspace → Project knowledge**. Use the saved Journey to see the decisions behind it. You can also [run approved Journey tests in GitHub Actions](/run-and-analyze/github-actions/). On the next change, [compare the affected tests with their own run history](/getting-started/chat/#decide-what-to-retest).
+Find the requirement revision in **Workspace → Project knowledge**. Use the saved Journey to see the decisions behind it. You can also [run approved Journey tests in GitHub Actions](/run-and-analyze/github-actions/). After the next code change, [ask Chat which tests it affects](/guides/decide-what-to-retest/).
+
+## Try it on your own site
+
+- Name one thing a visitor does and the exact text that proves it worked. [What a Journey can check](/journeys/what-you-can-check/) has examples.
+- Once you trust the criteria your assistant writes, set **Autonomy** to **Ask before changes**. [One message then takes you to a result](/chat/run-a-journey/#let-appraisejs-approve-the-routine-steps), and tests still ask before they change data.
+- Starting a Journey [locks the project’s existing tests](/getting-started/quick-start/#before-you-start-a-journey), so finish any edits to them first.
+
+The rest of this page is for reference.
+
+## Give permission to run
+
+The buttons depend on where you started the Journey.
+
+| Started from            | Choose, in order                                                        |
+| ----------------------- | ----------------------------------------------------------------------- |
+| **Chats → New chat**    | **Review run permission**, then **Allow and run these tests**           |
+| **Chats → New journey** | **Run tests**, then **Allow these tests**, then **Run tests** once more |
+
+Before you allow a run, check the target, the environment and **Effects**, which lists what the tests do in the browser.
+
+<AppScreen name="journey-permission" />
+
+Stay in the Journey so the run stays attached to the approved requirement. **Dashboard → Create run** starts a separate, independent run.
+
+### When a test wants to change data
+
+If a test is about to change something, such as placing an order, the run pauses and shows you the exact request.
+
+<AppScreen name="journey-allow" />
+
+Choose **Allow once** to send it or **Don’t allow** to stop that test. With [Full autonomy](/getting-started/autonomy/), changes are sent without this question.
+
+## Run a failed test again
+
+You can ask for a rerun in three places:
+
+- **On the failed run’s page**, choose **Review run permission**, check the steps and target, then choose **Allow and rerun**.
+- **In Chat**, [send `Rerun that check`](/chat/failures-and-reruns/) and review the request.
+- **In the Journey’s report**, open **Run details and reruns → Propose a rerun**.
+
+The rerun may wait for you before it starts, because AppraiseJS first repeats the test’s browser actions to check the page. The waiting run and Chat both link to the Journey. Open it and choose **Allow discovery and run retry**. These actions reach the site, so check the target first.
+
+A rerun gets its own report. The original failure stays in the Journey’s history.
 
 ## Reuse a Journey setup
 

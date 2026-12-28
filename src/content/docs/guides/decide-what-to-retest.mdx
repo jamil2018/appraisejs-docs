@@ -1,0 +1,45 @@
+---
+title: "Decide what to retest"
+description: "Use your commits to find the tests a change may affect, and review tests you may no longer need."
+---
+
+When shared code changes, a green report can be out of date. AppraiseJS compares your commits with the version each test last ran against and suggests which tests to run again.
+
+You need a project registered from a [local Git repository](/guides/share-tests-with-git/#connect-a-repository) and a [connected AI provider](/getting-started/providers/).
+
+## Find affected tests
+
+1. Open **Chats → New chat** and check the project.
+2. Ask “Which tests are affected by these changes?” To look at one feature, ask “What changed since we last tested Search?”
+3. Expand each test under **Suggested retests**. You see the last run, the commits since then, and the changed line or import that links them.
+
+For example, Search and Checkout both use a price formatter, and someone changes it. Search ran after the change and Checkout ran before it. AppraiseJS suggests Checkout, because its last pass says nothing about the new formatter.
+
+Nothing runs until you choose. [Run the saved test](/run-and-analyze/test-runs/), or include it in a new Journey.
+
+## Include a retest in a Journey
+
+In **New journey**, describe your goal and expand **Additional regression coverage** if it appears. Choose **Include selected** to add the affected test to planning, or **Keep original scope** to leave it out. You still approve the criteria, the scenarios and the run.
+
+## Find tests you no longer need
+
+Ask “Review obsolete tests for Billing”. Chat lists tests that a newer one may replace. Compare each pair before you decide:
+
+- **Keep both** closes the suggestion until something changes.
+- **Archive older test** asks you to confirm. Its runs and reports are kept.
+
+A chat message can’t archive a test. Only you can, by confirming.
+
+## What the comparison misses
+
+A suggestion means a change _might_ affect the test. It doesn’t show that something broke. AppraiseJS reads JavaScript and TypeScript files, and the JSON and stylesheets they import. It can miss:
+
+- changes you haven’t committed
+- code connected at runtime, computed imports and other languages
+- a deployment that differs from your local checkout
+
+Older runs without a recorded commit show an estimate based on the test’s time. Treat it as weaker evidence.
+
+## Next step
+
+[Run the suggested tests](/run-and-analyze/test-runs/). If one fails, [ask Chat why](/chat/failures-and-reruns/).

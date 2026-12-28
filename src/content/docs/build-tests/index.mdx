@@ -8,13 +8,21 @@ import AppScreen from "../../../components/AppScreen.astro";
 
 A [test case](/build-tests/test-cases/) describes a sequence of browser actions and the outcome you expect. Use the editor in **Workspace** to add steps, select page elements and review the order in which the browser will perform them.
 
-For a new project, [create your first test](/getting-started/quick-start/) from a web address, then edit it or add your own.
+There are three ways to get one:
+
+- **Ask for it.** Describe the outcome [in Chat](/chat/run-a-journey/). Your agent proposes the steps and you approve them.
+- **Write it.** [Choose each step](/getting-started/creating-tests/) in the visual editor.
+- **Paste an address.** AppraiseJS saves [a small check of that page](/getting-started/quick-start/).
+
+The pages in this chapter explain the parts every test is made of, whoever wrote it.
 
 ## Set the scope
 
 Check the selected project in [Settings](/run-and-analyze/settings/). An [environment](/build-tests/environments/) supplies the site address. Within the project, [modules](/build-tests/modules/) group tests by product area.
 
 <AppScreen name="workspace" />
+
+You can also create most of these records [from Chat](/chat/commands/#set-up-your-workspace), such as `Create a module named "Checkout"`.
 
 Organize cases you plan to run together into [test suites](/build-tests/test-suites/). Use [tags](/build-tests/tags/) to select cases across suites.
 
@@ -29,3 +37,17 @@ The [step reference](/reference/#find-a-step) lists the inputs for each built-in
 When several tests share a sequence, save it as a [case template](/build-tests/template-test-cases/). Choose **Create Case Template** on the dashboard. To organize individual operations in the library, use [step categories](/build-tests/template-step-groups/).
 
 <AppScreen name="template-test-cases" />
+
+## An example set-up
+
+A shop with a catalog and a checkout might look like this:
+
+| Part         | Example                                                       |
+| ------------ | ------------------------------------------------------------- |
+| Environments | `Local` and `Staging`                                         |
+| Modules      | `Catalog` and `Checkout`                                      |
+| Suites       | `Storefront` in Catalog, `Checkout smoke` in Checkout         |
+| Tags         | `@smoke` on the few tests that must pass before every release |
+| Locators     | `Page heading` in `Home page`, `Pay button` in `Cart page`    |
+
+Start with one module and one suite. Add the rest when a list gets hard to scan.

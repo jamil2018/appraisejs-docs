@@ -13,6 +13,27 @@ An environment gives a project a base URL. When a test opens `/`, the browser vi
 
 For the [sample bookstore](/getting-started/quick-start/), use `http://127.0.0.1:4173`. If registration already created **Local**, [check its address](/run-and-analyze/settings/) before adding another entry.
 
+### From Chat
+
+Type the name and address in one message:
+
+```text
+Create an environment named "Staging" with base URL https://staging.example.com
+```
+
+Chat answers: Created the environment “Staging” with base URL https://staging.example.com.
+
 ## Switch targets
 
-Choose the environment in [Create run](/run-and-analyze/test-runs/). A relative path follows the selected base URL. An absolute destination in the scenario can still send the browser to the original site. Review the steps before running against a different target.
+Choose the environment in [Create run](/run-and-analyze/test-runs/). A path that starts with `/` follows the environment. A full address doesn’t:
+
+| Step opens                      | Run on `Local`                  | Run on `Staging`                   |
+| ------------------------------- | ------------------------------- | ---------------------------------- |
+| `/cart`                         | `http://127.0.0.1:4173/cart`    | `https://staging.example.com/cart` |
+| `https://shop.example.com/cart` | `https://shop.example.com/cart` | `https://shop.example.com/cart`    |
+
+Use paths in your steps so that one test works everywhere. Check for full addresses before you point a test at a new site, because it may still act on the old one.
+
+## Next step
+
+[Run one test against two environments](/run-and-analyze/test-runs/) and [compare the reports](/run-and-analyze/reports/#compare-two-reports) to see whether a failure belongs to your code or to one site.

@@ -34,7 +34,7 @@ If the brief only said “promote new books”, the [Journey preview](/getting-s
 
 Starting a Journey permits exploration. Once you approve the proposed criterion and scenario, [run permission](/getting-started/finish-journey/#give-permission-to-run) is a separate decision. Check the target and effects before granting it. The manual runs above illustrate the evidence to look for.
 
-For compatible checks, the team can review generated Playwright or Selenium source. The Playwright export includes a workflow that [runs approved Journey tests in GitHub Actions](/run-and-analyze/github-actions/).
+For compatible checks, the team can review generated Playwright or Selenium source. The Playwright export includes a workflow that [runs the project’s tests in GitHub Actions](/run-and-analyze/github-actions/).
 
 <span id="working-on-an-existing-project"></span>
 ## When the next change lands
@@ -43,9 +43,9 @@ After a Journey, the bookstore team can look up the agreed wording in **Project 
 
 For an illustration of a later change, suppose the store adds Search and Checkout pages. A pull request changes a price formatter they share. Both tests last passed, but only one ran after the edit. Which would you run next?
 
-| Last passing check | What it tells you |
-| --- | --- |
-| **Search** ran after the change. | The new formatter displayed the item price correctly. |
+| Last passing check                  | What it tells you                                          |
+| ----------------------------------- | ---------------------------------------------------------- |
+| **Search** ran after the change.    | The new formatter displayed the item price correctly.      |
 | **Checkout** ran before the change. | Only the previous formatter was tested on the order total. |
 
 **Retest Checkout.** The Search run tells you the new formatter worked for an item price. The order total still has evidence only for the previous version.
@@ -59,6 +59,12 @@ With a registered Git checkout, ask **Chat** “Which tests are affected by thes
 ## Quick start
 
 <nav class="start-paths not-content" aria-label="Try AppraiseJS">
-  <a href="/getting-started/installation/"><strong>Create your first test</strong><span>No provider · Paste a web address and get a passing test</span></a>
-  <a href="/getting-started/journey/"><strong>Review a requirement with an assistant</strong><span>Guided Journey preview · Connected provider required</span></a>
+  <a href="/getting-started/installation/">
+    <strong>Install AppraiseJS</strong>
+    <span>Set it up on your computer</span>
+  </a>
+  <a href="/getting-started/journey/">
+    <strong>Run your first Journey</strong>
+    <span>Ask for a test in Chat and catch a bug in a sample shop</span>
+  </a>
 </nav>

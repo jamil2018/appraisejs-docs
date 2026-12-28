@@ -8,7 +8,9 @@ import { Aside } from "@astrojs/starlight/components";
 Two or more people can work on the same tests, each with their own copy of AppraiseJS. The tests travel as files in `appraise/collaboration/` on a branch you all track.
 
 <Aside type="caution" title="Agree on existing tests before the first Journey">
-Once a project has its first Journey, its existing tests are locked. You can add tests, but AppraiseJS refuses to save edits to existing ones or to receive a teammate’s changes to them. Nothing is changed when it refuses.
+  Once a project has its first Journey, its existing tests are locked. You can
+  add tests, but AppraiseJS refuses to save edits to existing ones or to receive
+  a teammate’s changes to them. Nothing is changed when it refuses.
 </Aside>
 
 ## Connect a repository
@@ -42,19 +44,19 @@ After you receive changes, choose **Run the affected tests**. Changes that merge
 
 AppraiseJS uses the Git credentials on your computer. When **Publish** or **Receive** fails, it tells you why.
 
-| Message | What to do |
-| --- | --- |
-| Git could not sign in to the remote. | Repair your Git credentials. Running `git fetch` in the clone shows whether they work. |
-| The remote repository was not found, or your Git sign-in has no access to it. | Check the remote address, then check that your account can open the repository. |
-| Git could not reach the remote. | Check your connection. |
-| The remote refused the push. | The branch may be protected. Ask the person who manages it. |
-| Git does not know who you are. | Set `user.name` and `user.email` in the clone. |
-| A Git hook or commit signing refused the commit. | Run `git commit` yourself to see the message. |
+| Message                                                                       | What to do                                                                             |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Git could not sign in to the remote.                                          | Repair your Git credentials. Running `git fetch` in the clone shows whether they work. |
+| The remote repository was not found, or your Git sign-in has no access to it. | Check the remote address, then check that your account can open the repository.        |
+| Git could not reach the remote.                                               | Check your connection.                                                                 |
+| The remote refused the push.                                                  | The branch may be protected. Ask the person who manages it.                            |
+| Git does not know who you are.                                                | Set `user.name` and `user.email` in the clone.                                         |
+| A Git hook or commit signing refused the commit.                              | Run `git commit` yourself to see the message.                                          |
 
 If a publish stopped partway, fix the cause and choose **Check and try again**, or **Finish publishing** if you cancelled. AppraiseJS doesn’t repeat a commit or push that already finished.
 
 ## What Git sharing doesn’t include
 
-Sharing covers the tests in AppraiseJS, including tests you wrote yourself. It doesn’t create Playwright files. The [Playwright export for CI](/run-and-analyze/github-actions/#before-you-export) is separate and accepts only approved Journey tests, so tests you wrote yourself can’t be exported.
+Sharing covers the tests in AppraiseJS, including tests you wrote yourself. It doesn’t create Playwright files. The [Playwright export for CI](/run-and-analyze/github-actions/#before-you-export) is separate.
 
 Don’t resolve merge conflicts in `appraise/collaboration/` by hand. Restore the folder from the last good commit and receive again.

@@ -1,17 +1,37 @@
 ---
 title: "Run tests in GitHub Actions"
-description: "Export approved Journey tests as a Playwright project that runs on every push, once a day and on demand."
+description: "Export your tests as a Playwright project that runs on every push, once a day and on demand."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-The Playwright export contains your approved Journey tests and a GitHub Actions workflow that runs them. The workflow doesn’t need AppraiseJS or an AI key.
+The Playwright export contains your saved tests and a GitHub Actions workflow that runs them. The workflow doesn’t need AppraiseJS or an AI key.
 
 ## Before you export
 
-The export covers the whole project and is limited to 50 tests. Every saved test must come from an approved [Journey](/getting-started/journey/) scenario that finished **Test preparation**. If anything is missing, the page says **Export blocked** and lists each item to fix.
+The export covers the whole project, up to 50 saved tests. It includes:
 
-**Tests from outside a Journey can’t be exported.** That includes tests you wrote in the editor and a [first test](/getting-started/quick-start/) created from a web address. A single one blocks the export for the whole project, and a test that has already run can’t be deleted. For a site you want to test in CI, [register the project](/getting-started/onboarding/) without a first test and create its tests with Journeys.
+- approved [Journey](/getting-started/journey/) tests that finished **Test preparation**
+- your other saved tests, such as a [first test](/getting-started/quick-start/) or one you [wrote yourself](/getting-started/creating-tests/)
+
+You don’t need a Journey or an AI provider to export the tests you saved.
+
+### Tests that are left out
+
+A saved test from outside a Journey is left out if it can’t run on its own. The rest are still exported. The page lists each one with the reason, and links to the test so you can change it.
+
+| Common reason                                                          | What to do                                                      |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------- |
+| A step can’t be exported yet, such as hovering over an element         | Use another step if one fits.                                   |
+| It uses a custom step, or groups steps into blocks                     | Use built-in steps without blocks.                              |
+| Its first step doesn’t open a page, or it opens a page on another site | Start with a page path on the project’s site, such as `/login`. |
+| It checks a full site address                                          | Check the page path.                                            |
+| It contains what looks like a password or another secret               | Remove the value. Exported files are shared through Git.        |
+| It isn’t in a suite                                                    | [Add it to a suite](/build-tests/test-suites/).                 |
+
+### If the export is blocked
+
+An unfinished Journey blocks the export for the whole project, including the tests you wrote yourself. The page says **Export blocked** and lists what is missing. Open the Journey, approve its scenarios and finish **Test preparation**.
 
 ## Download the tests
 
@@ -34,11 +54,11 @@ Use the address of a test deployment that GitHub can reach, without a username, 
 
 ## When the tests run
 
-| Trigger | Details |
-| --- | --- |
-| Push | Every push to any branch that contains the workflow. |
-| Daily | 03:17 UTC, on the default branch only. GitHub pauses the timer in a public repository after 60 days without activity. |
-| Manual | Choose **Run workflow** on the workflow’s page in the **Actions** tab. |
+| Trigger | Details                                                                                                               |
+| ------- | --------------------------------------------------------------------------------------------------------------------- |
+| Push    | Every push to any branch that contains the workflow.                                                                  |
+| Daily   | 03:17 UTC, on the default branch only. GitHub pauses the timer in a public repository after 60 days without activity. |
+| Manual  | Choose **Run workflow** on the workflow’s page in the **Actions** tab.                                                |
 
 You can change the `on` section of the workflow. If you edit the file, AppraiseJS no longer shows its status under **Test Runs → GitHub Actions status**.
 
@@ -52,19 +72,24 @@ Open `cucumber-report.json` in the artifact. It’s a Cucumber JSON report, so t
 - the expected result and what the browser saw
 - a screenshot of the page at that moment
 
-Each test has three tags that connect the result to AppraiseJS:
+The report groups Journey tests by brief, and other tests by [suite](/build-tests/test-suites/). Tags connect each result to AppraiseJS:
 
-| Tag | What it identifies |
-| --- | --- |
-| `@appraise-brief:…` | The Journey brief the test comes from. |
-| `@appraise-test:…` | The test. It stays the same when you revise the test or export it again. |
-| `@appraise-revision:…` | The approved version that ran. |
+| Tag                    | What it identifies                                                                       |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| `@appraise-brief:…`    | The Journey brief the test comes from. Tests made outside a Journey don’t have this tag. |
+| `@appraise-test:…`     | The test. It stays the same when you revise the test or export it again.                 |
+| `@appraise-revision:…` | The version that ran.                                                                    |
 
 ## Tests that change data
 
-Some Journey tests change data, such as adding an item to a cart. In AppraiseJS a person can approve each change. Nobody can do that in CI, so these tests are skipped and the report gives the reason.
+Some tests change data, such as adding an item to a cart. Nobody can approve a change in CI, so these tests are skipped and the report gives the reason:
 
-To run them, add a repository variable named `APPRAISE_ALLOW_CHANGES` with the value `true`. The tests then send those changes to the site in `APPRAISE_BASE_URL` without asking, so do this only for a site where that is safe. The [autonomy setting](/getting-started/autonomy/) in AppraiseJS has no effect on exported tests.
+- **Journey tests** that change data.
+- **Tests made outside a Journey** that click or press a key, even if the click changes nothing. AppraiseJS can’t tell in advance what the click does.
+
+A test made outside a Journey that only opens pages, fills in fields and checks the result always runs.
+
+To run the skipped tests, add a repository variable named `APPRAISE_ALLOW_CHANGES` with the value `true`. The tests then send those changes to the site in `APPRAISE_BASE_URL` without asking, so do this only for a site where that is safe. The [autonomy setting](/getting-started/autonomy/) in AppraiseJS has no effect on exported tests.
 
 ## Run the export on your computer
 
@@ -80,7 +105,7 @@ In PowerShell, set the address first with `$env:APPRAISE_BASE_URL='https://stagi
 
 ## Update an export
 
-Exported tests are a copy. When you approve a new version of a test, or the site’s data changes, prepare the test again and download a new export. Compare it with the files in your repository before replacing them.
+Exported tests are a copy. When you change a test, or the site’s data changes, download a new export. For a Journey test, approve and prepare the new version first. Compare it with the files in your repository before replacing them.
 
 ## Selenium
 

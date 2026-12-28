@@ -3,16 +3,26 @@ title: "Authoring workflows"
 description: "Compare a visual test, a managed Journey and a standalone Playwright test."
 ---
 
-You can describe the same behavior in the visual editor, review it with an assistant in a Journey or write a test in your repository. The workflow determines where you maintain the check and where you review its results.
+An agent, a visual editor and a code file can all describe the same check. The workflow you pick decides who writes the steps, where you change them and where you read the result.
 
-| Workflow | Where you make changes | Where you verify the result |
-| --- | --- | --- |
-| Manual scenario | Edit steps and locators in Workspace. | Open the run and saved report. |
-| Journey preview | Review criteria and scenario proposals with a connected provider. | Check Results in the approved Journey. |
-| Standalone Playwright | Edit test code and fixtures in your repository. | Read the output from your runner or CI job. |
+| Workflow                | Who writes the steps        | Where you make changes             | Where you verify the result            |
+| ----------------------- | --------------------------- | ---------------------------------- | -------------------------------------- |
+| Journey, often in Chat  | Your agent, and you approve | In the Journey, before you approve | The Journey’s results and final report |
+| Visual editor           | You                         | Steps and locators in Workspace    | The run and its saved report           |
+| Playwright in your repo | You, or a coding agent      | Test code and fixtures             | Output from your runner or CI job      |
 
 ## How to decide
 
-Choose [manual authoring](/build-tests/test-cases/) when the steps are already clear. Choose a [Journey](/getting-started/journey/) when you want to review the scope before preparing tests. Keep framework-specific fixtures in your own test suite when you need direct control over their lifecycle.
+- Choose a [Journey](/getting-started/journey/) for most new behavior. The agent does the exploring and the building, and you agree what counts as working before a test exists.
+- Choose the [visual editor](/getting-started/creating-tests/) when you know the exact steps, or need something a Journey can’t do yet, such as a [flow with several actions](/journeys/what-you-can-check/).
+- Keep Playwright in your repository when you need direct control of fixtures and setup. You can still [export approved tests](/run-and-analyze/github-actions/) next to it.
+
+## The same check, three ways
+
+Take “a visitor who orders Paper Lanterns is told that Paper Lanterns is on its way”:
+
+- **In Chat**, you type that sentence and the page’s address. You then approve one requirement and one scenario.
+- **In the editor**, you save a locator for the button and one for the message, then add a navigation step, a click and a text check.
+- **In Playwright**, you write a file with the same three calls and review it as code.
 
 A separate run can help diagnose an issue. Only execution linked to the approved Journey can satisfy that Journey’s evidence review.

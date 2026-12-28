@@ -1,0 +1,56 @@
+---
+title: "What a Journey can check"
+description: "Write criteria a Journey can test, and know which pages, actions and text it refuses."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+A Journey test opens one page, takes one action at most, and checks the text that appears. If your criteria fit that shape, AppraiseJS can design a test for them.
+
+## Write a criterion that works
+
+Name the page, the action and the text you expect:
+
+> On `/books/the-long-tide`, click “Add to cart”. “The Long Tide is in your cart” appears.
+
+A test can do one of these things:
+
+- open a page and find text on it
+- click a button or other control
+- type in a field
+- search
+- follow a link, and check the page it opens
+
+One Journey can cover up to eight pages of the same site. List them in the brief:
+
+> Check the cart at `https://shop.example/cart`, `/cart/empty` and `/cart/full`.
+
+## What a Journey can’t do
+
+- **Take several actions in a row.** Adding an item and then opening the cart is two actions. Test each page on its own, or [write the test yourself](/getting-started/creating-tests/).
+- **Sign in.** Every test starts signed out. Signing in so the assistant can explore doesn’t sign the tests in.
+- **Act on protected pages.** On a page such as a cart, checkout or account, a test can check what is visible but can’t click or type.
+
+AppraiseJS also asks before it explores a page that may hold sensitive information, such as a checkout. Choose **Allow exploration and sharing** only if the assistant may see the page’s path and visible control labels.
+
+<span id="write-text-appraisejs-can-check"></span>
+## Text AppraiseJS can’t look for
+
+Ordinary symbols are fine, as in `Total: $25`. AppraiseJS refuses expected text that contains any of these:
+
+| Refused                                                         | Why                                               |
+| --------------------------------------------------------------- | ------------------------------------------------- |
+| Quotation marks (`"`), `@`, a backslash (`\`) or `>>`           | AppraiseJS can’t use these characters in a check. |
+| Six or more digits in a row, or a code of 32 or more characters | It could be private.                              |
+| “password”, “token”, “secret” or “bearer”                       | It could be private.                              |
+| More than 120 characters                                        | It is too long.                                   |
+
+## If your criteria are refused
+
+You see the problem before you approve anything. The review lists each criterion AppraiseJS can’t check, and **Approve criteria** stays off until you change it.
+
+<AppScreen name="journey-refused" />
+
+Choose **Ask for criteria Appraise can check** to get a new proposal, or **Request change** to reword one yourself.
+
+[Plan a Journey →](/getting-started/journey/)

@@ -14,3 +14,13 @@ Look at **Attention Needed** for failed runs, failing tests, flaky tests and une
 ## Choose the next action
 
 Use **Quick Actions** to [create a scenario](/build-tests/test-cases/) or [configure a run](/run-and-analyze/test-runs/). After a fix, compare two named reports instead of relying on the dashboard percentage alone.
+
+## Ask instead of looking
+
+In [Chat](/getting-started/chat/), `/runs` gives you the last seven days counted by result, `/report` opens the latest report and `Show recent failed runs` lists what needs attention.
+
+## An example morning check
+
+1. Open **Attention Needed**. Say it lists one failed run and one unexecuted suite.
+2. Open the failed run’s report and read its [failure label](/run-and-analyze/reports/#what-the-failure-labels-mean). **Environment problem** means fix the site and run again. **Likely a bug** means check the app.
+3. [Run the suite](/run-and-analyze/test-runs/) that has never run. Until you do, you know nothing about what it covers.

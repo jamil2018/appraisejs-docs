@@ -1,17 +1,21 @@
 ---
-title: "Create your first test"
-description: "Paste a web address to get a saved, passing browser test without an AI provider."
+title: "Check one page quickly"
+description: "Paste a web address to get a saved browser test that opens the page and checks its heading."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Give AppraiseJS the address of a page and it creates a browser test for you. The test opens the page and checks its heading. You don’t need an AI provider.
+Paste the address of a page and AppraiseJS saves a small browser test for it. The test opens the page and checks its heading. It’s a quick way to confirm that AppraiseJS can reach your site before you ask an agent for more. It doesn’t use an AI provider.
+
+New to AppraiseJS? [Run your first Journey](/getting-started/journey/) shows much more of what it does.
 
 ## Before you begin
 
 [Install AppraiseJS and Chromium](/getting-started/installation/) and leave AppraiseJS running on port **3000**. Use a page you own or are authorized to test. If you don’t have one handy, start the sample below.
 
-## Start the bookstore
+<span id="start-the-bookstore"></span>
+
+## Start the sample bookstore (optional)
 
 **Northstar Books** is a fictional bookstore with one local page. In a second terminal, run this command. It serves a single heading from memory and leaves your files alone.
 
@@ -44,36 +48,39 @@ Look for **Run passed**. The two steps below it open the page and check its head
 
 Once the test has passed, you can choose what to do next:
 
-- **Connect an AI provider** opens [provider setup](/getting-started/chat/#connect-a-provider).
+- **Connect an AI provider** opens [provider setup](/getting-started/providers/).
 - **Start a Quality Journey** lets an assistant plan more tests from a short brief. It needs a connected provider. Read [what a Journey changes](#before-you-start-a-journey) first.
 - **Edit this test** opens the saved steps. This is an ordinary test that you can change.
 
 ## What this test covers
 
-The test shows that the page opens and still has that heading. It doesn’t check links, forms or anything else the page does. To check more, [write a test yourself](/getting-started/creating-tests/) or [plan a Journey](/getting-started/journey/).
+The test shows that the page opens and still has that heading. It doesn’t check links, forms or anything else the page does. To check what the page _does_, ask for a test [in Chat](/chat/run-a-journey/).
 
 ## If the address is refused
 
 AppraiseJS saves nothing when it refuses an address. The message under the field gives the reason.
 
-| What you see | What to do |
-| --- | --- |
-| The page answered with an error, such as 404 | Paste the address of a page that opens. |
-| Nothing stays the same between visits | Pick a page with a fixed heading or title. |
-| The address opens a different page on each visit | Paste the address of one page. |
-| The address sends visitors to another site | Paste the address of the page you want to test. A sign-in page on another site has this effect. Moving to a `www` or other subdomain of the same site is fine. |
-| Nothing answered at the address | Check that your app is running. |
+| What you see                                     | What to do                                                                                                                                                     |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The page answered with an error, such as 404     | Paste the address of a page that opens.                                                                                                                        |
+| Nothing stays the same between visits            | Pick a page with a fixed heading or title.                                                                                                                     |
+| The address opens a different page on each visit | Paste the address of one page.                                                                                                                                 |
+| The address sends visitors to another site       | Paste the address of the page you want to test. A sign-in page on another site has this effect. Moving to a `www` or other subdomain of the same site is fine. |
+| Nothing answered at the address                  | Check that your app is running.                                                                                                                                |
 
 AppraiseJS drops everything after `?` or `#` in the address, so a page that depends on those values opens without them. It also refuses an address that contains a username or password.
 
 <span id="prepare-the-journey"></span>
 ## Before you start a Journey
 
-Two things change for the project’s existing tests, including this one:
+Two things change once the project has a Journey:
 
-- **They lock.** After the first Journey, you can add tests but you can’t save changes to the ones you already have. Make your edits first.
-- **They block the CI export.** [The export](/run-and-analyze/github-actions/#before-you-export) includes only Journey tests and stops if the project has any other saved test. A test that has already run can’t be deleted.
+- **Existing tests lock.** You can add tests, but you can’t save changes to the ones you already have, including this one. Make your edits first.
+- **An unfinished Journey blocks the [CI export](/run-and-analyze/github-actions/#if-the-export-is-blocked).** Your existing tests can be exported again when the Journey’s tests are approved and prepared.
 
-If you plan to run Journey tests in GitHub Actions, [register your app](/getting-started/onboarding/) without a first test instead.
+## Next steps
 
-[Write a test yourself →](/getting-started/creating-tests/)
+- [Run a Journey from Chat](/chat/run-a-journey/) to have your agent test what the page does.
+- [Write a test yourself](/getting-started/creating-tests/) to choose every step.
+- [Run this test in GitHub Actions](/run-and-analyze/github-actions/) on every push.
+- [Read a report](/getting-started/viewing-reports/) to see what a failure looks like.

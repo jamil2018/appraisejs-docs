@@ -1,0 +1,60 @@
+---
+title: "How Journeys work"
+description: "See how a Journey turns a short brief into approved, running browser tests, and where you stay in control."
+prev: false
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+Describe what a visitor should be able to do, and a **Journey** turns it into browser tests. An AI assistant explores your site, proposes what to check and prepares the tests. You approve each stage, and AppraiseJS runs the tests in a real browser.
+
+<AppScreen name="journey-film" />
+
+Journeys are in preview. You need a [connected AI provider](/getting-started/providers/) and a site you have permission to test.
+
+## From brief to report
+
+1. **Write a brief.** Name the goal and the pages, such as “Buy a book as a signed-out visitor. Check /new-arrivals and /books/the-long-tide.”
+
+2. **Approve the criteria.** The assistant explores the pages and proposes criteria. Each one names a page, an action and the text that should appear.
+
+3. **Approve the scenarios.** AppraiseJS tries each check in a browser before it shows you the scenario. For each one you can see what would make it fail.
+
+4. **Allow the run.** You see the target site and what the tests will do. When a test is about to change data on the site, it stops and shows you the request.
+
+5. **Review the results.** Every test links to its recorded steps. When the evidence holds up, you close the Journey and keep its [report](/journeys/reports/).
+
+## Who does what
+
+| The assistant                   | AppraiseJS                                                  | You                                             |
+| ------------------------------- | ----------------------------------------------------------- | ----------------------------------------------- |
+| Proposes criteria and scenarios | Opens the browser, runs the tests and records what happened | Approve the criteria, the scenarios and the run |
+| Summarizes the results          | Refuses criteria it can’t check                             | Decide whether the evidence is good enough      |
+
+The assistant never decides whether a test passed. The browser result does.
+
+You can hand over some of the approvals with [Autonomy](/getting-started/autonomy/). It starts at **Ask at each step**.
+
+## Work by typing
+
+A Journey is a conversation. Start it with one message in [Chat](/chat/run-a-journey/), then type `Approve criteria`, `Approve scenarios` and `Allow and run these tests` as each review is ready. You can ask the assistant about a proposal at any point without approving anything.
+
+If you’d rather fill in the brief yourself, open **Chats → New journey**:
+
+<AppScreen name="journey" />
+
+## What you keep
+
+- **Tests you can run again**, saved in your project with the scenario you approved.
+- **A Playwright project for CI** that [runs in GitHub Actions](/run-and-analyze/github-actions/) without AppraiseJS or an AI key.
+- **The requirement and its history** in **Project knowledge**, so you can see later why a test exists.
+
+## When to use something else
+
+| You want to…                                                 | Use                                                 |
+| ------------------------------------------------------------ | --------------------------------------------------- |
+| Check that one page opens, right now                         | [Paste its address](/getting-started/quick-start/)  |
+| Write exact steps yourself, or take several actions in a row | [The test editor](/getting-started/creating-tests/) |
+| Ask what is already tested                                   | [Chat](/getting-started/chat/)                      |
+
+Before you start, see [what a Journey can check](/journeys/what-you-can-check/). Then [run your first Journey](/getting-started/journey/).

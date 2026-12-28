@@ -8,7 +8,7 @@ const engine = process.argv[3] ?? "chromium";
 const browserType = { chromium, firefox, webkit }[engine];
 assert(browserType, "Expected chromium, firefox or webkit");
 const browser = await browserType.launch({ timeout: 30_000 });
-const start = "/getting-started/quick-start/";
+const start = "/getting-started/journey/";
 const reference = "/reference/step-references/assertion-steps/";
 
 // Check hit testing as well as visibility. A fixed header can obscure an
@@ -91,9 +91,9 @@ async function check(width, height, colorScheme) {
       width < 1152 ? "mobile-starlight-toc" : "starlight-toc",
     );
     if (width < 1152) await activate(toc.locator("summary"));
-    await activate(toc.locator('a[href="#paste-the-address"]'));
-    await page.waitForURL("**/#paste-the-address");
-    await reachable(page.locator("#paste-the-address"));
+    await activate(toc.locator('a[href="#ask-for-the-test"]'));
+    await page.waitForURL("**/#ask-for-the-test");
+    await reachable(page.locator('[id="ask-for-the-test"]'));
 
     await activate(search);
     await page.getByPlaceholder("Search", { exact: true }).fill("Assert text");

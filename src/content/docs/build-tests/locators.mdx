@@ -24,3 +24,15 @@ In **Locators → New locator**, enter a locator name and selector under **Final
 <AppScreen name="locators" />
 
 Before changing the selector, open each case under **Used by scenarios**. If a new page has a different heading, consider creating a separate locator. After saving, check the locator in the affected [test steps](/build-tests/template-steps/) and [run those cases](/run-and-analyze/test-runs/).
+
+## Choose a selector that lasts
+
+A selector should still find the element after a redesign. For a **Buy now** button:
+
+| Selector                           | What breaks it                      |
+| ---------------------------------- | ----------------------------------- |
+| `body > div:nth-child(2) > button` | Almost any layout change            |
+| `.btn-primary`                     | A second primary button on the page |
+| `[data-testid="buy-now"]`          | Only someone removing the attribute |
+
+If a test starts failing with **Page probably changed**, the locator is the first thing to check. [Read what each label means](/run-and-analyze/reports/#what-the-failure-labels-mean).
