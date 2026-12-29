@@ -11,11 +11,15 @@ You can do most of your testing work in AppraiseJS by typing. Ask for a test and
 
 <AppScreen name="chat-film" eager />
 
-To start, open **Chats → New chat** and check the project. A plain request needs a [connected AI provider](/getting-started/providers/). Provider replies in Chat are in preview.
+To start, open **Chats → New chat** and check the project. For agent help, [connect a provider](/getting-started/providers/). Provider replies are in preview. You can look up results, run saved tests and prepare a Playwright export locally without signing in.
+
+Type `/runs` and use the **Send** arrow or press **Enter**. **Shift+Enter** adds a line. Press **Escape** to hide command suggestions without losing your message. To look up the latest report directly, send `/report` on its own.
+
+To return to an older discussion, open **Search chats and Journeys**. Search a title, saved message or brief. Results show titles from the selected project. Choose **Chats** or **Journeys** to narrow the list.
 
 ## What it looks like
 
-This is one conversation, from a request to a finding. The replies are the ones AppraiseJS gives.
+Here’s one way through the bookstore example with **Ask at each step**. The wording of replies can vary.
 
 | You type                                                                               | What happens                                                                           |
 | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -23,7 +27,7 @@ This is one conversation, from a request to a finding. The replies are the ones 
 | “Approve criteria”                                                                     | _Test approach revision 1 approved._ The assistant designs the test.                   |
 | “Approve scenarios”                                                                    | _1 scenario approved._ AppraiseJS prepares the test. Choose **Review run permission**. |
 | “Allow and run these tests”                                                            | _Run permission recorded._ The test runs, and asks before it places the order.         |
-| “Show recent failed runs”, then “Why did it fail?” in a new chat                       | The approved expectation, what the browser observed and what to check next.            |
+| “Why did it fail?” in the Journey                       | The approved expectation, what the browser observed and what to check next.            |
 | “Rerun that check”                                                                     | The approved test, ready for you to allow again.                                       |
 
 ## What you can do
@@ -61,20 +65,17 @@ After a code change, ask “Which tests are affected by these changes?” Chat c
 
 ## What still needs a click
 
-Chat does the finding, explaining and preparing. A few steps stay with you, mostly because they reach your site or can’t be undone:
+When the matching card is on screen, you can type `Start journey` or `Review run permission`. Read the target and scope before typing `Allow and run these tests`. A [rerun](/chat/failures-and-reruns/) has its own review and permission.
 
-| Step                                 | Why it isn’t a message                                                                                        |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| **Start journey**                    | You confirm the brief first. Pressing Enter in the brief also works.                                          |
-| **Review run permission**            | You see the site and the tests before you type the permission.                                                |
-| **Allow once**                       | It sends one real change, such as an order. [Autonomy](/getting-started/autonomy/) decides whether tests ask. |
-| **Rerun this approved check**        | A rerun reaches the site again, so it needs fresh permission.                                                 |
-| **Approve report and close journey** | Closing makes the report final.                                                                               |
-| **Save** in an editor                | Chat can open or prefill a form for a test, a suite or a locator. You save it.                                |
-| Deleting or archiving a test         | Chat finds the tests. You confirm on the card.                                                                |
-| Exporting tests                      | Chat can’t export. Use [Integrations → Export & CI](/run-and-analyze/github-actions/).                        |
+| Step | What to check |
+| --- | --- |
+| **Allow once** | The exact change a Journey is about to send, unless you chose [Full autonomy](/getting-started/autonomy/). |
+| **Approve report and close journey** | The evidence and outstanding risks before the report becomes final. |
+| **Save** in an editor | The fields Chat filled in for you. |
+| Deleting or archiving a test | The record on the confirmation card. |
+| **Download tests** | The project and exclusions after you type `Export my tests`. |
 
-The assistant can’t do any of these for you either. Its replies never approve, run or delete anything.
+Your own [saved-test requests](/chat/commands/#run-or-export-saved-tests) can start a read-only run immediately. An assistant’s suggestion alone never starts one.
 
 <span id="chatgpt"></span>
 <span id="claude-code"></span>
@@ -86,7 +87,7 @@ The assistant can’t do any of these for you either. Its replies never approve,
 
 A message to the assistant goes to your provider, with recent messages from the same chat and a limited summary of what Chat looked up. Keep passwords and private test data out of messages. [What the provider receives](/getting-started/providers/#what-the-provider-receives) has the details.
 
-AppraiseJS answers [exact messages](/chat/commands/) such as “Why did it fail?” and `/runs` itself, from your saved results. Those send nothing to the provider.
+AppraiseJS answers [local requests](/chat/commands/) such as “Why did it fail?” and `/runs` itself, from your saved results. Those send nothing to the provider.
 
 <span id="count-saved-scenarios"></span>
 <span id="look-up-results"></span>

@@ -17,4 +17,4 @@ AppraiseJS checks prerequisites before running the recorded command. A run can h
 
 Compatible Journey scenarios can share a TestRun while retaining separate browser contexts and case results. Matching uses the frozen selection tags even if the report order changes. A failure outside the scenarios can leave verdicts unknown despite passing steps.
 
-Independent runs provide diagnostic evidence. Journey execution also requires its cycle binding and evidence review. For execution limits see the [runtime contract](https://github.com/jamil2018/appraisejs-core/blob/appraise-1.0/docs/test-run-runtime.md).
+Independent runs provide diagnostic evidence. Journey execution also requires its cycle binding and evidence review. For execution limits see the [runtime contract](https://github.com/jamil2018/appraisejs-core/blob/77db0a51328fc9a533bd16f842fad36c90cd0f46/docs/test-run-runtime.md).

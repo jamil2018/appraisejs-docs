@@ -5,7 +5,7 @@ description: "Use / to open the selected environment’s home page. Check the ac
 
 Use / to open the selected environment’s home page. Check the active tab after a popup opens.
 
-[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/4d5680329ac8c1e22194f42704d8e08b021af7cc/packages/cucumber-runtime/src/step-definitions)
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/77db0a51328fc9a533bd16f842fad36c90cd0f46/packages/cucumber-runtime/src/step-definitions)
 
 ## Navigation
 

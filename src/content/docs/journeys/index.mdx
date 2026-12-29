@@ -6,7 +6,7 @@ prev: false
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Describe what a visitor should be able to do, and a **Journey** turns it into browser tests. An AI assistant explores your site, proposes what to check and prepares the tests. You approve each stage, and AppraiseJS runs the tests in a real browser.
+Describe what a visitor should be able to do, and a **Journey** turns it into browser tests. An AI assistant proposes what to check based on browser exploration. By default, you approve the criteria, scenarios and first run, and AppraiseJS runs the tests in a real browser.
 
 <AppScreen name="journey-film" />
 
@@ -14,7 +14,7 @@ Journeys are in preview. You need a [connected AI provider](/getting-started/pro
 
 ## From brief to report
 
-1. **Write a brief.** Name the goal and the pages, such as “Buy a book as a signed-out visitor. Check /new-arrivals and /books/the-long-tide.”
+1. **Write a brief.** Name the goal and the pages, such as “As a signed-out visitor, add The Long Tide to the cart. Check http://127.0.0.1:4174/books/the-long-tide for ‘The Long Tide is in your cart’ after the click.”
 
 2. **Approve the criteria.** The assistant explores the pages and proposes criteria. Each one names a page, an action and the text that should appear.
 
@@ -37,16 +37,18 @@ You can hand over some of the approvals with [Autonomy](/getting-started/autonom
 
 ## Work by typing
 
-A Journey is a conversation. Start it with one message in [Chat](/chat/run-a-journey/), then type `Approve criteria`, `Approve scenarios` and `Allow and run these tests` as each review is ready. You can ask the assistant about a proposal at any point without approving anything.
+AppraiseJS compiles the approved steps into a test using fixed rules. The same prepared inputs give the runner the same instructions. The page itself can still change.
 
-If you’d rather fill in the brief yourself, open **Chats → New journey**:
+A Journey is a conversation. Start it with one message in [Chat](/chat/run-a-journey/), then type `Start journey`, `Approve criteria`, `Approve scenarios`, `Review run permission` and `Allow and run these tests` as each review is ready. You can ask the assistant about a proposal at any point without approving anything.
+
+To write the brief yourself, open **Chats → New journey**. Check the project, environment and model. **Start journey** saves the Journey and allows exploration. Leaving before you start can discard the brief. If you’ve already typed a brief or attached a file, the provider setup link opens a new tab. Return to the original tab to continue.
 
 <AppScreen name="journey" />
 
 ## What you keep
 
 - **Tests you can run again**, saved in your project with the scenario you approved.
-- **A Playwright project for CI** that [runs in GitHub Actions](/run-and-analyze/github-actions/) without AppraiseJS or an AI key.
+- **An optional Playwright export** for eligible tests that [runs in GitHub Actions](/run-and-analyze/github-actions/) without AppraiseJS or an AI key.
 - **The requirement and its history** in **Project knowledge**, so you can see later why a test exists.
 
 ## When to use something else

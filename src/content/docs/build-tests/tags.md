@@ -9,6 +9,8 @@ Use a tag when a run should cut across modules. For example, a smoke run might i
 
 Open the [local tag form](http://127.0.0.1:3000/tags/create) with your project selected. Enter `Smoke` as the name and `@smoke` as the expression. Choose **Save**. An expression is one word that starts with `@`, with no spaces.
 
+AppraiseJS trims spaces around the name and expression before checking for duplicates. If a save is interrupted, check the tag list before retrying.
+
 Or type it in Chat:
 
 ```text

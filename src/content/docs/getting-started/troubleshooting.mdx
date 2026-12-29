@@ -9,11 +9,15 @@ Start with the last step that worked. If AppraiseJS refuses a web address, check
 
 ## AppraiseJS won’t open
 
-Read the server terminal for the actual port and first error. A fresh checkout needs [database preparation](/getting-started/installation/#prepare-the-database). If startup refuses an existing database, keep the file and its backup. Check the [storage upgrade guide](https://github.com/jamil2018/appraisejs-core/blob/appraise-1.0/docs/quality-journey-compatibility.md) before migrating.
+Read the server terminal for the actual port and first error. A fresh checkout needs [database preparation](/getting-started/installation/#prepare-the-database). If startup refuses an old database, stop. Keep it with the original app and [install 1.0 separately](/getting-started/installation/). Check the shell and the new checkout’s `.env` before retrying.
 
 ## I see a provider prompt
 
-Choose **Workspace** in the left rail. Your tests, runs and reports are there. To plan tests or ask questions in your own words, [connect a provider](/getting-started/providers/).
+Choose **Workspace** in the left rail. Your tests, runs and reports are there. You can also [look up recent results](/chat/commands/#look-up-tests-and-results) in Chat with `/runs` or `/report` without signing in. To plan tests or ask questions in your own words, [connect a provider](/getting-started/providers/).
+
+## Project registration reports a read-only database
+
+If the database is read-only, check that the new database file and its containing folder are writable. Retry in the same dialog.
 
 ## The first test isn’t created
 

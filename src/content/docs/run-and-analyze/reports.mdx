@@ -13,6 +13,8 @@ Open **Reports** under the module or **All project reports** on the dashboard. M
 
 <AppScreen name="review" />
 
+The list starts with the newest 50 reports. **Older reports** and **Newest reports** change pages. Search checks report and run names across pages.
+
 ## Read the counts
 
 Compare **Total Tests**, **Passed**, **Failed** and **Untested** with your selection. Expand **Run evidence and diagnostics**. If AppraiseJS reports missing or mismatched evidence, check the run diagnostics before trusting the totals.
@@ -30,7 +32,7 @@ Each failed test in a report has a label, what happened, the reason for the labe
 | **Likely flaky**          | The same step failed, passed and failed again without a change to the test.                                                   | Run it again. An app that was fixed and then broke again looks the same, so rule that out. |
 | **Environment problem**   | The site couldn’t be reached, sign-in details or test data were missing, or the runner stopped.                               | Fix the cause, then run the test again.                                                    |
 | **Permission needed**     | The test asked to change something and didn’t get permission.                                                                 | Run it again and allow the change if you want it made.                                     |
-| **Cause unclear**         | The results don’t point to one cause.                                                                                         | Open the failed step and compare its screenshot and error with the page.                   |
+| **Cause unclear**         | The results don’t point to one cause.                                                                                         | Open the failed step and compare the error with the page and any available screenshot.                   |
 
 A test that has never passed is usually **Cause unclear**, because there is no earlier pass to compare it with. AppraiseJS compares up to 10 earlier runs with the same steps, elements, browser and environment.
 
@@ -44,13 +46,19 @@ Filter by test case title and open **View Logs**. Find the first failing step. I
 
 <AppScreen name="mismatch" />
 
-Use **Download recorded run artifacts** when available. Review logs and screenshots for sensitive information before sharing them. Keep the original report and [run the corrected case separately](/run-and-analyze/test-runs/).
+On a small screen, scroll inside the log panel to read long errors. Choose **Expand** on a captured screenshot, then **Close** to return. If only setup or cleanup failed, check the run logs for that hook.
+
+When a failed case has a trace, **View Trace** opens Playwright Trace Viewer. **Running** here means the viewer is open, even after you reload. Close it before reopening that trace.
+
+Use **Download recorded run artifacts** when available. Browser-verified Journey designs use signed-out Chromium and don’t supply screenshots or traces. Review logs and screenshots for sensitive information before sharing them. Keep the original report and [run the corrected case separately](/run-and-analyze/test-runs/).
 
 ## Compare two reports
 
 To see what changed between two runs, open **Reports** and expand **Compare reports**. Choose a **Baseline report** and a **Candidate report**, then **Compare**. You see the outcome of each test side by side.
 
-The lists offer the reports on the current page. For the final report of a Journey, see [Journey Reports](/journeys/reports/).
+A case renamed during a run stays linked to the original selection. The report describes what ran.
+
+The lists offer the reports on the current page. Check the steps, browser, target and revision before treating a difference as a regression. For the final report of a Journey, see [Journey Reports](/journeys/reports/).
 
 ## Take an approved check to CI
 
@@ -58,7 +66,15 @@ A local pass answers a question about one run. Before sharing the check with you
 
 ### Inspect the prepared source
 
-For a compatible [Journey](/getting-started/journey/#check-the-prepared-test), review **Native runner compatibility** during preparation. When available, select a credential-free loopback environment and choose **Playwright** or **Selenium** under **Export framework**. Choose **Preview prepared source** and compare the navigation, target and assertion with the approved steps. **Download prepared source** saves that source. Some operations require the legacy runner.
+In **Test preparation** or the Journey’s results, choose **Inspect prepared actions** for a directly approved scenario. Select an active HTTP or HTTPS environment without credentials, a query or a fragment. Check the destination even if it’s a remote site.
+
+Under **Export framework**, choose **Playwright** or **Selenium**. Choose **Preview prepared source** and compare the navigation, target and assertion with the approved steps. **Download prepared source** saves one file without a workflow. Some steps can’t be translated. For instance, Selenium may be unable to find the same element.
+
+### Write a single file to a checkout
+
+For a [registered local checkout](/guides/share-tests-with-git/#connect-a-repository), **Export to project** offers 20 destinations per framework in `appraise-tests/`. Use a supported local filesystem on Linux or macOS. On Windows, use the browser download instead.
+
+Choose **Preview project changes**. Check the path and diff before **Create file** or **Confirm replacement**. Replacement discards local edits to that file. A preview expires after ten minutes. Check the destination yourself if the receipt says **Unverified**. This action neither runs the test nor commits the file.
 
 ### Export the project
 

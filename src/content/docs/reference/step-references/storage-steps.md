@@ -5,7 +5,7 @@ description: "Capture a value before a later step needs it. Use disposable data 
 
 Capture a value before a later step needs it. Use disposable data for cookies, storage and downloads.
 
-[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/4d5680329ac8c1e22194f42704d8e08b021af7cc/packages/cucumber-runtime/src/step-definitions)
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/77db0a51328fc9a533bd16f842fad36c90cd0f46/packages/cucumber-runtime/src/step-definitions)
 
 ## Browser state
 

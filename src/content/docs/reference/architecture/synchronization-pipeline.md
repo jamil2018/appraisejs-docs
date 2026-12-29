@@ -15,4 +15,4 @@ The runner works from a frozen selection. After changing a record, create anothe
 
 ## Exported files
 
-An export is a separate distribution of the selected behavior. Editing generated files cannot update the saved case or an earlier run. Make the correction in AppraiseJS, verify it in a new run, then produce a fresh export. See the [core export contract](https://github.com/jamil2018/appraisejs-core/blob/appraise-1.0/docs/repository-export-runtime.md).
+An export is a separate distribution of the selected behavior. Editing generated files cannot update the saved case or an earlier run. Make the correction in AppraiseJS, verify it in a new run, then produce a fresh export. See the [core export contract](https://github.com/jamil2018/appraisejs-core/blob/77db0a51328fc9a533bd16f842fad36c90cd0f46/docs/repository-export-runtime.md).

@@ -11,7 +11,7 @@ An environment gives a project a base URL. When a test opens `/`, the browser vi
 2. Choose **New environment**. Give it a recognizable name such as `Local` and enter the site’s full base URL, including the protocol and port.
 3. Choose **Save**. Open the address from the list and check that you reached the expected site.
 
-For the [sample bookstore](/getting-started/quick-start/), use `http://127.0.0.1:4173`. If registration already created **Local**, [check its address](/run-and-analyze/settings/) before adding another entry.
+For the [one-page sample](/getting-started/quick-start/), use `http://127.0.0.1:4173`. For the [Journey shop](/getting-started/journey/#start-the-sample-shop) with a cart, use `http://127.0.0.1:4174`. If registration already created **Local**, [check its address](/run-and-analyze/settings/) before adding another entry.
 
 ### From Chat
 
@@ -29,7 +29,7 @@ Choose the environment in [Create run](/run-and-analyze/test-runs/). A path that
 
 | Step opens                      | Run on `Local`                  | Run on `Staging`                   |
 | ------------------------------- | ------------------------------- | ---------------------------------- |
-| `/cart`                         | `http://127.0.0.1:4173/cart`    | `https://staging.example.com/cart` |
+| `/cart`                         | `http://127.0.0.1:4174/cart`    | `https://staging.example.com/cart` |
 | `https://shop.example.com/cart` | `https://shop.example.com/cart` | `https://shop.example.com/cart`    |
 
 Use paths in your steps so that one test works everywhere. Check for full addresses before you point a test at a new site, because it may still act on the old one.

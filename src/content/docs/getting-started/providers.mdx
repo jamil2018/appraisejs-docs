@@ -3,15 +3,15 @@ title: "Connect an AI provider"
 description: "Sign in to ChatGPT, Claude Code or Grok Build so AppraiseJS can plan Journeys and answer questions in Chat."
 ---
 
-Your AI provider does the planning in AppraiseJS: it explores your site and proposes tests in a [Journey](/journeys/), and answers questions in [Chat](/getting-started/chat/). You use your own provider account.
+Your AI provider does the planning in AppraiseJS: it explores your site and proposes tests in a [Journey](/journeys/), and answers questions in [Chat](/getting-started/chat/). You connect directly with your own eligible account or subscription. Provider workflows are in preview. Live verification is still pending.
 
 AppraiseJS runs the tests itself, so running saved tests, reading reports and CI don’t use your provider account.
 
 ## Choose a provider
 
-AppraiseJS needs a project before it opens this screen, so [register your app](/getting-started/onboarding/) or [the sample shop](/getting-started/journey/#add-the-shop-to-appraisejs) first.
+On an empty **Projects** page, choose **Connect a provider**. If you already have a project, open **Integrations → AI providers**.
 
-Open **Integrations → AI providers**. Select a provider, complete its sign-in and return to check the model list. If a window closes early, choose **Cancel sign-in** before trying again.
+Select a provider, complete its sign-in and check the model list. Choose **Return to Projects** to [register your app](/getting-started/onboarding/) if you haven’t already. If a window closes early, choose **Cancel sign-in** before trying again.
 
 | Provider        | macOS | Windows | Linux |
 | --------------- | ----- | ------- | ----- |
@@ -49,7 +49,7 @@ $env:APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED='true'; npm run start
 
 ## Grok Build
 
-AppraiseJS downloads the Grok Build command line when you open **AI providers**. The first download can be large. If you see **Preparing**, wait for the provider window. You only need to choose Connect once.
+On macOS and Windows, AppraiseJS starts preparing the Grok Build command line in the background when you open **AI providers**. The first download can be large. If you see **Preparing**, wait for the provider window. You only need to choose Connect once.
 
 ## Provider tools on Windows
 
@@ -59,9 +59,9 @@ The tools matter more on Windows. macOS also blocks both programs from reading y
 
 ## What the provider receives
 
-Your provider can receive your recent messages and relevant project information. Keep passwords and private test data out of Chat, briefs and saved tests.
+Your provider can receive recent eligible messages, project summaries and the material you share. Journey exploration can share page paths and visible control labels. Check the site and disclosure before allowing exploration. Keep passwords and private test data out of Chat, briefs and saved tests.
 
-Commands such as `/runs`, sent on their own, are answered on your computer and send nothing to the provider.
+Commands such as `/runs`, sent on their own, are answered on your computer and send nothing to the provider. With **Ask agent**, adding a question can send the question and a summary of the result.
 
 ## If no models appear
 

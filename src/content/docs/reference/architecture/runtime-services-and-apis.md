@@ -19,4 +19,4 @@ Keep the server on loopback. These are internal application routes and require t
 
 ## Missing artifacts
 
-An interrupted stream can leave the UI behind the saved state. Reopen the run and compare its status with the report. Verified Journey designs use anonymous Chromium and do not supply traces or screenshots. Check the [runtime evidence rules](https://github.com/jamil2018/appraisejs-core/blob/appraise-1.0/docs/test-run-runtime.md) before assuming an artifact is missing.
+An interrupted stream can leave the UI behind the saved state. Reopen the run and compare its status with the report. Verified Journey designs use anonymous Chromium and do not supply traces or screenshots. Check the [runtime evidence rules](https://github.com/jamil2018/appraisejs-core/blob/77db0a51328fc9a533bd16f842fad36c90cd0f46/docs/test-run-runtime.md) before assuming an artifact is missing.

@@ -23,12 +23,12 @@ New to AppraiseJS? [Run your first Journey](/getting-started/journey/) shows muc
 node -e "require('node:http').createServer((req,res)=>res.end('<h1>New arrivals</h1>')).listen(4173,'127.0.0.1')"
 ```
 
-Open [the bookstore](http://127.0.0.1:4173/). You should see **New arrivals**. Keep the command running while you work.
+Open [the bookstore](http://127.0.0.1:4173/). You should see **New arrivals**. Keep the command running while you work. The [Journey shop](/getting-started/journey/#start-the-sample-shop) is a separate project on port **4174**.
 
 <span id="register-the-site"></span>
 ## Paste the address
 
-Open [AppraiseJS](http://127.0.0.1:3000/). While it has no projects, the **Projects** page asks for a **Web address**. Enter `http://127.0.0.1:4173`, or the address of your own page, and choose **Create and run test**.
+Open [AppraiseJS](http://127.0.0.1:3000/). While it has no projects, expand **Or test one page without AI** on the **Projects** page. Find **Web address**. Enter `http://127.0.0.1:4173`, or the address of your own page, and choose **Create and run test**.
 
 <AppScreen name="first-address" eager />
 
@@ -38,7 +38,7 @@ AppraiseJS then does the following:
 2. It registers the site as a project. The project is named after the address, and you can rename it in **Settings → Manage projects**.
 3. It saves the test in a suite called **First tests** and runs it in Chromium.
 
-If you already registered the project and it has no tests or Journeys, open its **Dashboard**. The same form is there once the project has an [environment](/build-tests/environments/).
+If another project is already open, use the plus beside the project selector to [register this site](/getting-started/onboarding/). For a registered project with no tests or Journeys, open its **Dashboard**. The same form is there once the project has an [environment](/build-tests/environments/).
 
 ## Check the result
 
@@ -46,7 +46,16 @@ Look for **Run passed**. The two steps below it open the page and check its head
 
 <AppScreen name="first-passed" />
 
-Once the test has passed, you can choose what to do next:
+Choose **View Report** to see the saved result.
+
+To find it again, open **Chats → New chat** in the same project. Type `/runs` and choose the **Send** arrow or press **Enter**. The provider prompt applies to AI replies. This lookup runs locally.
+
+- Follow the **Test run** link in the reply, then choose **View Report**.
+- For a shortcut to the latest saved report, send `/report` and choose **Open latest report**.
+
+To repeat the heading check, leave the sample running and send `Run the First tests suite on Local`. This check starts immediately.
+
+The pass screen also offers these options:
 
 - **Connect an AI provider** opens [provider setup](/getting-started/providers/).
 - **Start a Quality Journey** lets an assistant plan more tests from a short brief. It needs a connected provider. Read [what a Journey changes](#before-you-start-a-journey) first.
@@ -54,7 +63,7 @@ Once the test has passed, you can choose what to do next:
 
 ## What this test covers
 
-The test shows that the page opens and still has that heading. It doesn’t check links, forms or anything else the page does. To check what the page _does_, ask for a test [in Chat](/chat/run-a-journey/).
+The test shows that the page opens and still has the chosen heading or title. It doesn’t check links, forms or anything else the page does. To check what the page _does_, ask for a test [in Chat](/chat/run-a-journey/).
 
 ## If the address is refused
 
@@ -76,11 +85,11 @@ AppraiseJS drops everything after `?` or `#` in the address, so a page that depe
 Two things change once the project has a Journey:
 
 - **Existing tests lock.** You can add tests, but you can’t save changes to the ones you already have, including this one. Make your edits first.
-- **An unfinished Journey blocks the [CI export](/run-and-analyze/github-actions/#if-the-export-is-blocked).** Your existing tests can be exported again when the Journey’s tests are approved and prepared.
+- **A Journey missing approved, prepared scenarios blocks the [CI export](/run-and-analyze/github-actions/#if-the-export-is-blocked).** Your existing tests can be exported again when the Journey’s tests are approved and prepared.
 
 ## Next steps
 
 - [Run a Journey from Chat](/chat/run-a-journey/) to have your agent test what the page does.
 - [Write a test yourself](/getting-started/creating-tests/) to choose every step.
-- [Run this test in GitHub Actions](/run-and-analyze/github-actions/) on every push.
+- [Export the Playwright project](/run-and-analyze/github-actions/) to run against a site your runner can reach.
 - [Read a report](/getting-started/viewing-reports/) to see what a failure looks like.

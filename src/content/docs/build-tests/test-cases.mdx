@@ -19,7 +19,7 @@ Check one outcome per test, so a failure is easy to explain.
 
 To have your agent write the test, [describe it in Chat](/chat/run-a-journey/). You review the requirement and the steps before anything runs.
 
-To build a test from scratch, open the manual editor and choose **Save** when the steps are ready. [Write a test yourself](/getting-started/creating-tests/) covers each step. To set unfinished work aside, open a [test suite](/build-tests/test-suites/) and choose **New scenario → Save draft**. Drafts stay out of runs.
+To build a test from scratch, open the manual editor and choose **Save** when the steps are ready. [Write a test yourself](/getting-started/creating-tests/) covers each step. For guided authoring, choose **New guided draft** in **Test scenarios**. Publish it to a [suite](/build-tests/test-suites/) before running it.
 
 Open an existing case under **Test scenarios** to review or edit its steps. Once the project has its first Journey, [existing tests are locked](/getting-started/troubleshooting/#an-edit-to-a-saved-test-is-refused).
 
@@ -31,7 +31,9 @@ Create a [tag](/build-tests/tags/) such as `@smoke` and attach it under **Filter
 
 ## Edit the flow
 
-Use **Graph** to follow connections or **Linear** to inspect order. Use the plus control to add a [published step](/build-tests/template-steps/). Select a [locator](/build-tests/locators/) for an element check, fill the remaining inputs and choose **Save step**. Choose **Save draft** for a draft or **Save** for an existing case.
+Use **Graph** to follow connections or **Linear** to inspect order. Use the plus control to add a [published step](/build-tests/template-steps/). Select a [locator](/build-tests/locators/) for an element check, fill the remaining inputs and choose **Save step**. In a text field, **Enter** adds a line break. The step description shows it as `↵`. **Escape** closes a picker first, then cancels unsaved step edits.
+
+Choose **Enter immersive flow editing** for more room. Close any open step dialog, then press **Escape** to return to the form. Choose **Save** for an existing case.
 
 <AppScreen name="case" />
 

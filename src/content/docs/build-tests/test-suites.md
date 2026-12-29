@@ -19,6 +19,8 @@ Chat answers: Created the test suite “Checkout smoke”.
 
 ## Attach a case
 
+Attach the case before you [start a Journey](/getting-started/quick-start/#before-you-start-a-journey). Once the project has a Journey, existing cases are locked.
+
 Edit an existing [test case](/build-tests/test-cases/). Under **Test Suites**, select the suite, continue to the flow and save. Check the scenario count in the suite list. A draft does not count as a runnable case.
 
 To add several at once from Chat, put each name in quotes:

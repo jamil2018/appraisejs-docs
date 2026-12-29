@@ -1,32 +1,29 @@
 ---
 const events = [
-  ["Chat", "“The title passed, but the receipt showed the wrong order.”"],
+  ["Run report", "The title passed, but the receipt showed the wrong order."],
   ["Journey review", "A reviewer approves the order number check."],
   [
-    "Later chat",
-    "“Is the title enough?”",
-    "No. Match the receipt to the new order number.",
+    "Changed code",
+    "The receipt template changed.",
+    "Which tests might it affect?",
   ],
-  [
-    "Next Journey",
-    "Guest checkout · Order #1086",
-    "Does the receipt show #1086?",
-  ],
+  ["Suggested retest", "Guest checkout", "Check the order number again."],
 ];
 ---
 
 <div class="insight" id="insight">
   <div>
-    <h2>Structured intelligence <em>from your work.</em></h2>
+    <h2>Project Intelligence <em>for the next change.</em></h2>
     <p>
-      Chat flags a failure. A reviewer decides what the test should check. <span
-        >See how an agent could use both insights in the next checkout Journey.</span
-      >
+      Find the agreed requirement in Project knowledge. With a registered Git
+      checkout, ask Chat <a href="/guides/decide-what-to-retest/"
+        >what to retest</a
+      > since each test last ran.
     </p>
   </div>
   <figure>
     <figcaption class="film-heading">
-      <span>Acme <span>checkout </span>· Illustrative agent recall</span><button
+      <span>Acme <span>checkout </span>· Retest example</span><button
         hidden
         type="button">Play</button
       >
@@ -51,7 +48,7 @@ const events = [
             <div data-source={source}>
               <span>
                 {note}
-                {i === 3 && <em>Proposed check</em>}
+                {i === 3 && <em>For review</em>}
                 {response && <span>{response}</span>}
               </span>
             </div>
@@ -112,7 +109,7 @@ const events = [
             font-size="17">✦</text
           >
           <text x="328" y="147" text-anchor="middle" fill="white" font-size="13"
-            >Agent</text
+            >Review</text
           >
         </g>
         <polyline
@@ -144,9 +141,9 @@ const events = [
         ><span>The receipt must show the order just placed.</span></span
       >
       <div class="memory">
-        <h3>Project Knowledge</h3>
+        <h3>Evidence to review</h3>
         <div>
-          <b>Chat <small>Observation</small></b>The receipt showed the wrong
+          <b>Run <small>Observation</small></b>The receipt showed the wrong
           order.
         </div>
         <div>

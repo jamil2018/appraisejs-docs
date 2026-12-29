@@ -22,7 +22,7 @@ Open a file to mark it as viewed. Select the number beside a changed line to wri
 
 If a change touches your [exported Playwright tests](/run-and-analyze/github-actions/), choose **By scenario**. It puts the approved steps next to the test code that changed, so you can see whether the code still checks what you agreed to.
 
-Notes stay in your browser. They aren’t posted to GitHub or sent to an AI provider.
+Draft feedback stays in this browser with the revision you reviewed. For a local change, **Open line note in Chat** lets you edit it and choose **Save note in Chat**. This saves a local note without posting to GitHub or asking a provider.
 
 ## Open a pull request
 
@@ -39,6 +39,28 @@ AppraiseJS reads GitHub through the GitHub CLI on your computer.
 4. In **Integrations → Changes**, enter the **Pull request number** and choose **Open pull request**.
 
 You see the changed files, the comments and the checks for the latest commit. Merge on GitHub, which also knows your required checks.
+
+## Push a branch and open a draft
+
+For this preview, the computer running AppraiseJS also needs Git push access to the same origin. Stop the development server and restart it with branch writes enabled. Leave this option off if you only want to read pull requests.
+
+```sh
+APPRAISE_GITHUB_CLI_ENABLED=1 APPRAISE_GITHUB_BRANCH_WRITE_ENABLED=1 npm run dev:web
+```
+
+1. Start on a clean feature branch with commits ahead of the base. Keep the local registration file `.appraisejs/project.json` in place and uncommitted.
+2. Open **Integrations → Changes → Review GitHub branch**. Check the repository, base and feature branch. Expand **Reviewed commits** and confirm **Push branch**.
+3. Once the local and GitHub commits match, confirm **Open pull request** separately. Here it creates a draft. If the outcome is uncertain, check the branch and open pull requests on GitHub before trying again.
+
+## Resolve a competing label locally
+
+**Conflict review** covers a single scenario title or locator name edited differently on both branches. The test behavior must be unchanged.
+
+1. [Connect the collaboration agent](/guides/share-tests-with-git/#connect-a-repository) to the base on `origin` and receive the shared tests. Check out the feature branch, fetch the latest base and reopen **Review GitHub branch**. Your commit must match the open pull request.
+2. Compare the labels, choose one and select **Review labels**. You can revise your choice before continuing.
+3. Choose **Review local resolution** and confirm the local branch. AppraiseJS creates a two-parent commit on a separate `appraise/land-resolution/…` branch. Your checkout stays on the feature branch. Review and test the new branch before publishing it yourself. The GitHub pull request stays open.
+
+Use the same branch write setting and a clean, dedicated checkout. Each reviewed revision can have up to 96 tracked files, all regular files of at most 128 KiB each. Apart from the local registration file, extra files, even ignored build output, can prevent review.
 
 ## Limits
 
