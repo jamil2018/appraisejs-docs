@@ -46,11 +46,17 @@ Filter by test case title and open **View Logs**. Find the first failing step. I
 
 <AppScreen name="mismatch" />
 
+On a small screen, scroll inside the log panel to read long errors. Choose **Expand** on a captured screenshot, then **Close** to return. If only setup or cleanup failed, check the run logs for that hook.
+
+When a failed case has a trace, **View Trace** opens Playwright Trace Viewer. **Running** here means the viewer is open, even after you reload. Close it before reopening that trace.
+
 Use **Download recorded run artifacts** when available. Browser-verified Journey designs use signed-out Chromium and don’t supply screenshots or traces. Review logs and screenshots for sensitive information before sharing them. Keep the original report and [run the corrected case separately](/run-and-analyze/test-runs/).
 
 ## Compare two reports
 
 To see what changed between two runs, open **Reports** and expand **Compare reports**. Choose a **Baseline report** and a **Candidate report**, then **Compare**. You see the outcome of each test side by side.
+
+A case renamed during a run stays linked to the original selection. The report describes what ran.
 
 The lists offer the reports on the current page. Check the steps, browser, target and revision before treating a difference as a regression. For the final report of a Journey, see [Journey Reports](/journeys/reports/).
 

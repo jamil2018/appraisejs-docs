@@ -41,4 +41,4 @@ Read this page before you rely on AppraiseJS for a team or a release.
 ## Teams
 
 - People share tests [through Git](/guides/share-tests-with-git/), each with their own copy of AppraiseJS. There is no shared server. Git records an author. A local approval doesn’t identify the person who accepted it.
-- Pull request review [reads GitHub](/guides/review-code-changes/#limits) and keeps your notes in your browser.
+- Pull request review keeps draft notes in your browser. With [branch writes enabled](/guides/review-code-changes/#push-a-branch-and-open-a-draft), you can push and open a draft in separate steps. Resolving a competing label creates a local branch. Merge on GitHub.

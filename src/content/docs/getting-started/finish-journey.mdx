@@ -106,6 +106,8 @@ You can ask for a rerun in three places:
 - **In Chat**, [send `Rerun that check`](/chat/failures-and-reruns/) and review the request.
 - **In the Journey’s draft report**, open **Run details and reruns → Propose a rerun**. Select the scenarios, give a reason and review the proposal. After approval, choose **Start approved rerun**, grant permission for that scope and start it. For a browser-verified design waiting in **Activity**, choose **Allow discovery and run retry** to repeat the selected actions before execution.
 
+For a test that picks a value from a changing list, discovery can still look for the original example. If it’s gone, inspect the last checkpoint and choose **Cancel run** if offered. Check whether the previous action took effect before trying again. Review the current examples before approving a new attempt.
+
 A queued retry supplies no result. The [Journey Report](/journeys/reports/) keeps the original failure and counts only the checks the retry ran.
 
 ## Reuse a Journey setup

@@ -27,7 +27,7 @@ The provider can look up tests, runs, reports and Journeys in this project. It c
 | Type                                               | You get                                            |
 | -------------------------------------------------- | -------------------------------------------------- |
 | `/scenarios`                                       | How many tests are saved                           |
-| `/runs` or `Show run stats for the last 7 days`    | Runs in the past seven days, counted by result     |
+| `/runs` or `Show run stats for the last 7 days`    | Seven-day totals and links to available runs      |
 | `/report`                                          | The latest saved report, its result and a link     |
 | `Show recent reports`                              | The latest reports                                 |
 | `Compare reports ID and ID`                        | How many tests changed outcome between two reports |
@@ -35,7 +35,9 @@ The provider can look up tests, runs, reports and Journeys in this project. It c
 | `Find test cases named checkout`                   | Matching tests, suites, runs or reports            |
 | `What happened to run ID?`                         | The run’s status and result                        |
 
-A bare slash command works without a provider. Choose **Ask agent** and add a question to send the question and a short summary to your provider, for example `/runs explain the failure rate`.
+A bare slash command works without a provider. From a linked run, choose **View Report**. To go straight to the most recent saved report, use `/report` and **Open latest report**.
+
+Choose **Ask agent** and add a question to send the question and a short summary to your provider, for example `/runs explain the failure rate`.
 
 This is `/scenarios` in a project with one test:
 

@@ -8,10 +8,11 @@ import { Aside } from "@astrojs/starlight/components";
 AppraiseJS runs on your own computer and opens in your browser. Setup takes three steps in a terminal.
 
 <Aside type="note" title="AppraiseJS 1.0 isn’t released yet">
-  These steps use core revision [`f83734b`](https://github.com/jamil2018/appraisejs-core/tree/f83734bce43995b33713001715620cc1e08251cb).
-  The npm default is older. Wait for 1.0 on npm before using
-  `npx create-appraisejs@1.0.0`. Earlier recordings, including the Chat
-  walkthrough at `4d56803`, show the controls at the time of capture.
+  These steps use core revision [`77db0a5`](https://github.com/jamil2018/appraisejs-core/tree/77db0a51328fc9a533bd16f842fad36c90cd0f46).
+  The app, CLI and scaffolder in this checkout are version 1.0.0. That
+  version hasn’t been published to npm. Use the source instructions below.
+  Earlier recordings, including the Chat walkthrough at `4d56803`, show
+  the controls at the time of capture.
 </Aside>
 
 <Aside type="caution" title="Start in a new folder with a new database">
@@ -37,7 +38,7 @@ Start in a folder that doesn’t already contain `appraisejs-core`. Clear any in
 ```sh
 git clone --branch appraise-1.0 --single-branch https://github.com/jamil2018/appraisejs-core.git
 cd appraisejs-core
-git switch --detach f83734bce43995b33713001715620cc1e08251cb
+git switch --detach 77db0a51328fc9a533bd16f842fad36c90cd0f46
 npm ci
 npm --prefix packages/appraisejs ci
 npm --prefix packages/create-appraisejs ci

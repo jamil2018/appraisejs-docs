@@ -13,7 +13,9 @@ Use **Dashboard → All project runs** for the entire project, or expand a modul
 
 ## Select the scope
 
-Choose **Create run**. **By Tags** finds cases across suites. **By Test Suites** lets you expand a suite and check individual cases. Review the count before saving the selection.
+Choose **Create run**. **By Tags** finds cases across suites. With **By Test Suites**, choose **Select test suite(s)**, expand a suite and check individual cases. Review the count before saving the selection.
+
+If you’ve named the run and **Start** is disabled with **At least one test suite is required**, open the picker and save a selection. Switching modes alone on a blank form doesn’t show the warning.
 
 <AppScreen name="suite" />
 
@@ -21,13 +23,15 @@ Choose **Create run**. **By Tags** finds cases across suites. **By Test Suites**
 
 Enter a unique name, choose the environment and browser, and set the worker count. Start with one worker when debugging so cases run serially. Increase it only when tests can use independent data.
 
-Confirm the target and selection before choosing **Start**. Open **Run cockpit** to compare reported steps with the expected sequence. A pending or skipped step leaves its behavior unverified.
+Confirm the target and selection before choosing **Start**. If a step is unavailable, the message identifies its scenario and step number before the run starts. Correct that step or select only the other scenarios under **By Test Suites**.
+
+Open **Run cockpit** to compare reported steps with the expected sequence. A pending or skipped step leaves its behavior unverified.
 
 ## Inspect the logs
 
-Choose **View technical logs**. Use **Search run logs** to filter loaded messages. In a long log, **Earlier** and **Later** change the loaded range. Choose **Latest** to follow new lines. Close and reopen the panel to reconnect an interrupted stream.
+Choose **View technical logs**. Use **Search run logs** to filter loaded messages. In a long log, **Earlier** and **Later** change the loaded range. Choose **Latest** to follow new lines. The lines already loaded stay visible during a reconnect. If the stream stays disconnected, close and reopen the panel.
 
-Once execution finishes, choose **View Report** to [review the evidence](/run-and-analyze/reports/). Changes to a saved case require another run.
+In the run list, look for the status in the **Status** column or under the run name on a narrow screen. Once execution finishes, choose **View Report** to [review the evidence](/run-and-analyze/reports/). Changes to a saved case require another run.
 
 ## Follow up in Chat
 
@@ -35,7 +39,7 @@ You can also [run saved tests from Chat](/chat/commands/#run-or-export-saved-tes
 
 | Type                                               | You get                                          |
 | -------------------------------------------------- | ------------------------------------------------ |
-| `/runs`                                            | Runs in the past seven days, counted by result   |
+| `/runs`                                            | Seven-day totals and links to available runs     |
 | `Show recent failed runs`, then `Why did it fail?` | The expectation, what happened and the next step |
 | `Which tests are affected by these changes?`       | Tests to run again after recent commits          |
 

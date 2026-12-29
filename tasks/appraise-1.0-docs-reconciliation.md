@@ -1,5 +1,37 @@
 # AppraiseJS 1.0 documentation review
 
+## Update after the UX, QA and sidebar changes
+
+The active install source is [core `77db0a51328fc9a533bd16f842fad36c90cd0f46`](https://github.com/jamil2018/appraisejs-core/tree/77db0a51328fc9a533bd16f842fad36c90cd0f46), including [#416](https://github.com/jamil2018/appraisejs-core/pull/416), [#417](https://github.com/jamil2018/appraisejs-core/pull/417), [#419](https://github.com/jamil2018/appraisejs-core/pull/419) and [#418](https://github.com/jamil2018/appraisejs-core/pull/418). This pass starts at [website `23cab13`](https://github.com/jamil2018/appraisejs-docs/commit/23cab13ba47ecf22d8d57f87dc672c711c65630f). Earlier checks and media credits below retain the revisions they actually covered.
+
+| Earlier guidance | Reader-visible change | Website area and core evidence |
+| --- | --- | --- |
+| The install page mentioned an unpublished npm invocation. | Use the development branch and detach at the pinned revision. The app, CLI and scaffolder identify as 1.0.0 in source. Keep the original installation separate. | Install, Overview and Reference. Core package manifests and `docs/product/installation.md`. |
+| Chat examples stopped at the seven-day totals. | Send the command with the arrow or Enter. Use the named run and **View Report**, or open the most recent report via `/report`. Explain local commands, Escape and project history search. | Quick start, Chat and Commands. Core `conversation-composer.tsx`, `project-run-stats.ts` and `workspace-history-search.tsx`. |
+| A relative first path could leave exploration on the wrong page. The review and retry examples assumed the visible state was current. | Give a full first URL. Start to save the brief. Load newer scenarios before approving, distinguish blocking comments and watch the rerun through to its report. Selective discovery can still depend on the original example. | Journey, Finish Journey and Chat reruns. Core `quality-journey-create-form.tsx`, `scenario-portfolio-review.tsx`, `chat-historical-rerun-card.tsx` and `docs/product/viewing-reports.md`. |
+| The manual editor and guided flow were easy to confuse. Run guidance missed selection errors, narrow layouts and recovery. | Name the dashboard shortcut and guided entry separately. Explain multiline steps, template blocks, suite selection before Start, status placement, log reconnection, screenshots and trace availability. | Build tests, Test runs, Dashboard and Reports. Core `quick-actions-drawer.tsx`, `test-run-form.tsx`, `test-run-table-columns.tsx`, `use-log-viewer.ts` and `docs/product/creating-tests.md`. |
+| GitHub instructions covered reading a pull request. | Distinguish the opt-in push and separately confirmed hosted draft from a competing-label resolution on a local branch. That branch leaves the hosted PR open. The illustrative merge takes place on GitHub. | Git guides, Limits and the landing review illustration. Core `branch-changes.tsx`, `land-review-card.tsx` and `docs/product/collaboration.md`. |
+| External agent setup was absent. | Print the checkout’s MCP settings, select a transport and check the target after reconnecting. Keep the dashboard project-scoped. Separate current scenario drafts from the Journey start action. | Onboarding and Reference operations. Core `docs/agent-mcp-setup.md`, `scripts/mcp-config.mjs` and `scripts/print-agent-config.mjs`. |
+
+### Verification for this update
+
+- Used the copy button on a loopback production build, checked the source link and compared the copied block with the expected commands. Cloned the official branch, detached at `417a35a2`, ran all three lockfile installs under Node 22.24.0 and generated a new local environment with inherited `DATABASE_URL` cleared.
+- After #418 landed, fetched the new head. Copied the final rendered block again, verified that only the detached revision changed and ran its checkout lines. The source link, copied `git switch --detach 77db0a51328fc9a533bd16f842fad36c90cd0f46` and `git rev-parse HEAD` agreed. All three manifests and lockfiles were unchanged. Reused these dependencies before preparing the fresh database. No registry install of AppraiseJS was attempted.
+- Regenerated the eight reference pages from the final pin. The 127 definitions are unchanged. Historical screenshots and videos were left at their original revisions.
+- Focused UI tests on `417a35a2` had 109 passes and two failures finding the selection button in a mocked regression prompt. The unchanged Journey form suite passed all 26 tests in isolation on `77db0a51`. The six run-form tests also passed there, including both orders of entering the name and selecting suite mode.
+- Built 66 HTML pages. Verified 5,852 internal links, including 1,107 fragments, plus 1,597 local resource references. Comparing routes and IDs with the original release site found no losses. The media checker validated 56 captures and the video checker passed all three unchanged illustrations. Chromium loaded the landing page and 37 changed guide and reference routes at 390 and 1366 pixels. All 76 loads passed the overflow, image and page error checks. Local preview excludes Vercel analytics endpoints.
+- On `77db0a51`, applied 130 migrations to a new local SQLite database and synced 127 steps without errors. Used Linux’s browser-only install with a writable workspace cache after the default browser installer stalled. Ran `npm run setup:mcp` and `npm run setup:agent` and confirmed the loopback endpoint, local CLI and expected diagnostic tool in their output.
+- From empty Projects on that pin, expanded **Or test one page without AI** and ran the loopback heading check. Chromium showed a pass with valid evidence. Verified the report ID on first open and reload, then followed a new chat’s `/runs` link back to that run and selected **View Report**. Used the visible Send arrow for `/runs` and Enter for `/report`. At 390 pixels **Open latest report** reached the same report ID. Escape dismissed suggestions and preserved the typed command. After sending, an empty composer could show a generic provider disclosure even without a connected account.
+- Both post-merge Release CI runs succeeded on GitHub, [#419 at 417a35a2](https://github.com/jamil2018/appraisejs-core/actions/runs/52593690522) and [#418 at 77db0a51](https://github.com/jamil2018/appraisejs-core/actions/runs/52593998523).
+
+### Boundaries
+
+The GitHub behavior above follows the reviewed implementation and upstream QA. This docs pass did not create a hosted application PR, resolve a live conflict or merge one. No live AI account, agent Journey, external MCP client, native Windows or macOS launcher, Selenium or hosted test execution was used. Standalone Journey draft management, dashboard module filters, a dedicated MCP setup UI and unified memory review are outside this guide.
+
+The earlier core-guide issue about Journey-only ZIP contents and universal brief tags was corrected in `docs/product/running-tests.md` by #417. The older notes below describe the initial snapshot only.
+
+## Initial review at f83734bc
+
 Compared the [website after PR #16](https://github.com/jamil2018/appraisejs-docs/tree/c2feb340e390c6bf14f56ab82c0d0927e7983cad) with [core on appraise-1.0](https://github.com/jamil2018/appraisejs-core/tree/f83734bce43995b33713001715620cc1e08251cb). The website base was `appraise-1.0-docs-release` at `c2feb340e390c6bf14f56ab82c0d0927e7983cad`. The source and fresh captures use `f83734bce43995b33713001715620cc1e08251cb`. These are prerelease snapshots.
 
 ## Changes and evidence

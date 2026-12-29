@@ -5,7 +5,7 @@ description: "Generate the value once. Reuse the stored variable when checking w
 
 Generate the value once. Reuse the stored variable when checking what the page saved.
 
-[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/f83734bce43995b33713001715620cc1e08251cb/packages/cucumber-runtime/src/step-definitions)
+[How to read the inputs](/reference/step-references/step-parameter-conventions/) · [Core catalog](https://github.com/jamil2018/appraisejs-core/tree/77db0a51328fc9a533bd16f842fad36c90cd0f46/packages/cucumber-runtime/src/step-definitions)
 
 ## generate random address and save in variable
 

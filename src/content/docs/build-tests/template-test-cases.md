@@ -33,6 +33,10 @@ One template, three tests:
 
 Each test gets its own copy of the steps. Changing the template later doesn’t change tests you already made from it.
 
+## Keep steps together
+
+To group steps in the template graph, zoom out until the cards are visible. Hold **Shift** and drag around them. Choose **Create flow block**, give it a name and select **Group selected nodes**. New cases keep the order and blocks. Review each case’s inputs before saving.
+
 ## Next step
 
 [Put the tests in a suite](/build-tests/test-suites/) and run them together.
