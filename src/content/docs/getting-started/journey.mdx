@@ -14,7 +14,7 @@ You need [AppraiseJS running](/getting-started/installation/) and an account wit
 
 ## Start the sample shop
 
-**Northstar Books** is a small bookstore you run on your own computer. Its order confirmation has a bug.
+**Northstar Books** is a small bookstore you run on your own computer. Its order confirmation has a bug. This shop uses port **4174**. The [one-page exercise](/getting-started/quick-start/) uses **4173**. Older captures may show that port for the shop too.
 
 Download <a href="/samples/northstar-books.mjs" download>northstar-books.mjs</a>, open a second terminal in the folder you saved it to and run:
 
@@ -22,21 +22,19 @@ Download <a href="/samples/northstar-books.mjs" download>northstar-books.mjs</a>
 node northstar-books.mjs
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173/) to look around, and leave the shop running. It keeps orders in memory and writes no files.
+Open [http://127.0.0.1:4174](http://127.0.0.1:4174/) to look around, and leave the shop running. It keeps orders in memory and writes no files.
 
 ## Add the shop to AppraiseJS
 
-Open [AppraiseJS](http://127.0.0.1:3000/). The **Projects** page asks for a web address first, to make a quick test of one page. You don’t need that here:
+Open [AppraiseJS](http://127.0.0.1:3000/). If this is your first project, choose **Connect a provider**, [sign in](/getting-started/providers/) and choose **Return to Projects**. You can also register first.
 
-1. Under the address field, choose **Register project**.
-2. Keep **Local app** selected. Enter `Northstar Books` as the project name and `http://127.0.0.1:4173` as the **Local app URL**.
+1. Choose **Register project**. If you already have projects, use the plus beside the project selector.
+2. Keep **Local app** selected. Enter `Northstar Books` as the project name and `http://127.0.0.1:4174` as the **Local app URL**.
 3. Choose **Register project**. AppraiseJS opens a new Journey for the shop.
-
-Already have projects? Choose the plus beside the project selector instead.
 
 ## Connect your AI provider
 
-Open **Integrations → AI providers**, choose your provider and finish signing in. Come back when the model list appears. [Connect an AI provider](/getting-started/providers/) covers each one, including the extra setup Claude Code needs.
+If you skipped sign-in, open **Integrations → AI providers** and [connect your provider](/getting-started/providers/). Check that the model list appears. You’ll start from Chat so you can review the brief before exploration begins.
 
 <span id="write-a-brief"></span>
 <span id="describe-the-visitors-goal"></span>
@@ -46,7 +44,7 @@ Open **Integrations → AI providers**, choose your provider and finish signing 
 Open **Chats → New chat** and check that **Northstar Books** is selected. Leave **Autonomy** on **Ask at each step**, so you see every approval once. Send this message:
 
 ```text wrap
-Test ordering Paper Lanterns as a signed-out visitor. The confirmation must say “Paper Lanterns is on its way”. Check http://127.0.0.1:4173/books/paper-lanterns.
+Test ordering Paper Lanterns as a signed-out visitor. The confirmation must say “Paper Lanterns is on its way”. Check http://127.0.0.1:4174/books/paper-lanterns.
 ```
 
 AppraiseJS answers with a brief. It says who is visiting, what should happen and which page to look at.

@@ -16,10 +16,10 @@ Open **Reports** and choose the Journey under **Journey Reports**. Until a perso
 | Section                    | What it tells you                                                                                    |
 | -------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Original brief**         | The goal as you first wrote it.                                                                      |
-| **Verdict**                | How many tests passed or failed in the closing run. A test that covers two requirements counts once. |
+| **Verdict**                | Verified outcomes for the closing attempt. A test that covers two requirements counts once. |
 | **Requirements and tests** | Each approved expectation, the tests that cover it and what the browser saw.                         |
 | **Changed files**          | Files exported to your project, separate from the files each run used.                               |
-| **Execution history**      | Every run and rerun, with its time and result.                                                       |
+| **Execution history**      | Runs by cycle, including retries and recorded starts.                                                       |
 
 To see the conversation and approvals behind the report, choose **View Journey timeline**.
 
@@ -28,6 +28,12 @@ To see the conversation and approvals behind the report, choose **View Journey t
 - A requirement isn’t covered just because one of its tests passed. Look for results marked as unverified or missing.
 - If someone closed the Journey by accepting a risk, the failure is still shown as a failure.
 - A rerun gets credit only for the tests it ran. The first failure stays in the history.
+
+Expand **Approved scope and history** to compare revisions. Follow a failed step to its original **Test Run Report**. A review finding can help explain a failure, but the runner’s recorded step is the evidence of what happened.
+
+Under **Changed files**, a project export receipt compares the local file before and after that export. Later Git edits don’t update it. Runtime files show what a run used. Browser downloads may have no receipt.
+
+**Execution history** counts a grouped run as one start. A queued run has no start or verified outcome yet. Independent runs and GitHub Actions results stay outside the Journey verdict.
 
 ## Find a requirement later
 

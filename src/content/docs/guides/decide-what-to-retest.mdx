@@ -19,7 +19,7 @@ Nothing runs until you choose. [Run the saved test](/run-and-analyze/test-runs/)
 
 ## Include a retest in a Journey
 
-In **New journey**, describe your goal and expand **Additional regression coverage** if it appears. Choose **Include selected** to add the affected test to planning, or **Keep original scope** to leave it out. You still approve the criteria, the scenarios and the run.
+In **New journey**, describe your goal and expand **Additional regression coverage** if it appears. Choose **Include selected** to add the affected test to planning, or **Keep original scope** to leave it out. With **Ask at each step**, you still approve the criteria, scenarios and first run.
 
 ## Find tests you no longer need
 
@@ -27,6 +27,9 @@ Ask “Review obsolete tests for Billing”. Chat lists tests that a newer one m
 
 - **Keep both** closes the suggestion until something changes.
 - **Archive older test** asks you to confirm. Its runs and reports are kept.
+- **Mark superseded in coverage** records the replacement when ownership prevents archiving. The older test stays active and runnable.
+
+In a Journey, **Coverage review** can compare a newly saved scenario with cases in the same module. An omitted or failed test alone doesn’t establish that it’s obsolete. Active runs or collaboration ownership can block a change.
 
 A chat message can’t archive a test. Only you can, by confirming.
 
@@ -38,7 +41,7 @@ A suggestion means a change _might_ affect the test. It doesn’t show that some
 - code connected at runtime, computed imports and other languages
 - a deployment that differs from your local checkout
 
-Older runs without a recorded commit show an estimate based on the test’s time. Treat it as weaker evidence.
+Older runs without a recorded commit show an estimate based on the test’s time. Estimates can’t support replacement suggestions. Check **Other changes in this range** and any missing history before deciding what to leave out.
 
 ## Next step
 

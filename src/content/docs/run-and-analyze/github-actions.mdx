@@ -9,7 +9,7 @@ The Playwright export contains your saved tests and a GitHub Actions workflow th
 
 ## Before you export
 
-The export covers the whole project, up to 50 saved tests. It includes:
+The export covers the whole Playwright project. It supports up to 50 active tests, with the same limit on included Journeys and their combined current scenarios. It includes:
 
 - approved [Journey](/getting-started/journey/) tests that finished **Test preparation**
 - your other saved tests, such as a [first test](/getting-started/quick-start/) or one you [wrote yourself](/getting-started/creating-tests/)
@@ -31,11 +31,11 @@ A saved test from outside a Journey is left out if it can’t run on its own. Th
 
 ### If the export is blocked
 
-An unfinished Journey blocks the export for the whole project, including the tests you wrote yourself. The page says **Export blocked** and lists what is missing. Open the Journey, approve its scenarios and finish **Test preparation**.
+A Journey missing approved, prepared scenarios blocks the export for the whole project, including the tests you wrote yourself. The page says **Export blocked** and lists what is missing. Open the Journey, approve its scenarios and finish **Test preparation**.
 
 ## Download the tests
 
-Open **Integrations → Export & CI** and choose **Download tests**. The ZIP contains two items:
+Open **Integrations → Export & CI**, or type `Export my tests` in [Chat](/chat/commands/#run-or-export-saved-tests). Review exclusions and choose **Download tests**. The ZIP contains two items:
 
 - `appraise-playwright/` is a standalone Playwright project.
 - `.github/workflows/appraise-playwright.yml` is the workflow that runs it.
@@ -64,13 +64,13 @@ You can change the `on` section of the workflow. If you edit the file, AppraiseJ
 
 ## Read the results
 
-Each run saves an artifact called `appraise-playwright-results`, even when a test fails. Anyone who can read the repository can download it.
+The workflow attempts to upload `appraise-playwright-results` even when a test fails. A setup failure can leave no report. Anyone who can read the repository can download it.
 
 Open `cucumber-report.json` in the artifact. It’s a Cucumber JSON report, so tools that read that format can display it. For each failed check, it contains:
 
 - the step that failed
-- the expected result and what the browser saw
-- a screenshot of the page at that moment
+- the expectation and a description of the failure, which may say only that the text didn’t match
+- a screenshot when the browser captured one
 
 The report groups Journey tests by brief, and other tests by [suite](/build-tests/test-suites/). Tags connect each result to AppraiseJS:
 
@@ -87,21 +87,21 @@ Some tests change data, such as adding an item to a cart. Nobody can approve a c
 - **Journey tests** that change data.
 - **Tests made outside a Journey** that click or press a key, even if the click changes nothing. AppraiseJS can’t tell in advance what the click does.
 
-A test made outside a Journey that only opens pages, fills in fields and checks the result always runs.
+An eligible test made outside a Journey that only opens pages, fills in fields and checks the result doesn’t need this flag. Exported code runs outside AppraiseJS’s request checks. Even filling a field can trigger a site action.
 
 To run the skipped tests, add a repository variable named `APPRAISE_ALLOW_CHANGES` with the value `true`. The tests then send those changes to the site in `APPRAISE_BASE_URL` without asking, so do this only for a site where that is safe. The [autonomy setting](/getting-started/autonomy/) in AppraiseJS has no effect on exported tests.
 
 ## Run the export on your computer
 
-Use Node.js 22. From `appraise-playwright/`, install the project and run it against your site:
+Use Node.js 22. From `appraise-playwright/`, install the project. This example runs an export of the [one-page check](/getting-started/quick-start/) while its sample is running. For other projects, use your own test address.
 
 ```sh
 npm ci
 npx --no-install playwright install chromium
-APPRAISE_BASE_URL=https://staging.example.com npm test
+APPRAISE_BASE_URL=http://127.0.0.1:4173 npm test
 ```
 
-In PowerShell, set the address first with `$env:APPRAISE_BASE_URL='https://staging.example.com'`, then run `npm test`.
+In PowerShell, set the address first with `$env:APPRAISE_BASE_URL='http://127.0.0.1:4173'`, then run `npm test`.
 
 ## Update an export
 
@@ -109,4 +109,4 @@ Exported tests are a copy. When you change a test, or the site’s data changes,
 
 ## Selenium
 
-Selenium has no project export or workflow. You can [download the source of a single prepared test](/run-and-analyze/reports/#inspect-the-prepared-source) for Playwright or Selenium and run it with your own setup.
+Selenium has no whole-project ZIP or workflow. You can [download the source of a single prepared test](/run-and-analyze/reports/#inspect-the-prepared-source) for Playwright or Selenium and run it with your own setup.

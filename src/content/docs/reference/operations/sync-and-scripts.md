@@ -3,7 +3,7 @@ title: "Refresh built-in steps"
 description: "Run the supported Step Definition sync in a core checkout and verify the library."
 ---
 
-From the core checkout, verify the SQLite destination in `.env` and your shell. Back up existing data before applying an upgrade. Complete [database setup](/getting-started/installation/) first.
+Complete [fresh database setup](/getting-started/installation/) first. In the new core checkout, clear any shell override for `DATABASE_URL` and check that `.env` points to this installation’s database.
 
 ```sh
 npm run sync-step-definitions

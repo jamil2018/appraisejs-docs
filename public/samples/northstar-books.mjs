@@ -3,12 +3,12 @@
 //   node northstar-books.mjs           The confirmation names the wrong book.
 //   node northstar-books.mjs --fixed   The confirmation names the book you ordered.
 //
-// It listens on http://127.0.0.1:4173, keeps orders in memory and writes no files.
+// It listens on http://127.0.0.1:4174, keeps orders in memory and writes no files.
 
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 
-const port = 4173;
+const port = 4174;
 const fixed = process.argv.includes("--fixed");
 
 const books = {

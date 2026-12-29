@@ -9,9 +9,9 @@ const iconSource = (svg: string) =>
   encodeURIComponent(svg.replaceAll("currentColor", "white"));
 
 const providers = [
-  { name: "Claude", icon: claude, x: 86, y: 149, anchor: 168 },
-  { name: "Codex", icon: openai, x: 240, y: 83, anchor: 240 },
-  { name: "Grok", icon: grok, x: 394, y: 161, anchor: 312 },
+  { name: "Claude Code", icon: claude, x: 86, y: 149, anchor: 168 },
+  { name: "ChatGPT", icon: openai, x: 240, y: 83, anchor: 240 },
+  { name: "Grok Build", icon: grok, x: 394, y: 161, anchor: 312 },
 ];
 ---
 
@@ -20,9 +20,11 @@ const providers = [
     <div>
       <h2>Bring your own <em>subscription.</em></h2>
       <p>
-        Use your existing Claude, Codex or Grok subscription with AppraiseJS
-        1.0. You pay your provider directly. AppraiseJS doesn’t sell
-        subscriptions.
+        Connect your own ChatGPT, Claude Code or Grok Build account for agent
+        work. These integrations are in preview.{" "}
+        <a href="/getting-started/providers/"
+          >Check platform support and what’s shared</a
+        >. Running saved tests needs no AI account.
       </p>
     </div>
     <svg viewBox="0 0 480 420" aria-hidden="true">

@@ -19,7 +19,7 @@ import "../components/home/home.css";
     <title>AppraiseJS — Generate tests that you trust</title>
     <meta
       name="description"
-      content="AppraiseJS is the operating system for quality engineering. Author, review and run end-to-end tests with your AI agents, and see exactly what each test checks."
+      content="Review a test with your agent, run it in a browser and trace the result back to the approved requirement."
     />
     <link rel="canonical" href={new URL("/", Astro.site)} />
     <link rel="icon" href="/logo.svg" />
@@ -36,13 +36,11 @@ import "../components/home/home.css";
       <section class="product-intro" id="how-it-works">
         <h2>
           <span
-            >Agents are excellent at testing. They are just as good at testing
-            the wrong thing.</span
+            >A checkout test can pass while the receipt shows the wrong order.</span
           >{" "}
           <span
-            >AppraiseJS is the operating system for quality engineering. You and
-            your agents author, review and run end-to-end tests, and you can see
-            exactly what each one checks.</span
+            >In AppraiseJS, review what your agent proposes, approve the check
+            and follow the browser’s result back to the requirement.</span
           >
         </h2>
       </section>
@@ -62,9 +60,11 @@ import "../components/home/home.css";
           <div id="generated-output">
             <h2>Export to <em>Playwright or Selenium.</em></h2>
             <p>
-              AppraiseJS compiles the approved steps into test code. Both
-              exports check for Order #1042. We ran the Playwright version on
-              two local fixtures.
+              Fixed rules turn approved steps into test code. Download a
+              compatible check for either framework, or take eligible tests
+              together as a <a href="/run-and-analyze/github-actions/"
+                >Playwright project</a
+              >.
             </p>
           </div>
         </div>
@@ -72,46 +72,44 @@ import "../components/home/home.css";
       <section class="review" id="review">
         <div class="review-film">
           <div>
-            <h2>Built-in code review <em>and CI.</em></h2>
+            <h2>Review changes <em>with Git.</em></h2>
             <p>
-              Open a pull request in Appraise and leave feedback on the exact
-              line that fixes the receipt. The approved test stays unchanged.
+              <a href="/guides/share-tests-with-git/">Share tests on a branch</a
+              >. Compare your version with a teammate’s, resolve differences and
+              run the affected tests.
             </p>
             <p>
-              Your notes stay in your browser. The exported Playwright workflow
-              runs your tests in GitHub Actions on every push, once a day and on
-              demand.
+              With GitHub connected, <a href="/guides/review-code-changes/"
+                >read a pull request</a
+              >{" "}
+              and draft feedback locally. The exported Playwright workflow can run
+              in GitHub Actions after setup.
             </p>
           </div>
           <Walkthrough kind="review" />
         </div>
-        <p class="origin">
-          The demo illustrates a GitHub workflow. These case results come from
-          two local Playwright runs.
-        </p>
+      </section>
+      <Providers />
+      <section id="studio" class="review studio">
+        <div id="evidence">
+          <h2>Follow the <em>evidence.</em></h2>
+          <p>
+            A <a href="/journeys/reports/">Journey Report</a> links each approved
+            requirement to its tests. When you retry a failed check, the original
+            result stays in the history.
+          </p>
+        </div>
         <details>
           <summary>Compare local results for #1047 and #1042</summary>
           <Results />
           <p class="origin">
-            The numbers identify the fixtures. The runner reported a text
-            mismatch.
+            These are two local Playwright runs on sample receipts. The numbers
+            identify the fixtures. The GitHub review above is illustrative.
           </p>
           <a href="/home/receipt-results.json">Open both run records (JSON) ↗</a
           >
         </details>
       </section>
-      <Providers />
-      <aside id="studio" class="studio">
-        <div>
-          <h2>Journey Studio <small>Preview</small></h2>
-          <p>
-            Add an evidence review after results. Try a failed sample to see
-            when the stage puts the Journey on hold, then preview the changes
-            before saving your template.
-          </p>
-        </div>
-        <Walkthrough kind="studio" />
-      </aside>
     </main>
     <Closing />
     <script>

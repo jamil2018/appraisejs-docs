@@ -17,7 +17,7 @@ Use **Quick Actions** to [create a scenario](/build-tests/test-cases/) or [confi
 
 ## Ask instead of looking
 
-In [Chat](/getting-started/chat/), `/runs` gives you the last seven days counted by result, `/report` opens the latest report and `Show recent failed runs` lists what needs attention.
+In [Chat](/getting-started/chat/), `/runs` gives you the last seven days counted by result, `/report` links to the latest report and `Show recent failed runs` lists what needs attention.
 
 ## An example morning check
 

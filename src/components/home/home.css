@@ -1070,6 +1070,7 @@ body {
 .review table {
   margin-top: 18px;
 }
+.spread p a,
 .review :is(a, summary, em) {
   color: var(--blue);
 }

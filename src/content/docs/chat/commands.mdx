@@ -5,7 +5,7 @@ description: "The exact wording for looking up results, creating records and run
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-Chat reads messages in two ways. AppraiseJS recognizes the exact messages on this page and answers them itself. Anything else goes to your [AI provider](/getting-started/providers/), which can look things up in your project and explain them.
+AppraiseJS handles recognized commands locally. Other messages can go to your [AI provider](/getting-started/providers/), which can look things up in your project and explain them.
 
 Type `Show chat commands` to see examples in the app.
 
@@ -35,11 +35,21 @@ The provider can look up tests, runs, reports and Journeys in this project. It c
 | `Find test cases named checkout`                   | Matching tests, suites, runs or reports            |
 | `What happened to run ID?`                         | The run’s status and result                        |
 
-A slash command answers on the spot. Add a question to send a short summary to your provider: `/runs explain the failure rate`.
+A bare slash command works without a provider. Choose **Ask agent** and add a question to send the question and a short summary to your provider, for example `/runs explain the failure rate`.
 
 This is `/scenarios` in a project with one test:
 
 <AppScreen name="chat" />
+
+For a feature lookup, compare the matching tests with the whole run. A title match or a newer run that’s still pending can’t tell you whether the feature passed.
+
+## Run or export saved tests
+
+In an ordinary chat, try `Run the Storefront suite on Local`, `Run "Visitors see New arrivals"` or `Run my tests`. Use your own suite, test and environment names. These requests work without a provider.
+
+Check the target **before sending**. If all selected tests only open and read pages, the run can start immediately. If a test clicks, types or uses a custom step, review the list and choose **Run test** or the button with the test count. The run won’t pause again before changing data. Use the [Journey’s own controls](/chat/run-a-journey/) for a run that counts toward its approved scope.
+
+Type `Export my tests` to review what’s ready and what’s left out. Choose **Download tests** for the [Playwright project and workflow](/run-and-analyze/github-actions/). The export covers the project even if you ask about one suite.
 
 ## Work on failures
 
@@ -48,6 +58,7 @@ This is `/scenarios` in a project with one test:
 | `Show recent failed runs`     | Failed runs from the past seven days             |
 | `Why did it fail?`            | The expectation, what happened and the next step |
 | `Rerun that check`            | The approved test, ready for your permission     |
+| `Allow and rerun` | Permission for the reviewed page check and one run |
 | `What happened to the rerun?` | The original result and the new one              |
 
 [Failures and reruns](/chat/failures-and-reruns/) walks through these with real answers.
@@ -57,6 +68,8 @@ This is `/scenarios` in a project with one test:
 | Type                        | When                                                       |
 | --------------------------- | ---------------------------------------------------------- |
 | `Test` and what to check    | In a new chat. AppraiseJS prepares a brief                 |
+| `Start journey` | The brief is ready and you’ve checked the target |
+| `Review run permission` | The prepared tests are ready to inspect |
 | `Answer:` and your answer   | The assistant has an open question                         |
 | `Approve criteria`          | The criteria are ready for review                          |
 | `Approve scenarios`         | The scenarios are ready for review                         |
@@ -88,6 +101,8 @@ If you leave details out, Chat opens the form for you to finish and save. `Creat
 
 ## Find affected and obsolete tests
 
+For provider-assisted review, use a connected account. A repository comparison also needs a [registered checkout](/guides/share-tests-with-git/#connect-a-repository).
+
 | Type                                           | You get                                 |
 | ---------------------------------------------- | --------------------------------------- |
 | `Which tests are affected by these changes?`   | Tests to run again after recent commits |
@@ -100,7 +115,7 @@ If you leave details out, Chat opens the form for you to finish and save. `Creat
 
 ## If Chat doesn’t do what you meant
 
-- **It offers a Journey instead of a run.** “Test” starts something new. For an existing test, start with “Rerun”.
-- **It says the operation is unavailable.** Exporting, publishing and archiving have their own screens. Chat can’t do them.
+- **It offers a Journey instead of a run.** “Test” starts something new. For an existing test, type “Run” and its name.
+- **It says the operation is unavailable.** For publishing, open [Changes](/guides/share-tests-with-git/). For archiving, review the suggestion and confirm it yourself.
 - **It asks for an exact name.** Two records may match. Use the full name in quotes, or an ID.
 - **It asks which project.** A chat belongs to one project. Open a chat in the other project, or type `Switch to project "Name"`.

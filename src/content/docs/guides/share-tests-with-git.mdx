@@ -21,11 +21,13 @@ Each person needs their own clone, with a remote that already has the branch you
 node packages/appraisejs/dist/cli.js project add ../my-store --display-name "My store"
 ```
 
-This writes a local `.appraisejs/` folder into the clone. Don’t commit it.
+The [checkout installation](/getting-started/installation/) builds this CLI. Use it from that checkout while 1.0 is unpublished. Registration writes a local `.appraisejs/` folder into the clone. Don’t commit it.
 
 1. In AppraiseJS, select the project and [add an environment](/build-tests/environments/) with the address of the site to test.
 2. Open **Integrations → Repository**.
 3. Under **Collaboration agent**, enter the branch and remote, then choose **Connect**.
+
+Integrate, commit, push and resolve permissions start off. When you grant one, it stays on until you turn it off in **Advanced permissions and diagnostics**. If you change permissions after preparing an exchange, choose **Prepare again**.
 
 ## Publish and receive
 
@@ -37,6 +39,14 @@ Open **Integrations → Changes**. **Sync** shows how many changes are incoming 
 - **Finish publishing** pushes a commit that an earlier publish left in your clone.
 
 Receive before you publish. AppraiseJS won’t publish over shared changes you haven’t received. The first time you need a Git permission, such as commit or push, the button names it and turns it on.
+
+When a shared environment first arrives, match its name to a local environment. Your site address, credentials, runs, reports and Journey approvals stay local.
+
+## Resolve a difference
+
+Compare the last shared version with yours and the incoming one. When both sides already committed changes to the shared tests, review each choice before **Resolve and publish** creates and pushes a merge commit. If an agent proposes a resolution, inspect it alongside the other versions. Only **Accept proposal** applies it.
+
+Git records the commit author from the configured identity. It doesn’t verify who that person is. A local decision records that someone accepted the change in this workspace, without identifying the reviewer. An agent’s displayed name is self-reported.
 
 After you receive changes, choose **Run the affected tests**. Changes that merge without a conflict can still disagree with each other.
 
@@ -58,5 +68,7 @@ If a publish stopped partway, fix the cause and choose **Check and try again**, 
 ## What Git sharing doesn’t include
 
 Sharing covers the tests in AppraiseJS, including tests you wrote yourself. It doesn’t create Playwright files. The [Playwright export for CI](/run-and-analyze/github-actions/#before-you-export) is separate.
+
+If incoming commits also touch application code, handle those changes in Git before receiving again. AppraiseJS can reconcile shared test records only.
 
 Don’t resolve merge conflicts in `appraise/collaboration/` by hand. Restore the folder from the last good commit and receive again.

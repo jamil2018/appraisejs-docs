@@ -15,6 +15,6 @@ If the team approved the new wording, revise the expectation and run the test ag
 
 Ask [Chat](/chat/failures-and-reruns/) why the test failed. The answer separates what was expected from what the page did, which is the question you need to settle.
 
-- **The app is wrong.** Fix it, then type `Rerun that check`. The same approved test runs again.
+- **The app is wrong.** Fix it, then type `Rerun that check`. Review the approved check and type `Allow and rerun` to run it again.
 - **The expectation is out of date.** [Edit the scenario](/build-tests/test-cases/) in Workspace, or start a new [Journey](/chat/run-a-journey/) if the test is locked.
 - **Nobody is sure.** Look up the original requirement in [Project knowledge](/journeys/reports/#find-a-requirement-later) and take it to the person who owns the feature.

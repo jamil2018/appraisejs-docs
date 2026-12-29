@@ -19,19 +19,13 @@ In your own project, this is where you or your coding agent fix the app.
 
 ## Run the test again from Chat
 
-Open **Chats → New chat** and send these messages one at a time:
+In the same Journey, ask `Why did it fail?` and check that the answer refers to the failed confirmation. Then type `Rerun that check`.
 
-1. `Show recent failed runs` lists the run that failed.
-2. `Why did it fail?` answers with the approved expectation, what the browser observed and what to check next.
-3. `Rerun that check` finds the approved test and shows a review.
+1. Read the approved steps and the target in the reply. A rerun can place another order.
+2. Choose or type `Allow and rerun`. This covers checking the page again and running the test once.
+3. With **Ask at each step**, choose **Allow once** when the test asks to place the order.
 
-A rerun can place another order, so the last part is yours:
-
-1. Choose **Rerun this approved check**, then **Review run permission**, then **Allow and rerun**.
-2. Follow **Open Journey to start the rerun** and choose **Allow discovery and run retry**. AppraiseJS checks the page again before it runs the test.
-3. Choose **Allow once** when the test asks to place the order.
-
-This time the confirmation names _Paper Lanterns_, and the test passes. The first failure stays in the Journey’s history. Back in the chat, `What happened to the rerun?` gives you both results.
+The result appears in the chat. This time the confirmation should name _Paper Lanterns_. Ask `What happened to the rerun?` to compare it with the original failure. If the approved actions no longer match the page, AppraiseJS stops before the test. Review the blocker in the Journey.
 
 You didn’t change the test between the two runs. That’s what makes the pass mean something.
 
@@ -83,18 +77,18 @@ The rest of this page is for reference.
 
 ## Give permission to run
 
-The buttons depend on where you started the Journey.
+Follow the controls in your current view.
 
-| Started from            | Choose, in order                                                        |
+| View                    | Choose, in order                                                        |
 | ----------------------- | ----------------------------------------------------------------------- |
-| **Chats → New chat**    | **Review run permission**, then **Allow and run these tests**           |
-| **Chats → New journey** | **Run tests**, then **Allow these tests**, then **Run tests** once more |
+| Journey chat            | **Review run permission**, then **Allow and run these tests**           |
+| Execution controls      | **Run tests**, then **Allow these tests**, then **Run tests** once more |
 
 Before you allow a run, check the target, the environment and **Effects**, which lists what the tests do in the browser.
 
 <AppScreen name="journey-permission" />
 
-Stay in the Journey so the run stays attached to the approved requirement. **Dashboard → Create run** starts a separate, independent run.
+Stay in the Journey so the run stays attached to the approved requirement. **Dashboard → All project runs → Create run** starts a separate, independent run.
 
 ### When a test wants to change data
 
@@ -108,30 +102,21 @@ Choose **Allow once** to send it or **Don’t allow** to stop that test. With [F
 
 You can ask for a rerun in three places:
 
-- **On the failed run’s page**, choose **Review run permission**, check the steps and target, then choose **Allow and rerun**.
+- **On the failed run’s page**, choose **Rerun this approved check**, check the steps and target, then choose **Allow and rerun**.
 - **In Chat**, [send `Rerun that check`](/chat/failures-and-reruns/) and review the request.
-- **In the Journey’s report**, open **Run details and reruns → Propose a rerun**.
+- **In the Journey’s draft report**, open **Run details and reruns → Propose a rerun**. Select the scenarios, give a reason and review the proposal. After approval, choose **Start approved rerun**, grant permission for that scope and start it. For a browser-verified design waiting in **Activity**, choose **Allow discovery and run retry** to repeat the selected actions before execution.
 
-The rerun may wait for you before it starts, because AppraiseJS first repeats the test’s browser actions to check the page. The waiting run and Chat both link to the Journey. Open it and choose **Allow discovery and run retry**. These actions reach the site, so check the target first.
-
-A rerun gets its own report. The original failure stays in the Journey’s history.
+A queued retry supplies no result. The [Journey Report](/journeys/reports/) keeps the original failure and counts only the checks the retry ran.
 
 ## Reuse a Journey setup
 
-<details>
-<summary>Set up a reusable Journey in Studio</summary>
-
-**Studio** is optional and in preview. Use **Start from Standard** to customize reusable stages for this project. Publish a stage version, then review and apply it in the Journey that needs it.
-
-<AppScreen name="studio" />
-
-</details>
+To repeat an approved check, use the rerun above. To change the expectation, start a new Journey with the revised brief. Custom Journey editing is deferred for 1.0.
 
 ## Resume after an interruption
 
 <details>
 <summary>Recover interrupted work</summary>
 
-Reopen the same Journey. Read the blocker and reconnect the original account if prompted. **Refresh and continue** can recheck an interrupted plan when offered. Check saved messages before resending. If an action may already have happened, confirm its effect on the site first.
+Reopen the same Journey. Read the blocker and reconnect the original account if prompted. **Refresh and continue** can recheck an interrupted plan when offered. For a refused or ended ChatGPT request, **Try again** can repeat the same stage with its saved model. A timeout or dropped connection can leave delivery uncertain. Check saved messages before resending. If an action may already have happened, confirm its effect on the site first.
 
 </details>
