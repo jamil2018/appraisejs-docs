@@ -15,7 +15,7 @@ Read the counts for seeded, repaired and unchanged definitions. An unchanged cou
 
 ## If a scenario is missing
 
-This command registers built-ins. To locate an authored case, check the selected project, module, suite and draft state. Review [how AppraiseJS stores authored changes](/reference/architecture/synchronization-pipeline/) before editing files outside the app.
+This command registers built-ins. To locate an authored scenario, check the selected project, module, suite and draft state. Review [how AppraiseJS stores authored changes](/reference/architecture/synchronization-pipeline/) before editing files outside the app.
 
 ## Connect an MCP client
 

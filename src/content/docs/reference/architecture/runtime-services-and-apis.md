@@ -12,11 +12,11 @@ Start with **Test Run Details** and record the run ID, selected project and atte
 | `progress` | Progress updates for the run cockpit. |
 | `logs` | Technical log stream for an active run. |
 | `diagnostics` | Run diagnostics for investigating evidence issues. |
-| `trace/[testCaseId]` | Trace viewer for an eligible recorded case. |
+| `trace/[testCaseId]` | Trace viewer for an eligible recorded test. |
 | `download` | Available run artifacts. |
 
 Keep the server on loopback. These are internal application routes and require the correct project context. Use **View technical logs** or **Download recorded run artifacts** for normal troubleshooting.
 
 ## Missing artifacts
 
-An interrupted stream can leave the UI behind the saved state. Reopen the run and compare its status with the report. Verified Journey designs use anonymous Chromium and do not supply traces or screenshots. Check the [runtime evidence rules](https://github.com/jamil2018/appraisejs-core/blob/77db0a51328fc9a533bd16f842fad36c90cd0f46/docs/test-run-runtime.md) before assuming an artifact is missing.
+An interrupted stream can leave the UI behind the saved state. Reopen the run and compare its status with the report. Verified Journey designs use anonymous Chromium and do not supply traces or screenshots. Check the [runtime evidence rules](https://github.com/jamil2018/appraisejs-core/blob/2c147a06a925963ee3922ff11c80aaf002e3b8a2/docs/test-run-runtime.md) before assuming an artifact is missing.

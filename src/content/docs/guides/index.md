@@ -8,6 +8,9 @@ description: "Pick a task and go straight to the page that covers it."
 | I want to…                                           | Read                                                                 |
 | ---------------------------------------------------- | -------------------------------------------------------------------- |
 | Ask an agent for a test                              | [Run a Journey from Chat](/chat/run-a-journey/)                      |
+| Have a test written and saved                        | [Ask Chat to write a test](/chat/write-a-test/)                      |
+| Test pages behind a sign-in                          | [Test accounts](/build-tests/test-accounts/)                         |
+| Move on from version 0.4.0                           | [What changed from 0.4.0](/getting-started/from-0-4/)                |
 | Find out why a test failed                           | [Failures and reruns in Chat](/chat/failures-and-reruns/)            |
 | Know what I can type in Chat                         | [Messages Chat understands](/chat/commands/)                         |
 | Decide what an agent may do without asking           | [Autonomy](/getting-started/autonomy/)                               |

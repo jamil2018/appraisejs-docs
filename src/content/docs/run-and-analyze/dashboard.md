@@ -9,7 +9,9 @@ Choose **Workspace → Dashboard** and check the project name. The dashboard cov
 
 Look at **Attention Needed** for failed runs, failing tests, flaky tests and unexecuted suites. An empty history gives you no evidence about application quality.
 
-**Execution Health** uses reported cases from completed runs. Recent case metrics cover seven days. A case can appear in more than one suite. Open **All project runs** to inspect a specific selection and **All project reports** for saved evidence.
+A test counts as flaky when it failed, passed and failed again within the last seven days without being changed. A test that broke and stayed broken is a failing test. The list updates the next time a test runs.
+
+**Execution Health** uses reported scenarios from completed runs. Recent scenario metrics cover seven days. A scenario can appear in more than one suite. Open **All project runs** to inspect a specific selection and **All project reports** for saved evidence.
 
 ## Choose the next action
 

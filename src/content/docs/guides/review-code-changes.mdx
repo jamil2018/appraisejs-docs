@@ -42,7 +42,7 @@ You see the changed files, the comments and the checks for the latest commit. Me
 
 ## Push a branch and open a draft
 
-For this preview, the computer running AppraiseJS also needs Git push access to the same origin. Stop the development server and restart it with branch writes enabled. Leave this option off if you only want to read pull requests.
+The computer running AppraiseJS also needs Git push access to the same origin. Stop the development server and restart it with branch writes enabled. Leave this option off if you only want to read pull requests.
 
 ```sh
 APPRAISE_GITHUB_CLI_ENABLED=1 APPRAISE_GITHUB_BRANCH_WRITE_ENABLED=1 npm run dev:web
@@ -64,7 +64,7 @@ Use the same branch write setting and a clean, dedicated checkout. Each reviewed
 
 ## Limits
 
-- The preview shows up to 24 text files, each up to 48 KB and 400 lines.
+- A diff shows up to 24 text files, each up to 48 KB and 400 lines.
 - A pull request must come from the connected repository and target the saved branch. Forks aren’t supported.
 - AppraiseJS doesn’t resolve merge conflicts in your application code.
 - An AI review of a diff isn’t available.

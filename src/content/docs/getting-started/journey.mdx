@@ -8,13 +8,13 @@ import AppScreen from "../../../components/AppScreen.astro";
 
 In this tutorial you ask for a test in your own words, approve what the assistant proposes and watch the test catch a real bug in a sample shop. Most of it happens by typing in Chat.
 
-You need [AppraiseJS running](/getting-started/installation/) and an account with ChatGPT, Claude Code or Grok Build. Journeys are in preview.
+You need [AppraiseJS running](/getting-started/installation/) and an account with ChatGPT, Claude Code or Grok Build.
 
 <span id="before-you-start"></span>
 
 ## Start the sample shop
 
-**Northstar Books** is a small bookstore you run on your own computer. Its order confirmation has a bug. This shop uses port **4174**. The [one-page exercise](/getting-started/quick-start/) uses **4173**. Older captures may show that port for the shop too.
+**Northstar Books** is a small bookstore you run on your own computer. Its order confirmation has a bug. This shop uses port **4174**. The [one-page exercise](/getting-started/quick-start/) uses **4173**.
 
 Download <a href="/samples/northstar-books.mjs" download>northstar-books.mjs</a>, open a second terminal in the folder you saved it to and run:
 
@@ -73,6 +73,8 @@ This is the step that decides whether the test is worth having. The assistant pr
 
 Your assistant’s wording will differ. Ask one question of each criterion: **could this pass while the shop is broken?** “Thank you appears” could. This page says thank you for any book. “Paper Lanterns is on its way” names the book you ordered, so it can’t.
 
+Read the **Excluded** list too. It names what the assistant left out, such as signing in or payment details. AppraiseJS doesn’t compare every criterion with that list, so check that nothing you care about is on it.
+
 - If a criterion is too weak, choose **Request change**, say what’s missing and choose **Send change**. You get a new version to read.
 - When it’s right, type `Approve criteria`.
 
@@ -127,7 +129,7 @@ The test fails, and it should.
 
 <AppScreen name="chat-failed" />
 
-The page opened and the click worked. Then the browser waited for “Paper Lanterns is on its way”, and it never appeared. Order the book yourself in the shop and you’ll see why: the confirmation says _The Long Tide_ is on its way.
+The page opened and the click worked. Then the browser looked for “Paper Lanterns is on its way”, and it wasn’t there. The report names the closest text it found: “The Long Tide is on its way”. The shop confirmed the wrong book.
 
 You asked for one test in one sentence, and it found a customer getting the wrong confirmation. A check for “Thank you” would have passed.
 

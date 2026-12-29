@@ -71,18 +71,18 @@ Find the requirement revision in **Workspace → Project knowledge**. Use the sa
 
 - Name one thing a visitor does and the exact text that proves it worked. [What a Journey can check](/journeys/what-you-can-check/) has examples.
 - Once you trust the criteria your assistant writes, set **Autonomy** to **Ask before changes**. [One message then takes you to a result](/chat/run-a-journey/#let-appraisejs-approve-the-routine-steps), and tests still ask before they change data.
-- Starting a Journey [locks the project’s existing tests](/getting-started/quick-start/#before-you-start-a-journey), so finish any edits to them first.
+- Starting a Journey [locks the project’s existing tests](/getting-started/quick-start/#before-you-start-a-journey), so finish any edits to them first. Tests you add later stay editable.
 
 The rest of this page is for reference.
 
 ## Give permission to run
 
-Follow the controls in your current view.
+The buttons depend on how you started the Journey.
 
-| View                    | Choose, in order                                                        |
-| ----------------------- | ----------------------------------------------------------------------- |
-| Journey chat            | **Review run permission**, then **Allow and run these tests**           |
-| Execution controls      | **Run tests**, then **Allow these tests**, then **Run tests** once more |
+| Where you are | Choose, in order |
+| --- | --- |
+| A Journey you started in Chat | **Review run permission**, then **Allow and run these tests** |
+| A Journey you started with **New journey** | **Run tests**, then **Allow these tests**, then **Run tests** once more |
 
 Before you allow a run, check the target, the environment and **Effects**, which lists what the tests do in the browser.
 
@@ -96,7 +96,7 @@ If a test is about to change something, such as placing an order, the run pauses
 
 <AppScreen name="journey-allow" />
 
-Choose **Allow once** to send it or **Don’t allow** to stop that test. With [Full autonomy](/getting-started/autonomy/), changes are sent without this question.
+Choose **Allow once** to send it or **Don’t allow** to stop that test. With [Full autonomy](/getting-started/autonomy/), changes are sent without this question. Some requests [can’t be sent at all](/getting-started/autonomy/#what-permission-doesnt-cover).
 
 ## Run a failed test again
 
@@ -112,7 +112,7 @@ A queued retry supplies no result. The [Journey Report](/journeys/reports/) keep
 
 ## Reuse a Journey setup
 
-To repeat an approved check, use the rerun above. To change the expectation, start a new Journey with the revised brief. Custom Journey editing is deferred for 1.0.
+To repeat an approved check, use the rerun above. To change the expectation, start a new Journey with the revised brief.
 
 ## Resume after an interruption
 

@@ -20,9 +20,9 @@ When a checkout change breaks something, you open one module and see its tests, 
 
 ## Find work in a module
 
-Expand the module. Select [Test suites](/build-tests/test-suites/) to group cases, [Test scenarios](/build-tests/test-cases/) to inspect steps or [Locators](/build-tests/locators/) to see which cases use an element. **Runs** and **Reports** narrow execution history to that module.
+Expand the module. Select [Test suites](/build-tests/test-suites/) to group scenarios, [Test scenarios](/build-tests/test-cases/) to inspect steps or [Locators](/build-tests/locators/) to see which scenarios use an element. **Runs** and **Reports** narrow execution history to that module.
 
-Use **All scenarios** if a case seems missing. Check the selected project and clear any filters before creating a duplicate.
+Use **All scenarios** if a scenario seems missing. Check the selected project and clear any filters before creating a duplicate.
 
 ## Next step
 

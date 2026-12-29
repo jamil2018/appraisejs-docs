@@ -39,6 +39,15 @@ At the first two settings, a test that is about to change data pauses. The **Run
 
 If you don’t answer within ten minutes, nothing is sent. Orders, payments and deletions carry a warning that they may be impossible to undo.
 
+### What permission doesn’t cover
+
+**Allow once** sends one request as a signed-out visitor. It isn’t a general permission for the site:
+
+- A test asks at most three times. If the page repeats a request you already allowed, the repeat is blocked.
+- Some requests can’t be sent, even if you allow them. These include forms that load a new page, file uploads, requests over 2 KB, and requests that carry credentials, tokens or card numbers.
+
+If a feature depends on one of these, [write the test yourself](/getting-started/creating-tests/) and run it against a test site. A test you write doesn’t stop to ask.
+
 ## Change the setting
 
 The setting in Chat applies to Journeys you start from that chat. In an open Journey, you can change it at any time.

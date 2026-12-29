@@ -1,11 +1,11 @@
 ---
-title: "Test cases"
-description: "Create a test, inspect a scenario and check suite membership before running a test."
+title: "Test scenarios"
+description: "Create a test scenario, edit its steps and check its suite before you run it."
 ---
 
 import AppScreen from "../../../components/AppScreen.astro";
 
-A test case is a saved test. Each step performs an action or checks a result. On most screens the app calls a test case a **scenario**. They are the same thing.
+A test scenario is a saved test. Each step performs an action or checks a result. Some screens and Chat messages still say **test case**. It’s the same thing.
 
 Check one outcome per test, so a failure is easy to explain.
 
@@ -19,13 +19,15 @@ Check one outcome per test, so a failure is easy to explain.
 
 To have your agent write the test, [describe it in Chat](/chat/run-a-journey/). You review the requirement and the steps before anything runs.
 
+To have it saved without a Journey, [ask Chat to write it](/chat/write-a-test/).
+
 To build a test from scratch, open the manual editor and choose **Save** when the steps are ready. [Write a test yourself](/getting-started/creating-tests/) covers each step. For guided authoring, choose **New guided draft** in **Test scenarios**. Publish it to a [suite](/build-tests/test-suites/) before running it.
 
-Open an existing case under **Test scenarios** to review or edit its steps. Once the project has its first Journey, [existing tests are locked](/getting-started/troubleshooting/#an-edit-to-a-saved-test-is-refused).
+Open an existing scenario under **Test scenarios** to review or edit its steps. Once the project has its first Journey, [existing tests are locked](/getting-started/troubleshooting/#an-edit-to-a-saved-test-is-refused). Tests you add later show **Not reviewed** and stay editable.
 
 ### Select across suites
 
-Create a [tag](/build-tests/tags/) such as `@smoke` and attach it under **Filter Tags** to select this case in a tag-based run.
+Create a [tag](/build-tests/tags/) such as `@smoke` and attach it under **Filter Tags** to select this scenario in a tag-based run.
 
 <AppScreen name="tags" />
 
@@ -33,13 +35,13 @@ Create a [tag](/build-tests/tags/) such as `@smoke` and attach it under **Filter
 
 Use **Graph** to follow connections or **Linear** to inspect order. Use the plus control to add a [published step](/build-tests/template-steps/). Select a [locator](/build-tests/locators/) for an element check, fill the remaining inputs and choose **Save step**. In a text field, **Enter** adds a line break. The step description shows it as `↵`. **Escape** closes a picker first, then cancels unsaved step edits.
 
-Choose **Enter immersive flow editing** for more room. Close any open step dialog, then press **Escape** to return to the form. Choose **Save** for an existing case.
+Choose **Enter immersive flow editing** for more room. Close any open step dialog, then press **Escape** to return to the form. Choose **Save** for an existing scenario.
 
 <AppScreen name="case" />
 
 ## Check the saved version
 
-Open **Test scenarios** in the module. Check the suite and choose **Preview** to inspect the selected case. **Last run** leads to historical evidence. [Start another run](/run-and-analyze/test-runs/) after making edits.
+Open **Test scenarios** in the module. Check the suite and choose **Preview** to inspect the selected scenario. **Last run** leads to historical evidence. [Start another run](/run-and-analyze/test-runs/) after making edits.
 
 <AppScreen name="authoring" />
 

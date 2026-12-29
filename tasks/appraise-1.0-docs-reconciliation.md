@@ -1,5 +1,14 @@
 # AppraiseJS 1.0 documentation review
 
+## Pre-release pass at 2c147a06
+
+The install source is now [core `2c147a06`](https://github.com/jamil2018/appraisejs-core/tree/2c147a06a925963ee3922ff11c80aaf002e3b8a2), which includes #421, #422 and #423.
+
+- New pages: What changed from 0.4.0, Find your way around, Ask Chat to write a test, Test accounts and Command line.
+- Journeys and AI providers no longer carry a preview label. The docs say “test scenario” and “scenario template”. Typed Chat commands and quoted buttons keep “test case” where the app still uses it.
+- 54 of 58 captures were retaken on 957adb4a or 2c147a06. `first-address`, `first-passed`, `journey-refused` and `code-review` keep their earlier revisions.
+- When 1.0 is on npm, replace the source install commands (core #420).
+
 ## Update after the UX, QA and sidebar changes
 
 The active install source is [core `77db0a51328fc9a533bd16f842fad36c90cd0f46`](https://github.com/jamil2018/appraisejs-core/tree/77db0a51328fc9a533bd16f842fad36c90cd0f46), including [#416](https://github.com/jamil2018/appraisejs-core/pull/416), [#417](https://github.com/jamil2018/appraisejs-core/pull/417), [#419](https://github.com/jamil2018/appraisejs-core/pull/419) and [#418](https://github.com/jamil2018/appraisejs-core/pull/418). This pass starts at [website `23cab13`](https://github.com/jamil2018/appraisejs-docs/commit/23cab13ba47ecf22d8d57f87dc672c711c65630f). Earlier checks and media credits below retain the revisions they actually covered.

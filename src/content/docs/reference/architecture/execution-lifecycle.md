@@ -7,7 +7,7 @@ An independent run starts with a saved selection. A Journey run starts from the 
 
 ## Resolve selection
 
-The run records selected cases, step versions, locators, environment identity and expected case identifiers. Each case occurs once in its capsule. For tag selection, an active tagged suite supplies context. When a directly tagged case belongs to more than one active suite, select a suite explicitly.
+The run records selected scenarios, step versions, locators, environment identity and expected scenario identifiers. Each scenario occurs once in its capsule. For tag selection, an active tagged suite supplies context. When a directly tagged scenario belongs to more than one active suite, select a suite explicitly.
 
 ## Start an attempt
 
@@ -15,6 +15,6 @@ AppraiseJS checks prerequisites before running the recorded command. A run can h
 
 ## Match evidence
 
-Compatible Journey scenarios can share a TestRun while retaining separate browser contexts and case results. Matching uses the frozen selection tags even if the report order changes. A failure outside the scenarios can leave verdicts unknown despite passing steps.
+Compatible Journey scenarios can share a TestRun while retaining separate browser contexts and test results. Matching uses the frozen selection tags even if the report order changes. A failure outside the scenarios can leave verdicts unknown despite passing steps.
 
-Independent runs provide diagnostic evidence. Journey execution also requires its cycle binding and evidence review. For execution limits see the [runtime contract](https://github.com/jamil2018/appraisejs-core/blob/77db0a51328fc9a533bd16f842fad36c90cd0f46/docs/test-run-runtime.md).
+Independent runs provide diagnostic evidence. Journey execution also requires its cycle binding and evidence review. For execution limits see the [runtime contract](https://github.com/jamil2018/appraisejs-core/blob/2c147a06a925963ee3922ff11c80aaf002e3b8a2/docs/test-run-runtime.md).

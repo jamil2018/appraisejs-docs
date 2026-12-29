@@ -13,15 +13,15 @@ Use **Dashboard → All project runs** for the entire project, or expand a modul
 
 ## Select the scope
 
-Choose **Create run**. **By Tags** finds cases across suites. With **By Test Suites**, choose **Select test suite(s)**, expand a suite and check individual cases. Review the count before saving the selection.
+Choose **Create run**. **By Tags** finds scenarios across suites. With **By Test Suites**, choose **Select test suite(s)**, expand a suite and check individual scenarios. Review the count before saving the selection.
 
-If you’ve named the run and **Start** is disabled with **At least one test suite is required**, open the picker and save a selection. Switching modes alone on a blank form doesn’t show the warning.
+**Start** stays off until the form is complete. Once you’ve touched a field, a message such as **Name is required**, **Environment is required** or **At least one test suite is required** names what’s missing.
 
 <AppScreen name="suite" />
 
 ## Control execution
 
-Enter a unique name, choose the environment and browser, and set the worker count. Start with one worker when debugging so cases run serially. Increase it only when tests can use independent data.
+Enter a unique name, choose the environment and browser, and set the worker count. Start with one worker when debugging so scenarios run serially. Increase it only when tests can use independent data.
 
 Confirm the target and selection before choosing **Start**. If a step is unavailable, the message identifies its scenario and step number before the run starts. Correct that step or select only the other scenarios under **By Test Suites**.
 
@@ -31,7 +31,7 @@ Open **Run cockpit** to compare reported steps with the expected sequence. A pen
 
 Choose **View technical logs**. Use **Search run logs** to filter loaded messages. In a long log, **Earlier** and **Later** change the loaded range. Choose **Latest** to follow new lines. The lines already loaded stay visible during a reconnect. If the stream stays disconnected, close and reopen the panel.
 
-In the run list, look for the status in the **Status** column or under the run name on a narrow screen. Once execution finishes, choose **View Report** to [review the evidence](/run-and-analyze/reports/). Changes to a saved case require another run.
+In the run list, look for the status in the **Status** column or under the run name on a narrow screen. Once execution finishes, choose **View Report** to [review the evidence](/run-and-analyze/reports/). Changes to a saved scenario require another run.
 
 ## Follow up in Chat
 

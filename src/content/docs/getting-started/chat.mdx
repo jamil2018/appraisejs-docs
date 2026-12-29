@@ -11,7 +11,7 @@ You can do most of your testing work in AppraiseJS by typing. Ask for a test and
 
 <AppScreen name="chat-film" eager />
 
-To start, open **Chats → New chat** and check the project. For agent help, [connect a provider](/getting-started/providers/). Provider replies are in preview. You can look up results, run saved tests and prepare a Playwright export locally without signing in.
+To start, open **Chats → New chat** and check the project. For agent help, [connect a provider](/getting-started/providers/). You can look up results, run saved tests and prepare a Playwright export locally without signing in.
 
 Type `/runs` and use the **Send** arrow or press **Enter**. **Shift+Enter** adds a line. Press **Escape** to hide command suggestions without losing your message. To look up the latest report directly, send `/report` on its own.
 
@@ -30,6 +30,8 @@ Here’s one way through the bookstore example with **Ask at each step**. The wo
 | “Why did it fail?” in the Journey                       | The approved expectation, what the browser observed and what to check next.            |
 | “Rerun that check”                                                                     | The approved test, ready for you to allow again.                                       |
 
+<span id="decide-what-to-retest"></span>
+
 ## What you can do
 
 <CardGrid>
@@ -37,6 +39,12 @@ Here’s one way through the bookstore example with **Ask at each step**. The wo
     Go from one message to a tested result, and let AppraiseJS take the routine approvals.
 
     [Run a Journey from Chat](/chat/run-a-journey/)
+
+  </Card>
+  <Card title="Have a test written for you" icon="add-document">
+    “Write a test that opens /pricing and checks the heading.” Chat saves it and shows you every step.
+
+    [Ask Chat to write a test](/chat/write-a-test/)
 
   </Card>
   <Card title="Understand a failure" icon="magnifier">
@@ -57,11 +65,13 @@ Here’s one way through the bookstore example with **Ask at each step**. The wo
     [Messages Chat understands](/chat/commands/)
 
   </Card>
+  <Card title="Decide what to retest" icon="random">
+    After a code change, ask “Which tests are affected by these changes?” Chat compares your commits with each test’s last run.
+
+    [Decide what to retest](/guides/decide-what-to-retest/)
+
+  </Card>
 </CardGrid>
-
-<span id="decide-what-to-retest"></span>
-
-After a code change, ask “Which tests are affected by these changes?” Chat compares your commits with each test’s last run and suggests what to run again. [Decide what to retest](/guides/decide-what-to-retest/) shows how to read the answer.
 
 ## What still needs a click
 
@@ -76,6 +86,8 @@ When the matching card is on screen, you can type `Start journey` or `Review run
 | **Download tests** | The project and exclusions after you type `Export my tests`. |
 
 Your own [saved-test requests](/chat/commands/#run-or-export-saved-tests) can start a read-only run immediately. An assistant’s suggestion alone never starts one.
+
+To clear a chat from the sidebar, hover over it and choose **Archive**. It moves to **Archive** in this browser and you can still search for it. Archiving doesn’t stop a Journey that is running.
 
 <span id="chatgpt"></span>
 <span id="claude-code"></span>

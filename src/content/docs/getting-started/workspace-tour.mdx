@@ -1,0 +1,48 @@
+---
+title: "Find your way around"
+description: "Learn what each area of AppraiseJS holds and the fastest way to get to it."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+The icons on the left edge switch between areas. The panel beside them lists what’s in the area you picked.
+
+<AppScreen name="workspace" />
+
+## The areas
+
+| Area | What you do there |
+| --- | --- |
+| **Chats** | Start a [chat](/getting-started/chat/) or a [Journey](/journeys/), and return to earlier ones. |
+| **Workspace** | Build, run and read tests for one project. |
+| **Integrations** | Connect a [repository](/guides/share-tests-with-git/), [review changes](/guides/review-code-changes/), [export tests for CI](/run-and-analyze/github-actions/) and [connect an AI provider](/getting-started/providers/). |
+| **Settings** | The gear at the bottom. Change the theme, projects and [environments](/build-tests/environments/), or open **Help**. |
+
+Studio also has an icon in the rail. You don’t need it to follow these docs.
+
+## Chats
+
+**New chat** and **New journey** are at the top. Below them, each project lists its recent conversations. Use the search icon to find an older one by its title, a message or its brief.
+
+To tidy the list, hover over a conversation and choose **Archive**. It moves to **Archive** at the bottom, where you can restore it. This only affects the list in this browser. An archived chat still turns up in search, and a Journey that is running keeps running.
+
+## Workspace
+
+Check the project selector at the top first. Everything below it belongs to that project.
+
+- **Dashboard** shows what [needs attention](/run-and-analyze/dashboard/).
+- **Project knowledge** collects the [requirements your Journeys saved](/journeys/reports/#find-a-requirement-later).
+- **All scenarios** lists every test in the project.
+- **Modules** are folders for one part of your product. Expand one to see its [suites](/build-tests/test-suites/), [scenarios](/build-tests/test-cases/), [locators](/build-tests/locators/), runs and reports.
+
+Tests that Chat writes for you go in a module called **Chat tests**.
+
+## Get somewhere faster
+
+Press **Ctrl+K** (**⌘K** on macOS) and type where you want to go. Some screens, such as tags, locator groups, scenario templates and step definitions, are easiest to reach this way.
+
+You can also ask Chat. `Open environments` takes you straight to that screen.
+
+## Next step
+
+[Run your first Journey](/getting-started/journey/), or [register your own app](/getting-started/onboarding/).

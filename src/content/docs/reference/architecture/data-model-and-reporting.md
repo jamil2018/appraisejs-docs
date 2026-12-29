@@ -1,20 +1,20 @@
 ---
 title: "Run and report records"
-description: "Distinguish the authored scenario, the case selected for a run and the result recorded in its report."
+description: "Distinguish the authored scenario, the scenario selected for a run and the result recorded in its report."
 ---
 
 The [manual bookstore example](/getting-started/manual-testing/) has one saved scenario and two separate results. A count of scenarios answers a different question from a count of executions.
 
 ## Authored records
 
-A module groups suites and locator groups. A case can belong to more than one suite. Its ordered steps store invocations with exact definition references and inputs. Locator references resolve to project elements.
+A module groups suites and locator groups. A scenario can belong to more than one suite. Its ordered steps store invocations with exact definition references and inputs. Locator references resolve to project elements.
 
 ## Execution records
 
 | Record | What it describes |
 | --- | --- |
 | `TestRun` | The run identity, environment, browser, worker count, status and result. |
-| `TestRunTestCase` | The case selected for that particular execution and its outcome. |
+| `TestRunTestCase` | The scenario selected for that particular execution and its outcome. |
 | `TestRunLog` | Diagnostic messages associated with the run. |
 
 ## Report records

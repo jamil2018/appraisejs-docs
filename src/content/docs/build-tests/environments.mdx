@@ -3,6 +3,8 @@ title: "Environments"
 description: "Run one scenario against different base URLs."
 ---
 
+import AppScreen from "../../../components/AppScreen.astro";
+
 An environment gives a project a base URL. When a test opens `/`, the browser visits the home page at that address.
 
 ## Add a destination
@@ -10,6 +12,22 @@ An environment gives a project a base URL. When a test opens `/`, the browser vi
 1. Open **Settings → Manage environments**. Check the project at the top of the list.
 2. Choose **New environment**. Give it a recognizable name such as `Local` and enter the site’s full base URL, including the protocol and port.
 3. Choose **Save**. Open the address from the list and check that you reached the expected site.
+
+### The fields
+
+<AppScreen name="test-environment" />
+
+| Field | What to enter |
+| --- | --- |
+| **Name** | How you’ll recognize the site, such as `Staging`. |
+| **Base URL** | The site’s address. Paths in your steps are added to it. |
+| **API Base URL** | Optional. The address of the site’s API, if your steps use it. |
+| **Expected page title** | Optional. AppraiseJS checks that the site shows this title before it uses it, so you don’t test the wrong site. |
+| **Username** | Optional. The account a [sign-in step](/build-tests/test-accounts/) uses. |
+| **Password environment variable** | Optional. The name of the variable that holds the password, such as `APPRAISE_STAGING_PASSWORD`. |
+| **Discovery sign-in transit policy** | Optional. Redirect rules for a site that signs people in through another company’s page. Most sites don’t need it. |
+
+Never type a password in this form. AppraiseJS stores only the name of the variable and reads the value when a test runs. [Test accounts](/build-tests/test-accounts/) shows how to set it.
 
 For the [one-page sample](/getting-started/quick-start/), use `http://127.0.0.1:4173`. For the [Journey shop](/getting-started/journey/#start-the-sample-shop) with a cart, use `http://127.0.0.1:4174`. If registration already created **Local**, [check its address](/run-and-analyze/settings/) before adding another entry.
 

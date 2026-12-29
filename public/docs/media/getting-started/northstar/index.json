@@ -1,21 +1,22 @@
 {
   "branch": "appraise-1.0",
-  "revision": "8bbf04adead263e818fd866fb74f6044141cdc2b",
+  "revision": "2c147a06a925963ee3922ff11c80aaf002e3b8a2",
   "project": "Northstar Books",
-  "source": "Local Chrome captures. The two recorded manual runs used a prepared project. Fresh-project captures include a separate Northstar Books Demo and an isolated Northstar Books database with a saved draft. No CI job was run. Captures with their own revision come from a fresh database on that revision, using a sample bookstore. In the journey-* and value-* captures a script stands in for the AI provider. The app, the browser checks, the requests and the results are real, and journey-film shortens the waiting time.",
+  "source": "Local Chromium captures of the production app with a fresh Northstar Books project. The two manual runs, their steps and their reports are real. No CI job was run. Captures with their own revision come from that revision and are otherwise unchanged. In the Journey and value captures a script stands in for the AI provider. The app, the browser checks, the requests and the results are real, and the films shorten the waiting time.",
   "media": {
     "register": {
       "screen": "Register project",
       "route": "/projects",
       "task": "setup",
-      "alt": "A local app named Northstar Books with its URL set to port 4173.",
-      "caption": "This older example uses 4173. Use 4174 for the sample shop. AppraiseJS itself runs on port 3000.",
-      "width": 1005,
-      "height": 1104,
+      "alt": "A local app named Northstar Books with its URL set to http://127.0.0.1:4174.",
+      "caption": "The sample shop runs on port 4174. AppraiseJS itself runs on port 3000.",
+      "width": 768,
+      "height": 1089,
       "file": "register.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "setup", "register project"],
-      "usedOn": ["/getting-started/onboarding/"]
+      "usedOn": ["/getting-started/onboarding/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "journey": {
       "screen": "New journey",
@@ -28,7 +29,8 @@
       "file": "journey.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "preview", "new journey"],
-      "usedOn": ["/journeys/"]
+      "usedOn": ["/journeys/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "chat": {
       "screen": "New chat",
@@ -36,12 +38,13 @@
       "task": "lookup",
       "alt": "Appraise replies to /scenarios with one saved test scenario and a link to Test scenarios.",
       "caption": "Follow the link to check which scenario Appraise counted.",
-      "width": 1920,
-      "height": 468,
+      "width": 1400,
+      "height": 420,
       "file": "chat.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "lookup", "new chat"],
-      "usedOn": ["/chat/commands/"]
+      "usedOn": ["/chat/commands/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "workspace": {
       "screen": "Workspace",
@@ -54,7 +57,8 @@
       "file": "workspace.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "setup", "workspace"],
-      "usedOn": ["/build-tests/", "/getting-started/manual-testing/"]
+      "usedOn": ["/build-tests/", "/getting-started/manual-testing/", "/getting-started/workspace-tour/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "dashboard": {
       "screen": "Dashboard",
@@ -68,7 +72,8 @@
       "kind": "screenshot",
       "outcome": "passed",
       "tags": ["screenshot", "result", "dashboard", "passed"],
-      "usedOn": ["/run-and-analyze/"]
+      "usedOn": ["/run-and-analyze/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "settings": {
       "screen": "Settings",
@@ -81,7 +86,8 @@
       "file": "settings.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "setup", "settings"],
-      "usedOn": ["/run-and-analyze/settings/"]
+      "usedOn": ["/run-and-analyze/settings/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "environments": {
       "screen": "Environments",
@@ -90,11 +96,12 @@
       "alt": "The Local environment points to http://127.0.0.1:4173/.",
       "caption": "Open the URL to confirm the heading before running a test.",
       "width": 1920,
-      "height": 735,
+      "height": 760,
       "file": "environments.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "setup", "environments"],
-      "usedOn": ["/run-and-analyze/settings/"]
+      "usedOn": ["/run-and-analyze/settings/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "suites": {
       "screen": "Test suites",
@@ -103,11 +110,12 @@
       "alt": "The Catalog module contains Storefront with one scenario.",
       "caption": "Check the scenario count before running the entire suite.",
       "width": 1920,
-      "height": 735,
+      "height": 760,
       "file": "suites.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "test suites"],
-      "usedOn": ["/core-concepts/"]
+      "usedOn": ["/core-concepts/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "locators": {
       "screen": "Locators",
@@ -116,11 +124,12 @@
       "alt": "Page heading uses h1 and is referenced by Visitors see New arrivals.",
       "caption": "Used by scenarios tells you which checks a selector change could affect.",
       "width": 1920,
-      "height": 735,
+      "height": 760,
       "file": "locators.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "locators"],
-      "usedOn": ["/build-tests/locators/"]
+      "usedOn": ["/build-tests/locators/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "case": {
       "screen": "Test scenario",
@@ -146,10 +155,7 @@
       "file": "flow.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "scenario flow"],
-      "usedOn": [
-        "/getting-started/creating-tests/",
-        "/getting-started/manual-testing/"
-      ]
+      "usedOn": ["/getting-started/creating-tests/", "/getting-started/manual-testing/"]
     },
     "graph": {
       "screen": "Scenario flow",
@@ -157,8 +163,8 @@
       "task": "authoring",
       "alt": "Navigate to URL opens / and Assert text expects New arrivals.",
       "caption": "The connection sets the order. Appraise opens the page before it reads the heading.",
-      "width": 1310,
-      "height": 570,
+      "width": 1248,
+      "height": 618,
       "file": "graph.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "scenario flow"],
@@ -170,15 +176,13 @@
       "task": "configuration",
       "alt": "Storefront expanded to show Visitors see New arrivals selected under Catalog.",
       "caption": "Expand the suite to check the selected scenario before saving.",
-      "width": 1665,
+      "width": 1728,
       "height": 630,
       "file": "suite.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "configuration", "select test suites"],
-      "usedOn": [
-        "/getting-started/running-tests/",
-        "/run-and-analyze/test-runs/"
-      ]
+      "usedOn": ["/getting-started/running-tests/", "/run-and-analyze/test-runs/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "run": {
       "screen": "Create run",
@@ -191,10 +195,7 @@
       "file": "run.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "configuration", "create run"],
-      "usedOn": [
-        "/getting-started/manual-testing/",
-        "/getting-started/running-tests/"
-      ]
+      "usedOn": ["/getting-started/manual-testing/", "/getting-started/running-tests/"]
     },
     "configure": {
       "screen": "Create run",
@@ -208,7 +209,8 @@
       "poster": "configure.webp",
       "kind": "video",
       "tags": ["video", "configuration", "create run"],
-      "usedOn": ["/getting-started/viewing-reports/"]
+      "usedOn": ["/getting-started/viewing-reports/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "passed": {
       "screen": "Test Run Details",
@@ -230,23 +232,19 @@
       "task": "result",
       "alt": "One test finished. Opening the page and checking New arrivals both passed.",
       "caption": "Both steps passed in Chromium against the sample page.",
-      "width": 1410,
-      "height": 657,
+      "width": 1326,
+      "height": 629,
       "file": "steps.webp",
       "kind": "screenshot",
       "outcome": "passed",
       "tags": ["screenshot", "result", "run cockpit", "passed"],
-      "usedOn": [
-        "/getting-started/manual-testing/",
-        "/getting-started/running-tests/",
-        "/getting-started/viewing-reports/"
-      ]
+      "usedOn": ["/getting-started/manual-testing/", "/getting-started/running-tests/", "/getting-started/viewing-reports/"]
     },
     "report": {
       "screen": "Test Run Report",
       "route": "/reports/:id",
       "task": "result",
-      "alt": "Storefront check has one pass, zero failures and zero untested cases.",
+      "alt": "Storefront check has one pass, zero failures and zero untested tests.",
       "caption": "View Logs opens the evidence for the scenario in this row.",
       "width": 1920,
       "height": 1200,
@@ -254,19 +252,16 @@
       "kind": "screenshot",
       "outcome": "passed",
       "tags": ["screenshot", "result", "test run report", "passed"],
-      "usedOn": [
-        "/getting-started/manual-testing/",
-        "/getting-started/viewing-reports/"
-      ]
+      "usedOn": ["/getting-started/manual-testing/", "/getting-started/viewing-reports/"]
     },
     "reports": {
       "screen": "Reports",
       "route": "/reports",
       "task": "result",
-      "alt": "Storefront check appears with Passed, Completed and a View action.",
+      "alt": "Storefront recheck appears with Failed and Storefront check with Passed, each with a View action.",
       "caption": "Use the run name and time to identify the right report.",
       "width": 1920,
-      "height": 735,
+      "height": 760,
       "file": "reports.webp",
       "kind": "screenshot",
       "outcome": "passed",
@@ -280,12 +275,13 @@
       "alt": "Visitors see New arrivals appears under Catalog and Storefront with a passed report.",
       "caption": "The Last run link opens the saved result for this scenario.",
       "width": 1920,
-      "height": 735,
+      "height": 760,
       "file": "authoring.webp",
       "kind": "screenshot",
       "outcome": "passed",
       "tags": ["screenshot", "result", "test scenarios", "passed"],
-      "usedOn": ["/build-tests/test-cases/"]
+      "usedOn": ["/build-tests/test-cases/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "mismatch": {
       "screen": "Run cockpit",
@@ -293,18 +289,13 @@
       "task": "result",
       "alt": "The first step passed. The second failed because the target text did not contain New arrivals.",
       "caption": "The sample site now says Best sellers. The test still expects New arrivals.",
-      "width": 1374,
-      "height": 420,
+      "width": 1326,
+      "height": 692,
       "file": "mismatch.webp",
       "kind": "screenshot",
       "outcome": "failed",
       "tags": ["screenshot", "result", "run cockpit", "failed"],
-      "usedOn": [
-        "/getting-started/manual-testing/",
-        "/getting-started/northstar/",
-        "/getting-started/viewing-reports/",
-        "/run-and-analyze/reports/"
-      ]
+      "usedOn": ["/getting-started/manual-testing/", "/getting-started/northstar/", "/getting-started/viewing-reports/", "/run-and-analyze/reports/"]
     },
     "manual": {
       "screen": "Create New Test Case",
@@ -317,7 +308,8 @@
       "file": "manual.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "create new test case"],
-      "usedOn": ["/getting-started/creating-tests/"]
+      "usedOn": ["/getting-started/creating-tests/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "group": {
       "screen": "Create Locator",
@@ -330,7 +322,8 @@
       "file": "group.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "create locator"],
-      "usedOn": ["/getting-started/creating-tests/"]
+      "usedOn": ["/getting-started/creating-tests/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "new-locator": {
       "screen": "Create Locator",
@@ -343,7 +336,8 @@
       "file": "new-locator.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "create locator"],
-      "usedOn": ["/build-tests/locators/"]
+      "usedOn": ["/build-tests/locators/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "definitions": {
       "screen": "Step Definitions",
@@ -356,7 +350,8 @@
       "file": "definitions.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "step definitions"],
-      "usedOn": ["/reference/"]
+      "usedOn": ["/reference/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "tags": {
       "screen": "Create Tag",
@@ -369,20 +364,22 @@
       "file": "tags.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "create tag"],
-      "usedOn": ["/build-tests/test-cases/"]
+      "usedOn": ["/build-tests/test-cases/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "template-test-cases": {
       "screen": "Create Case Template",
       "route": "/template-test-cases/create",
       "task": "authoring",
       "alt": "Title and Description appear above a graph with an Add first step control.",
-      "caption": "Start with the steps that every case based on the template will share.",
+      "caption": "Start with the steps that every test based on the template will share.",
       "width": 1920,
       "height": 1200,
       "file": "template-test-cases.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "create case template"],
-      "usedOn": ["/build-tests/"]
+      "usedOn": ["/build-tests/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "knowledge": {
       "screen": "Project knowledge",
@@ -395,7 +392,8 @@
       "file": "knowledge.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "lookup", "project knowledge"],
-      "usedOn": ["/journeys/reports/"]
+      "usedOn": ["/journeys/reports/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "test-runs": {
       "screen": "Test Runs",
@@ -409,10 +407,7 @@
       "kind": "screenshot",
       "outcome": "mixed",
       "tags": ["screenshot", "result", "test runs", "mixed"],
-      "usedOn": [
-        "/getting-started/manual-testing/",
-        "/getting-started/viewing-reports/"
-      ]
+      "usedOn": ["/getting-started/manual-testing/", "/getting-started/viewing-reports/"]
     },
     "step-definitions": {
       "screen": "Create reusable step",
@@ -425,7 +420,8 @@
       "file": "step-definitions.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "create reusable step"],
-      "usedOn": ["/reference/operations/install-template-steps-with-cli/"]
+      "usedOn": ["/reference/operations/install-template-steps-with-cli/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "review": {
       "screen": "Test Run Report",
@@ -440,10 +436,7 @@
       "kind": "video",
       "outcome": "failed",
       "tags": ["video", "result", "test run report", "failed"],
-      "usedOn": [
-        "/getting-started/viewing-reports/",
-        "/run-and-analyze/reports/"
-      ]
+      "usedOn": ["/getting-started/viewing-reports/", "/run-and-analyze/reports/"]
     },
     "assertion": {
       "screen": "Step details",
@@ -451,26 +444,26 @@
       "task": "authoring",
       "alt": "Assert text uses the Page heading locator from Home page and expects New arrivals.",
       "caption": "Choose Save step to add this check to the flow.",
-      "width": 593,
+      "width": 576,
       "height": 1200,
       "file": "assertion.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "step details"],
-      "usedOn": ["/getting-started/creating-tests/"]
+      "usedOn": ["/getting-started/creating-tests/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "export-ci": {
       "screen": "Export & CI",
       "route": "/collaboration/export-ci",
       "task": "export",
-      "alt": "Export & CI lists two tests in the export, each with its steps. The one that clicks is marked as skipped until APPRAISE_ALLOW_CHANGES is true. A third test is not in the export because step 2 can’t be exported yet.",
-      "caption": "Two saved tests are ready. The third uses a hover step, so the page says why it is left out.",
-      "width": 1440,
-      "height": 1205,
+      "alt": "Export & CI lists two tests in the export, each with its steps. The one that clicks is marked as skipped until APPRAISE_ALLOW_CHANGES is true.",
+      "caption": "Two saved tests are ready. One can change data, so exported runs skip it by default.",
+      "width": 1920,
+      "height": 1200,
       "file": "export-ci.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "export", "export & ci"],
-      "usedOn": ["/run-and-analyze/github-actions/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "usedOn": ["/run-and-analyze/github-actions/"]
     },
     "first-address": {
       "screen": "Projects",
@@ -505,14 +498,13 @@
       "route": "/reports/[id]",
       "task": "report",
       "alt": "A failed check labeled Likely a bug. The page text did not include New arrivals and the same unchanged test passed before.",
-      "caption": "The bookstore heading changed after a passing run.",
+      "caption": "The bookstore heading changed after a passing run. The report links to the step that failed.",
       "width": 1920,
       "height": 1200,
       "file": "failure-label.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "report", "test run report"],
-      "usedOn": ["/run-and-analyze/reports/"],
-      "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
+      "usedOn": ["/run-and-analyze/reports/"]
     },
     "autonomy": {
       "screen": "New journey",
@@ -525,51 +517,50 @@
       "file": "autonomy.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "journey", "new journey"],
-      "usedOn": ["/getting-started/autonomy/"],
-      "revision": "93efe676b08cfc6ade385ca882c7979aea159057"
+      "usedOn": ["/getting-started/autonomy/"]
     },
     "journey-film": {
       "screen": "A full Journey",
       "route": "/quality-journeys/:id",
       "task": "preview",
-      "alt": "A recording of one Journey: the brief, the approved criteria and scenarios, permission to add a book to the cart and place an order, three passed tests and the final report.",
-      "caption": "Journey at ad53144, from brief to report on a sample bookstore. The assistant’s replies are scripted for this recording and waiting time is cut. The browser checks and results are real.",
-      "width": 1920,
-      "height": 1200,
+      "alt": "A recording of one Journey: a message, the approved criteria, scenario and run, permission to send an order, a failed check, a rerun that passes after the shop is fixed and the final report.",
+      "caption": "One Journey on the sample bookstore, from a message to the final report. The assistant’s replies are scripted for this recording and waiting time is cut. The browser checks and results are real.",
+      "width": 1600,
+      "height": 1000,
       "file": "journey-film.mp4",
       "poster": "journey-film.webp",
       "kind": "video",
       "tags": ["video", "preview", "a full journey"],
       "usedOn": ["/journeys/"],
-      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "journey-results": {
       "screen": "Journey results",
       "route": "/quality-journeys/:id",
       "task": "review",
-      "alt": "A Journey named Buy a book as a signed-out visitor, with three passed tests and 17 passed steps. Its brief, scenarios, run and reports are listed on the right.",
-      "caption": "Three approved scenarios, checked in a real browser on a sample bookstore. The assistant’s replies are scripted for this capture.",
+      "alt": "A Journey named Ordering Paper Lanterns as a signed-out visitor, with one passed test and six passed steps. Its brief, scenario, runs and reports are listed on the right.",
+      "caption": "The same test, passing against the fixed shop. The first run stays in the list. The assistant’s replies are scripted for this capture.",
       "width": 1920,
       "height": 1200,
       "file": "journey-results.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "review", "journey results"],
       "usedOn": ["/getting-started/finish-journey/"],
-      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "journey-report": {
       "screen": "Journey Report",
       "route": "/reports",
       "task": "review",
-      "alt": "A Journey Report with the verdict All approved requirements passed, counts for three requirements and three tests, and the test behind each requirement.",
-      "caption": "Each approved requirement is listed with the test that checked it and what the browser saw.",
+      "alt": "A Journey Report with the verdict All approved requirements passed, one requirement and one test. Its history shows a failed first cycle and a passed second one.",
+      "caption": "The verdict counts the rerun. The first failure stays in the history.",
       "width": 1920,
       "height": 1200,
       "file": "journey-report.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "review", "journey report"],
       "usedOn": ["/journeys/reports/"],
-      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "journey-allow": {
       "screen": "Run cockpit",
@@ -577,37 +568,34 @@
       "task": "run",
       "alt": "A paused test asks to send POST /api/orders with one copy of Paper Lanterns. A warning says this looks like an order and may be impossible to undo. The buttons are Allow once and Don’t allow.",
       "caption": "The test clicked Buy now. AppraiseJS holds the order until you answer.",
-      "width": 1000,
-      "height": 950,
+      "width": 942,
+      "height": 740,
       "file": "journey-allow.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "run", "run cockpit"],
-      "usedOn": [
-        "/getting-started/autonomy/",
-        "/getting-started/finish-journey/"
-      ],
-      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+      "usedOn": ["/getting-started/autonomy/", "/getting-started/finish-journey/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "journey-permission": {
       "screen": "Run tests",
       "route": "/quality-journeys/:id",
       "task": "run",
-      "alt": "The Run tests card asks Allow these tests to run? It lists the Local target, three prepared scenarios and their effects, with buttons Allow these tests and Decline.",
-      "caption": "The tests stay ready until you allow them.",
-      "width": 1000,
-      "height": 990,
+      "alt": "The reviewed scope lists the target, the Local environment, the site, the browser, one prepared test and its effects, above an Allow and run these tests button.",
+      "caption": "Check the site and the effects. The tests stay ready until you allow them.",
+      "width": 942,
+      "height": 840,
       "file": "journey-permission.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "run", "run tests"],
       "usedOn": ["/getting-started/finish-journey/"],
-      "revision": "ad53144b620587e2fc400bae125548acade41f3e"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "journey-refused": {
       "screen": "Refused criteria",
       "route": "/quality-journeys/:id",
       "task": "review",
       "alt": "A warning lists the criterion On /checkout, click Place order as one Appraise can’t check. Approve criteria is turned off.",
-      "caption": "Clicking a button on a checkout page isn’t supported, so AppraiseJS refuses it before you approve.",
+      "caption": "Clicking a button on a checkout page isn’t supported, so AppraiseJS refuses it before you approve. This capture is from an earlier build.",
       "width": 1000,
       "height": 960,
       "file": "journey-refused.webp",
@@ -621,7 +609,7 @@
       "route": "/collaboration/changes",
       "task": "review",
       "alt": "The Changes page shows one modified file, src/cart.ts, on the free-shipping branch, with one removed line and two added lines.",
-      "caption": "Read a change before you commit it. Notes you add stay in your browser.",
+      "caption": "Read a change before you commit it. Notes you add stay in your browser. This capture is from an earlier build.",
       "width": 1440,
       "height": 1170,
       "file": "code-review.webp",
@@ -636,13 +624,12 @@
       "task": "run",
       "alt": "Run passed. One test passed and none failed.",
       "caption": "The test looks for “Thank you” and finds it.",
-      "width": 700,
-      "height": 108,
+      "width": 701,
+      "height": 111,
       "file": "value-passed.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "run", "first test"],
-      "usedOn": ["/getting-started/overview/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "usedOn": ["/getting-started/overview/"]
     },
     "value-review": {
       "screen": "Acceptance criteria",
@@ -650,13 +637,12 @@
       "task": "review",
       "alt": "Version 2 of the criterion expects “Paper Lanterns is on its way”. The previous wording, “Thank you” appears, is shown with the feedback that asked for the change.",
       "caption": "The new check, the old one and your reason stay together. The agent’s proposals are scripted for this capture.",
-      "width": 858,
-      "height": 446,
+      "width": 770,
+      "height": 452,
       "file": "value-review.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "review", "acceptance criteria"],
-      "usedOn": ["/getting-started/overview/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "usedOn": ["/getting-started/overview/"]
     },
     "value-failed": {
       "screen": "Revised test",
@@ -664,13 +650,12 @@
       "task": "run",
       "alt": "Run failed. No test passed and one failed.",
       "caption": "Same shop, same bug. This time the test fails.",
-      "width": 700,
-      "height": 108,
+      "width": 701,
+      "height": 111,
       "file": "value-failed.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "run", "revised test"],
-      "usedOn": ["/getting-started/overview/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "usedOn": ["/getting-started/overview/"]
     },
     "chat-offer": {
       "screen": "Journey offer in Chat",
@@ -678,27 +663,27 @@
       "task": "preview",
       "alt": "A message asking to test an order, answered with an editable brief and a Start journey button.",
       "caption": "One message becomes a brief you can still edit.",
-      "width": 1280,
+      "width": 1398,
       "height": 690,
       "file": "chat-offer.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "preview", "journey offer in chat"],
       "usedOn": ["/getting-started/journey/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "chat-approvals": {
       "screen": "Journey chat",
       "route": "/quality-journeys/:id",
       "task": "review",
-      "alt": "A Journey chat with three typed messages: Approve criteria, Approve scenarios, and Allow and run these tests. Each has a recorded answer, and the results are ready below.",
-      "caption": "Three approvals, all typed. The assistant’s replies are scripted for this capture.",
-      "width": 990,
-      "height": 733,
+      "alt": "A Journey chat with two typed messages, Approve criteria and Approve scenarios. Each has a recorded answer, and the test is being prepared below.",
+      "caption": "Type the approval and AppraiseJS records it. The assistant’s replies are scripted for this capture.",
+      "width": 942,
+      "height": 450,
       "file": "chat-approvals.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "review", "journey chat"],
       "usedOn": ["/chat/run-a-journey/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "chat-autonomy": {
       "screen": "Journey chat with Ask before changes",
@@ -706,41 +691,40 @@
       "task": "preview",
       "alt": "Under the Journey brief, Appraise notes that it approved the criteria and one scenario and started one test without asking.",
       "caption": "With Ask before changes, Appraise takes these steps and writes each one down. The assistant’s replies are scripted for this capture.",
-      "width": 990,
-      "height": 560,
+      "width": 942,
+      "height": 370,
       "file": "chat-autonomy.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "preview", "journey chat with ask before changes"],
-      "usedOn": ["/chat/run-a-journey/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "usedOn": ["/chat/run-a-journey/"]
     },
     "chat-why": {
       "screen": "Failure explained in Chat",
       "route": "/conversations/:id",
       "task": "troubleshooting",
-      "alt": "Chat lists a failed run, then answers “Why did it fail?” with the approved expectation, what was observed, what is unknown, the next step and links to the failed step.",
-      "caption": "Earlier Chat at 4d56803. Current replies explain the failure in shorter terms and link to the recorded step.",
-      "width": 1280,
-      "height": 980,
+      "alt": "Chat answers “Why did it fail?” with the expected text, what the page showed instead, why, the next step and links to the run and the failed step.",
+      "caption": "The page named another book. The answer quotes both texts and links to the recorded step. The assistant’s replies are scripted for this capture.",
+      "width": 942,
+      "height": 590,
       "file": "chat-why.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "troubleshooting", "failure explained in chat"],
       "usedOn": ["/chat/failures-and-reruns/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "chat-rerun": {
       "screen": "Rerun review in Chat",
       "route": "/conversations/:id",
       "task": "running",
-      "alt": "The message “Rerun that check” is answered with a link to the approved check and a Rerun this approved check button.",
-      "caption": "Earlier review at 4d56803. Chat now opens the steps directly and offers Allow and rerun.",
-      "width": 1280,
-      "height": 362,
+      "alt": "The message “Rerun that check” is answered with the check that will run again and an instruction to choose or type “Allow and rerun”.",
+      "caption": "Nothing runs until you allow it. The assistant’s replies are scripted for this capture.",
+      "width": 942,
+      "height": 178,
       "file": "chat-rerun.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "running", "rerun review in chat"],
       "usedOn": ["/chat/failures-and-reruns/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "chat-workspace": {
       "screen": "Workspace commands in Chat",
@@ -748,13 +732,12 @@
       "task": "authoring",
       "alt": "Three messages create an environment, a module and a test suite. Each answer links to the new record.",
       "caption": "Three messages, three saved records.",
-      "width": 1280,
-      "height": 910,
+      "width": 1400,
+      "height": 900,
       "file": "chat-workspace.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "authoring", "workspace commands in chat"],
-      "usedOn": ["/chat/commands/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "usedOn": ["/chat/commands/"]
     },
     "chat-criteria": {
       "screen": "Criteria for one order",
@@ -762,34 +745,34 @@
       "task": "review",
       "alt": "One acceptance criterion: on the Paper Lanterns page, click Buy now and “Paper Lanterns is on its way” appears.",
       "caption": "Read the action, then the text that should appear. The assistant’s replies are scripted for this capture.",
-      "width": 890,
-      "height": 697,
+      "width": 891,
+      "height": 698,
       "file": "chat-criteria.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "review", "criteria for one order"],
       "usedOn": ["/getting-started/journey/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "chat-failed": {
       "screen": "Results of the first Journey",
       "route": "/quality-journeys/:id",
       "task": "troubleshooting",
-      "alt": "The Journey report shows one failed test for clicking Buy now, with the label Likely a bug, three passed steps, one failed step and two skipped steps.",
-      "caption": "The click worked. The confirmation didn’t say what you asked for.",
-      "width": 890,
-      "height": 683,
+      "alt": "The Journey results show one failed test for clicking Buy now, labeled Likely a bug. The test expected “Paper Lanterns is on its way” and the closest text was “The Long Tide is on its way”.",
+      "caption": "The click worked. The confirmation named another book. The assistant’s replies are scripted for this capture.",
+      "width": 912,
+      "height": 730,
       "file": "chat-failed.webp",
       "kind": "screenshot",
       "tags": ["screenshot", "troubleshooting", "results of the first journey"],
       "usedOn": ["/getting-started/journey/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     },
     "chat-film": {
       "screen": "A Journey run from Chat",
       "route": "/conversations/:id",
       "task": "preview",
       "alt": "A recording of a Journey run by typing: a message asks to test an order, three typed messages approve the criteria, the scenario and the run, and the finished test fails because the shop names the wrong book.",
-      "caption": "Chat at 4d56803, from a message to a failed check. The assistant’s replies are scripted for this recording and waiting time is cut. The browser checks and the failed result are real.",
+      "caption": "From a message to a failed check. The assistant’s replies are scripted for this recording and waiting time is cut. The browser checks and the failed result are real.",
       "width": 1600,
       "height": 1000,
       "file": "chat-film.mp4",
@@ -797,7 +780,34 @@
       "kind": "video",
       "tags": ["video", "preview", "a journey run from chat"],
       "usedOn": ["/getting-started/chat/"],
-      "revision": "4d5680329ac8c1e22194f42704d8e08b021af7cc"
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
+    },
+    "not-reviewed": {
+      "screen": "Test scenario saved by Chat",
+      "route": "/test-cases/:id",
+      "task": "authoring",
+      "alt": "A saved test named Add The Long Tide to the cart, labeled Not reviewed. Its three steps open the book page, click Add to cart and check that the page shows “The Long Tide is in your cart”.",
+      "caption": "Read the steps before you rely on the test. You can still change it.",
+      "width": 1400,
+      "height": 860,
+      "file": "not-reviewed.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "authoring", "test scenario saved by chat"],
+      "usedOn": ["/chat/write-a-test/"]
+    },
+    "test-environment": {
+      "screen": "Create Environment",
+      "route": "/environments/create",
+      "task": "setup",
+      "alt": "The environment form has fields for a name, base URL, API base URL, expected page title, username, the name of a password environment variable and a sign-in transit policy.",
+      "caption": "Enter the name of the variable that holds the password, never the password.",
+      "width": 1920,
+      "height": 1200,
+      "file": "test-environment.webp",
+      "kind": "screenshot",
+      "tags": ["screenshot", "setup", "create environment"],
+      "usedOn": ["/build-tests/environments/"],
+      "revision": "957adb4a74b9ef6f69cc557b8ffc8339f0074cf5"
     }
   }
 }

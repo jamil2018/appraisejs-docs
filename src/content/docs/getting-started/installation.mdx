@@ -8,11 +8,11 @@ import { Aside } from "@astrojs/starlight/components";
 AppraiseJS runs on your own computer and opens in your browser. Setup takes three steps in a terminal.
 
 <Aside type="note" title="AppraiseJS 1.0 isn’t released yet">
-  These steps use core revision [`77db0a5`](https://github.com/jamil2018/appraisejs-core/tree/77db0a51328fc9a533bd16f842fad36c90cd0f46).
+  These steps use core revision [`2c147a0`](https://github.com/jamil2018/appraisejs-core/tree/2c147a06a925963ee3922ff11c80aaf002e3b8a2).
   The app, CLI and scaffolder in this checkout are version 1.0.0. That
-  version hasn’t been published to npm. Use the source instructions below.
-  Earlier recordings, including the Chat walkthrough at `4d56803`, show
-  the controls at the time of capture.
+  version hasn’t been published to npm, so `npx create-appraisejs` still
+  installs an older one. Use the source instructions below. They will change
+  when 1.0 is released.
 </Aside>
 
 <Aside type="caution" title="Start in a new folder with a new database">
@@ -20,11 +20,12 @@ AppraiseJS runs on your own computer and opens in your browser. Setup takes thre
   Back up the whole folder and keep the original app, database, settings,
   custom files and reports together. Never point 1.0 at that database or a
   copy. Recreate the tests and environments you need in 1.0 and run them again.
+  [See what changed from 0.4.0](/getting-started/from-0-4/).
 </Aside>
 
 ## What you need
 
-- [Node.js](https://nodejs.org/) 22 (recommended), which includes npm. Check with `node --version`. For ChatGPT on Windows, use 22.13 or later.
+- [Node.js](https://nodejs.org/) 22, which includes npm. Check with `node --version`. The minimum is 20.19. ChatGPT on Windows needs 22.13 or later.
 - [Git](https://git-scm.com/) and a computer only you use. Keep AppraiseJS on loopback.
 
 You only need an [AI provider](/getting-started/providers/) for agent work such as planning a Journey. You can [check one page](/getting-started/quick-start/), write tests and read reports without one.
@@ -38,7 +39,7 @@ Start in a folder that doesn’t already contain `appraisejs-core`. Clear any in
 ```sh
 git clone --branch appraise-1.0 --single-branch https://github.com/jamil2018/appraisejs-core.git
 cd appraisejs-core
-git switch --detach 77db0a51328fc9a533bd16f842fad36c90cd0f46
+git switch --detach 2c147a06a925963ee3922ff11c80aaf002e3b8a2
 npm ci
 npm --prefix packages/appraisejs ci
 npm --prefix packages/create-appraisejs ci
@@ -84,8 +85,27 @@ Follow the sample shop from a brief to a failed check. To start without an accou
 
 For regular use, stop the development server with **Ctrl+C**, then run `npm run build`. For manual startup, use `npm run start` and stop it with **Ctrl+C**.
 
-On macOS, run `npm run launcher -- install` to add a shortcut in your user Applications folder. Search for **AppraiseJS** and your folder name. The shortcut starts or reuses this installation on `127.0.0.1:3000` and opens your browser. Keep Node and npm installed.
+A shortcut is optional. After the build, run these commands from the `appraisejs-core` folder:
 
-The Mac shortcut has been checked. Native Windows shortcut verification is still pending. Use manual startup on Windows. On Linux you can use `npm run launcher -- open` directly.
+| Command | What it does |
+| --- | --- |
+| `npm run launcher -- install` | Adds a shortcut, or repairs it. |
+| `npm run launcher -- open` | Starts or reuses the server and opens your browser. |
+| `npm run launcher -- stop` | Asks a server that the launcher started to shut down. |
+| `npm run launcher -- remove` | Removes the shortcut only. |
 
-Closing the tab leaves the server running. Finish active work before using `npm run launcher -- stop` for a launcher-started server. Run `npm run launcher -- remove` to remove just the shortcut. If another app owns the port, check what’s running before starting AppraiseJS.
+- **macOS** puts the shortcut in the **Applications** folder under your home directory. Search for **AppraiseJS** and your folder name.
+- **Windows** puts it in the **Start menu**. We haven’t checked it on a Windows computer yet, so keep the manual commands to hand.
+- **Linux** has no shortcut. Use `npm run launcher -- open`.
+
+Closing the browser tab leaves the server running, so finish active work before you stop it. Keep Node and npm installed.
+
+<details>
+<summary>The shortcut doesn’t open AppraiseJS</summary>
+
+- Read `.appraisejs/launcher.log` in the installation folder, then try `npm run start` to see the error in a terminal.
+- The launcher only uses `127.0.0.1:3000` and the database in `.env`. If you need another port, start AppraiseJS yourself. If another app owns the port, close that app first.
+- If you moved or renamed the folder, run `npm run launcher -- install` again.
+- After a crash, make sure AppraiseJS is no longer running, then delete the leftover `.appraisejs/launcher.lock` folder.
+
+</details>

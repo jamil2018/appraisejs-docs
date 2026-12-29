@@ -9,7 +9,7 @@ Start with the last step that worked. If AppraiseJS refuses a web address, check
 
 ## AppraiseJS won’t open
 
-Read the server terminal for the actual port and first error. A fresh checkout needs [database preparation](/getting-started/installation/#prepare-the-database). If startup refuses an old database, stop. Keep it with the original app and [install 1.0 separately](/getting-started/installation/). Check the shell and the new checkout’s `.env` before retrying.
+Read the server terminal for the actual port and first error. A fresh checkout needs [database preparation](/getting-started/installation/#prepare-the-database). AppraiseJS refuses to start with a database from 0.4.0. If you see that message, stop. Keep it with the original app and [install 1.0 separately](/getting-started/installation/). Check the shell and the new checkout’s `.env` before retrying.
 
 ## I see a provider prompt
 
@@ -27,7 +27,9 @@ Read the message under the **Web address** field and compare it with [the reason
 <span id="publishing-error-on-the-first-test-case"></span>
 ## An edit to a saved test is refused
 
-Once a project has its first Journey, AppraiseJS locks the tests, suites, modules and locators that already exist. The message starts with “This project has a Quality Journey, so its existing test assets are locked” and nothing is changed. You can still add a new test with the steps you want.
+Once a project has its first Journey, AppraiseJS locks the tests, suites, modules and locators that already exist. The message starts with “This project has a Quality Journey, so its existing test assets are locked” and nothing is changed.
+
+Add a new test with the steps you want, and put it in a new suite. Tests you add after the first Journey are marked **Not reviewed**. Journeys don’t use them, so you can keep editing them.
 
 A test that has already run can’t be deleted either, because its runs and reports refer to it.
 
@@ -41,7 +43,7 @@ AppraiseJS shows the reason Git gave. [Match the message](/guides/share-tests-wi
 
 ## My test is missing
 
-Check the active project and module. If the test is under **Scenario drafts**, it cannot appear in a run. For a runnable case, [check suite membership](/build-tests/test-suites/#attach-a-case), then switch from **By Tags** to **By Test Suites** in **Create run**.
+Check the active project and module. If the test is under **Scenario drafts**, it cannot appear in a run. For a runnable scenario, [check suite membership](/build-tests/test-suites/#attach-a-case), then switch from **By Tags** to **By Test Suites** in **Create run**.
 
 ## The browser won’t start
 
