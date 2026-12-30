@@ -19,7 +19,7 @@ The last step is the one that matters. Without a check at the end, a test passes
 
 ## Find a published step
 
-Open the [local Step Definitions library](http://127.0.0.1:3000/step-definitions) with your project selected. Filter by category and compare the readable sentence, input count and version. In **Scenario flow**, use the plus control and select that definition. Check the inputs on the [test case](/build-tests/test-cases/#edit-the-flow) before [running a saved case](/run-and-analyze/test-runs/).
+Open the [local Step Definitions library](http://127.0.0.1:3000/step-definitions) with your project selected. Filter by category and compare the readable sentence, input count and version. In **Scenario flow**, use the plus control and select that definition. Check the inputs on the [test scenario](/build-tests/test-cases/#edit-the-flow) before [running a saved scenario](/run-and-analyze/test-runs/).
 
 ## Change a behavior
 

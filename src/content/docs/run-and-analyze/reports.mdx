@@ -36,27 +36,29 @@ Each failed test in a report has a label, what happened, the reason for the labe
 
 A test that has never passed is usually **Cause unclear**, because there is no earlier pass to compare it with. AppraiseJS compares up to 10 earlier runs with the same steps, elements, browser and environment.
 
+When a Journey test doesn’t find its text, the report also names the closest text on the page, such as “The Long Tide is on its way”.
+
 ## Ask why it failed
 
-In [Chat](/chat/failures-and-reruns/), type `Show recent failed runs`, choose the run and ask `Why did it fail?`. The answer names what the test expected, what the page did, what isn’t known and what to do next.
+In [Chat](/chat/failures-and-reruns/), type `Show recent failed runs`, choose the run and ask `Why did it fail?`. The answer names what the test expected, what happened, why AppraiseJS chose the label and what to do next.
 
 ## Investigate one scenario
 
-Filter by test case title and open **View Logs**. Find the first failing step. If navigation succeeded, compare the locator and observed value with the expected value. If navigation failed, check the environment first.
+Filter by test scenario title and open **View Logs**. Find the first failing step. If navigation succeeded, compare the locator and observed value with the expected value. If navigation failed, check the environment first.
 
 <AppScreen name="mismatch" />
 
 On a small screen, scroll inside the log panel to read long errors. Choose **Expand** on a captured screenshot, then **Close** to return. If only setup or cleanup failed, check the run logs for that hook.
 
-When a failed case has a trace, **View Trace** opens Playwright Trace Viewer. **Running** here means the viewer is open, even after you reload. Close it before reopening that trace.
+When a failed scenario has a trace, **View Trace** opens Playwright Trace Viewer. **Running** here means the viewer is open, even after you reload. Close it before reopening that trace.
 
-Use **Download recorded run artifacts** when available. Browser-verified Journey designs use signed-out Chromium and don’t supply screenshots or traces. Review logs and screenshots for sensitive information before sharing them. Keep the original report and [run the corrected case separately](/run-and-analyze/test-runs/).
+Use **Download recorded run artifacts** when available. Browser-verified Journey designs use signed-out Chromium and don’t supply screenshots or traces. Review logs and screenshots for sensitive information before sharing them. Keep the original report and [run the corrected scenario separately](/run-and-analyze/test-runs/).
 
 ## Compare two reports
 
 To see what changed between two runs, open **Reports** and expand **Compare reports**. Choose a **Baseline report** and a **Candidate report**, then **Compare**. You see the outcome of each test side by side.
 
-A case renamed during a run stays linked to the original selection. The report describes what ran.
+A scenario renamed during a run stays linked to the original selection. The report describes what ran.
 
 The lists offer the reports on the current page. Check the steps, browser, target and revision before treating a difference as a regression. For the final report of a Journey, see [Journey Reports](/journeys/reports/).
 

@@ -1,6 +1,6 @@
 ---
 title: "Tags"
-description: "Select a cross-section of test cases across suites."
+description: "Select a cross-section of test scenarios across suites."
 ---
 
 Use a tag when a run should cut across modules. For example, a smoke run might include a bookstore’s home page heading and a checkout check.
@@ -19,7 +19,7 @@ Create a tag named "Smoke" with expression @smoke
 
 Chat answers: Created the tag “Smoke” with expression @smoke.
 
-In the test case editor select **Smoke** under **Filter Tags**. Continue and save the case. You can also tag a suite when all its cases belong in that selection.
+In the test scenario editor select **Smoke** under **Filter Tags**. Continue and save the scenario. You can also tag a suite when all its scenarios belong in that selection.
 
 ## A worked example
 
@@ -34,7 +34,7 @@ A run of `@smoke` includes two tests from two features. If you select two tags, 
 
 ## Check the scope
 
-In **Create run**, choose **By Tags** and select the tag. Check the selection before starting. If one directly tagged case belongs to several active suites, choose [By Test Suites](/run-and-analyze/test-runs/) to identify the intended suite.
+In **Create run**, choose **By Tags** and select the tag. Check the selection before starting. If one directly tagged scenario belongs to several active suites, choose [By Test Suites](/run-and-analyze/test-runs/) to identify the intended suite.
 
 ## Next step
 

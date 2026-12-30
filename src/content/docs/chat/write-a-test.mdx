@@ -1,0 +1,64 @@
+---
+title: "Ask Chat to write a test"
+description: "Describe the steps of a test in one message, check what Chat saved and run it when you’re ready."
+---
+
+import AppScreen from "../../../components/AppScreen.astro";
+
+When you already know what a test should do, tell Chat. It saves the test, shows you every step and leaves running it to you.
+
+You need a [project](/getting-started/onboarding/) and a [connected provider](/getting-started/providers/).
+
+## Write the message
+
+Open **Chats → New chat** and begin with “Write a test that”. Name the page, the actions and what should appear at the end:
+
+```text wrap
+Write a test that opens /books/the-long-tide, clicks the “Add to cart” button and checks that the page shows “The Long Tide is in your cart”
+```
+
+- **Start with a page.** Use a path such as `/login`, or an address on the project’s site.
+- **Use the exact words on the screen.** The assistant works from your message and doesn’t open the page. A button labelled “Add to basket” won’t be found as “Add to cart”.
+- **End with a check.** Say what the page should show. A test without a check isn’t saved.
+
+You can ask for up to five tests in one message. If the page or the expected result is missing, Chat asks for it.
+
+## Check what was saved
+
+The reply lists the steps in plain words. Follow its link to open the test:
+
+<AppScreen name="not-reviewed" />
+
+Ask the same question you’d ask of any test: **could this pass while the site is broken?** “The page shows ‘Thank you’” passes for the wrong order too. If a step isn’t right, choose **Edit test case** and change it.
+
+The test goes in a suite named after the feature, in a module called **Chat tests**. If you name a suite you already have, Chat uses that one.
+
+**Not reviewed** means that nobody approved this test the way you approve one in a Journey. The label is a reminder to read it.
+
+## Run it
+
+Nothing runs until you ask. If the project has one environment, the reply offers to run the test there. With several, Chat gives you a message to send, such as:
+
+```text
+Run the test “Add The Long Tide to the cart” on “Local”
+```
+
+If the test clicks or types, Chat waits for you to confirm the run. These runs don’t stop to ask before they change data, so check the site’s address first.
+
+## If the test needs a password
+
+Don’t put a password in the message. Ask Chat to fill the password field with the password saved in the environment, then [set up a test account](/build-tests/test-accounts/).
+
+## A saved test or a Journey?
+
+| | “Write a test that…” | [“Test…”](/chat/run-a-journey/) |
+| --- | --- | --- |
+| Who decides the steps | You describe them | The assistant explores the site and proposes them |
+| Several actions in a row | Yes | One action per test |
+| Tried in a browser before you see it | No | Yes |
+| You approve the criteria first | No | Yes |
+| Stops before it changes data | No | Yes, unless you chose Full autonomy |
+
+Use a Journey when it matters that the test checks the right thing and you want the approval on record. Use a saved test when you know the steps.
+
+A test Chat wrote stays yours to edit after the project’s first Journey, because Journeys never use it. You can include it in the [CI export](/run-and-analyze/github-actions/) like any other test.

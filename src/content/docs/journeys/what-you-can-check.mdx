@@ -35,6 +35,17 @@ One Journey can cover up to eight pages of the same site. Give the first page’
 
 AppraiseJS also asks before it explores a page that may hold sensitive information, such as a checkout. Choose **Allow exploration and sharing** only if the assistant may see the page’s path and visible control labels.
 
+## Read what was excluded
+
+Each proposal has an **Excluded** list of things the assistant decided not to test. Read it before you approve:
+
+- If something you care about is on the list, choose **Request change** and ask for it.
+- AppraiseJS doesn’t check the list against criteria that name their own button, field or expected text. If a criterion and the list disagree, the test follows the criterion.
+
+## Sign-in while exploring
+
+When a page needs a sign-in, choose **Sign in to app** and sign in yourself. **Allow access and continue** lets the assistant explore with that session, and **Disconnect** ends it. The tests don’t inherit it, so they still start signed out. To test pages behind a sign-in, [use a test account](/build-tests/test-accounts/).
+
 <span id="write-text-appraisejs-can-check"></span>
 ## Text AppraiseJS can’t look for
 

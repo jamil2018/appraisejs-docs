@@ -84,7 +84,7 @@ AppraiseJS drops everything after `?` or `#` in the address, so a page that depe
 
 Two things change once the project has a Journey:
 
-- **Existing tests lock.** You can add tests, but you can’t save changes to the ones you already have, including this one. Make your edits first.
+- **Existing tests lock.** You can’t save changes to the tests you already have, including this one. Make your edits first. You can still add tests to a new suite, and those stay editable because Journeys don’t use them. They’re marked **Not reviewed**.
 - **A Journey missing approved, prepared scenarios blocks the [CI export](/run-and-analyze/github-actions/#if-the-export-is-blocked).** Your existing tests can be exported again when the Journey’s tests are approved and prepared.
 
 ## Next steps

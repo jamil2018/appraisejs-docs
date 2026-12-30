@@ -85,6 +85,14 @@ export default defineConfig({
               label: "Connect an AI provider",
               link: "/getting-started/providers/",
             },
+            {
+              label: "Find your way around",
+              link: "/getting-started/workspace-tour/",
+            },
+            {
+              label: "What changed from 0.4.0",
+              link: "/getting-started/from-0-4/",
+            },
             { label: "Find a guide", link: "/guides/" },
           ],
         },
@@ -94,6 +102,10 @@ export default defineConfig({
           items: [
             { label: "What Chat can do", link: "/getting-started/chat/" },
             { label: "Run a Journey from Chat", link: "/chat/run-a-journey/" },
+            {
+              label: "Ask Chat to write a test",
+              link: "/chat/write-a-test/",
+            },
             {
               label: "Failures and reruns",
               link: "/chat/failures-and-reruns/",
@@ -149,7 +161,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: "Overview", link: "/build-tests/" },
-            { label: "Test cases", link: "/build-tests/test-cases/" },
+            { label: "Test scenarios", link: "/build-tests/test-cases/" },
             {
               label: "Set up a project",
               items: [
@@ -158,6 +170,10 @@ export default defineConfig({
                   link: "/run-and-analyze/settings/",
                 },
                 { label: "Environments", link: "/build-tests/environments/" },
+                {
+                  label: "Test accounts",
+                  link: "/build-tests/test-accounts/",
+                },
                 { label: "Modules", link: "/build-tests/modules/" },
               ],
             },
@@ -190,7 +206,7 @@ export default defineConfig({
                   link: "/build-tests/template-step-groups/",
                 },
                 {
-                  label: "Case templates",
+                  label: "Scenario templates",
                   link: "/build-tests/template-test-cases/",
                 },
               ],
@@ -324,9 +340,13 @@ export default defineConfig({
               ],
             },
             {
-              label: "Step library maintenance",
+              label: "Commands and maintenance",
               collapsed: true,
               items: [
+                {
+                  label: "Command line",
+                  link: "/reference/operations/command-line/",
+                },
                 {
                   label: "Refresh built-in steps",
                   link: "/reference/operations/sync-and-scripts/",

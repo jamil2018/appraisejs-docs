@@ -17,7 +17,7 @@ Start from what you want the browser to do:
 | Check what a page says | [Assertion steps](/reference/step-references/assertion-steps/)   |
 | Do something else      | [All steps by purpose](/reference/#find-a-step)                  |
 
-A category organizes the library. A [suite](/build-tests/test-suites/) organizes the cases you run. To select related tests across suites, use [tags](/build-tests/tags/).
+A category organizes the library. A [suite](/build-tests/test-suites/) organizes the scenarios you run. To select related tests across suites, use [tags](/build-tests/tags/).
 
 ## Next step
 

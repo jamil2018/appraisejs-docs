@@ -5,7 +5,7 @@ description: "Use the shared Step Definitions library and review a draft before 
 
 import AppScreen from "../../../../components/AppScreen.astro";
 
-The appraise-1.0 branch uses a shared library. Built-in steps arrive with [project setup](/reference/operations/sync-and-scripts/). The older per-step CLI installer is retired.
+Your installation has one shared step library. Built-in steps arrive with [project setup](/reference/operations/sync-and-scripts/). The `npx appraisejs add step` command from 0.4.0 no longer exists. [See what replaced it](/getting-started/from-0-4/#steps).
 
 ## Check for existing behavior
 
@@ -22,4 +22,4 @@ Choose **Create Step Definition** or **Dashboard → Create step**.
 3. In **Verify readiness**, resolve validation errors and inspect the preview.
 4. In **Review & publish**, confirm the exact revision and record its published version.
 
-A draft stays editable. Publishing freezes that version. To revise a human-authored step later, open a new version draft from the library. For a sequence of existing steps, [create a Case Template](/build-tests/template-test-cases/) instead.
+A draft stays editable. Publishing freezes that version. To revise a human-authored step later, open a new version draft from the library. For a sequence of existing steps, [create a scenario template](/build-tests/template-test-cases/) instead.

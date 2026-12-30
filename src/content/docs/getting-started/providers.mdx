@@ -3,7 +3,7 @@ title: "Connect an AI provider"
 description: "Sign in to ChatGPT, Claude Code or Grok Build so AppraiseJS can plan Journeys and answer questions in Chat."
 ---
 
-Your AI provider does the planning in AppraiseJS: it explores your site and proposes tests in a [Journey](/journeys/), and answers questions in [Chat](/getting-started/chat/). You connect directly with your own eligible account or subscription. Provider workflows are in preview. Live verification is still pending.
+Your AI provider does the planning in AppraiseJS: it explores your site and proposes tests in a [Journey](/journeys/), and answers questions in [Chat](/getting-started/chat/). You connect directly with your own eligible account or subscription.
 
 AppraiseJS runs the tests itself, so running saved tests, reading reports and CI don’t use your provider account.
 
@@ -63,9 +63,23 @@ Your provider can receive recent eligible messages, project summaries and the ma
 
 Commands such as `/runs`, sent on their own, are answered on your computer and send nothing to the provider. With **Ask agent**, adding a question can send the question and a summary of the result.
 
-## If no models appear
+<span id="if-no-models-appear"></span>
 
-Check the account and the system requirements above, then choose **Try again**. A working Chat reply doesn’t confirm that Journeys are ready, so check the provider and model again when you [start a Journey](/getting-started/journey/).
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The provider window closed before you finished | Choose **Cancel sign-in**, then connect again. |
+| No models appear | Check the account and the system requirements above, then choose **Try again**. |
+| ChatGPT says you reached a usage limit | Wait for the limit to reset, or choose another provider. |
+| ChatGPT rejected the sign-in, or you haven’t used it for 30 days | Open **Integrations → AI providers** and connect again. |
+| The chosen model isn’t available | Pick another model. AppraiseJS never swaps in a different one for you. |
+| A request timed out or the connection dropped | The provider may still have received it. Read the saved messages before you send it again. |
+| **Preparing** stays on screen for Grok Build | The first download is large. Leave AppraiseJS open, then choose **Try again**. |
+| Claude Code isn’t offered | Start AppraiseJS with `APPRAISE_LOCAL_CLAUDE_JOURNEY_ENABLED=true`, as shown above. |
+| Claude Code is refused | Install the native version from Anthropic. AppraiseJS checks who signed the program. |
+
+A working Chat reply doesn’t confirm that Journeys are ready, so check the provider and model again when you [start a Journey](/getting-started/journey/).
 
 ## Next step
 

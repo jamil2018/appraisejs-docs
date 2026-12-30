@@ -8,9 +8,11 @@ import { Aside } from "@astrojs/starlight/components";
 Two or more people can work on the same tests, each with their own copy of AppraiseJS. The tests travel as files in `appraise/collaboration/` on a branch you all track.
 
 <Aside type="caution" title="Agree on existing tests before the first Journey">
-  Once a project has its first Journey, its existing tests are locked. You can
-  add tests, but AppraiseJS refuses to save edits to existing ones or to receive
-  a teammate’s changes to them. Nothing is changed when it refuses.
+  Once a project has its first Journey, its existing tests are locked.
+  AppraiseJS refuses to save edits to them or to receive a teammate’s changes
+  to them. Nothing is changed when it refuses. You can still add tests to a new
+  suite and keep editing those. A teammate who receives them gets ordinary
+  tests, which the lock in their project covers.
 </Aside>
 
 ## Connect a repository

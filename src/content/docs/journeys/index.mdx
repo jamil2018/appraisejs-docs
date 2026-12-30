@@ -10,7 +10,7 @@ Describe what a visitor should be able to do, and a **Journey** turns it into br
 
 <AppScreen name="journey-film" />
 
-Journeys are in preview. You need a [connected AI provider](/getting-started/providers/) and a site you have permission to test.
+You need a [connected AI provider](/getting-started/providers/) and a site you have permission to test.
 
 ## From brief to report
 
@@ -20,9 +20,13 @@ Journeys are in preview. You need a [connected AI provider](/getting-started/pro
 
 3. **Approve the scenarios.** AppraiseJS tries each check in a browser before it shows you the scenario. For each one you can see what would make it fail.
 
-4. **Allow the run.** You see the target site and what the tests will do. When a test is about to change data on the site, it stops and shows you the request.
+4. **Allow the run.** You see the target site and what the tests will do. When a test is about to change data on the site, it stops and shows you the request. [Autonomy](/getting-started/autonomy/) decides how much of this waits for you.
 
 5. **Review the results.** Every test links to its recorded steps. When the evidence holds up, you close the Journey and keep its [report](/journeys/reports/).
+
+### If a similar test already exists
+
+When a new test looks like one you already have, the Journey shows a **Coverage review**. Compare the two, then keep both or [archive the older one](/guides/decide-what-to-retest/#find-tests-you-no-longer-need). Nothing is archived unless you confirm it.
 
 ## Who does what
 

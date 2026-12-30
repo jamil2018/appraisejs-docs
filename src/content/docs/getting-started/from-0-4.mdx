@@ -1,0 +1,65 @@
+---
+title: "What changed from 0.4.0"
+description: "See what replaced each part of AppraiseJS 0.4.0 and how to move your tests to 1.0."
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+AppraiseJS 1.0 is a new installation, not an upgrade. There’s no command that moves a 0.4.0 project across. If you used 0.4.0, this page shows where everything went.
+
+## Move to 1.0
+
+1. Stop the 0.4.0 app and its workers.
+2. Back up the whole folder: the app, database, settings, custom files and reports. Keep them together so you can still open the old reports.
+3. [Install 1.0](/getting-started/installation/) in a new folder, with a new database.
+4. Register your site and recreate the tests you still need.
+
+<Aside type="caution">
+  Don’t point 1.0 at a 0.4.0 database or at a copy of one. AppraiseJS checks the
+  database when it starts and when you migrate, and refuses an old one.
+</Aside>
+
+You don’t have to rebuild every test by hand. Describe what a test should prove [in Chat](/chat/run-a-journey/), or [ask Chat to write it](/chat/write-a-test/) from the steps you had. It’s also a good moment to drop tests nobody reads.
+
+## What replaced what
+
+| In 0.4.0 | In 1.0 |
+| --- | --- |
+| `npx appraisejs add step …` and the step registry | [Step definitions](/build-tests/template-steps/), a library that comes with the app |
+| Template Steps | [Step definitions](/build-tests/template-steps/) |
+| Template Step Groups | [Categories](/build-tests/template-step-groups/) in the step library |
+| Files in `automation/` | The database. Edit tests in the app. |
+| An environment’s saved password | [The name of an environment variable](#environment-passwords) |
+| Different starter templates, and settings for remote ones | One set of features. `starter` and `blank` now create the same app. |
+| Copying test files into CI | [An export with a GitHub Actions workflow](/run-and-analyze/github-actions/) |
+| The old sidebar | [A rail with five areas](/getting-started/workspace-tour/) |
+
+### Steps
+
+The library has 127 built-in steps, and setup adds all of them. You don’t install steps one at a time. For something it doesn’t cover, [publish your own definition](/reference/operations/install-template-steps-with-cli/) in the app.
+
+A published version never changes, so a test keeps the exact step it was written with.
+
+### Test files
+
+AppraiseJS 1.0 keeps your tests in its database. It doesn’t read or sync feature files, step files or locators from an `automation/` folder, so editing those files has no effect.
+
+To get code out, [export a Playwright project](/run-and-analyze/github-actions/). To share tests with a teammate, [use Git](/guides/share-tests-with-git/).
+
+### Environment passwords
+
+An environment no longer holds a password. You enter the **name** of an environment variable, such as `APPRAISE_STAGING_PASSWORD`, and set its value on the computer that runs AppraiseJS. [Test accounts](/build-tests/test-accounts/) shows how.
+
+### Node.js
+
+You need Node.js 20.19 or later. We recommend 22. ChatGPT on Windows needs 22.13 or later.
+
+## What’s new
+
+- **[Journeys](/journeys/)** turn a short brief into approved, running tests with your own AI account.
+- **[Chat](/getting-started/chat/)** runs saved tests, explains failures and writes new tests.
+- **[Failure labels](/run-and-analyze/reports/#what-the-failure-labels-mean)** suggest whether to look at the app, the test or the environment.
+- **[Suggested retests](/guides/decide-what-to-retest/)** compare your commits with each test’s last run.
+- **[Code review](/guides/review-code-changes/)** shows your changes next to the tests that cover them.
+
+[Install 1.0 →](/getting-started/installation/)

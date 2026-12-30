@@ -20,7 +20,9 @@ With a connected provider, ask in your own words. Name the feature the way your 
 - “Which checkout scenarios do we have, and what’s missing?”
 - “How should I test a discount code?”
 
-The provider can look up tests, runs, reports and Journeys in this project. It can’t see other projects, approve anything or run a test.
+The provider can look up tests, runs, reports and Journeys in this project, and [save new tests you ask it to write](/chat/write-a-test/). It can’t see other projects, approve anything, change a saved test or run one.
+
+<span id="test-case-in-chat"></span>
 
 ## Look up tests and results
 
@@ -34,6 +36,8 @@ The provider can look up tests, runs, reports and Journeys in this project. It c
 | `Check the latest test results for password reset` | The latest run of one feature                      |
 | `Find test cases named checkout`                   | Matching tests, suites, runs or reports            |
 | `What happened to run ID?`                         | The run’s status and result                        |
+
+Type “test case” in these messages, as shown. Chat doesn’t recognize “test scenario” there yet.
 
 A bare slash command works without a provider. From a linked run, choose **View Report**. To go straight to the most recent saved report, use `/report` and **Open latest report**.
 
@@ -64,6 +68,10 @@ Type `Export my tests` to review what’s ready and what’s left out. Choose **
 | `What happened to the rerun?` | The original result and the new one              |
 
 [Failures and reruns](/chat/failures-and-reruns/) walks through these with real answers.
+
+## Have a test written
+
+`Write a test that opens /pricing and checks the heading` asks your provider to save a new test. Begin with “Write” or “Create a test that”. “Test” on its own starts a Journey. [Ask Chat to write a test](/chat/write-a-test/) explains what you get.
 
 ## Run a Journey
 
@@ -97,7 +105,7 @@ These messages save a record straight away. Put names in quotes.
 
 <AppScreen name="chat-workspace" />
 
-To rename something, name it the same way: `Rename module "Checkout" to "Payments"`. Once a project has its first Journey, [existing records are locked](/getting-started/quick-start/#before-you-start-a-journey), so you can add new ones but not rename those.
+To rename something, name it the same way: `Rename module "Checkout" to "Payments"`. Once a project has its first Journey, [existing records are locked](/getting-started/quick-start/#before-you-start-a-journey), so you can’t rename those. You can add new ones and keep changing them.
 
 If you leave details out, Chat opens the form for you to finish and save. `Create a test case for checkout` opens the test editor, for example. `Open environments` or `Edit locator named "Checkout button"` takes you to a screen.
 

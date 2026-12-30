@@ -14,13 +14,15 @@ Read this page before you rely on AppraiseJS for a team or a release.
 ## Release status
 
 - AppraiseJS 1.0 isn’t released yet. These docs match [one revision of its development branch](/getting-started/installation/#get-the-matching-version).
-- Journeys and provider-assisted Chat are in preview. Custom Journey editing is deferred.
+- There’s no upgrade from 0.4.0. [See what changed](/getting-started/from-0-4/).
 
 ## Tests
 
 - A [first test](/getting-started/quick-start/) checks that a page opens and still has its chosen heading or title.
 - A [Journey test](/journeys/what-you-can-check/) starts signed out, opens one page and takes one action at most.
-- After a project’s first Journey, its [existing tests are locked](/getting-started/troubleshooting/#an-edit-to-a-saved-test-is-refused). You can still add tests.
+- After a project’s first Journey, its [existing tests are locked](/getting-started/troubleshooting/#an-edit-to-a-saved-test-is-refused). Tests you add later stay editable, and Journeys don’t use them.
+- A test that Chat writes is [based on what you say](/chat/write-a-test/#check-what-was-saved), not on the page. AppraiseJS marks it **Not reviewed**.
+- During a Journey run, [some requests can’t be sent](/getting-started/autonomy/#what-permission-doesnt-cover) even if you allow them.
 - A test that has run can’t be deleted.
 - A pass covers only what the test checked. A test of password sign-in says nothing about single sign-on.
 

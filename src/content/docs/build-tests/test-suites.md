@@ -1,9 +1,9 @@
 ---
 title: "Test suites"
-description: "Group cases that should run together and verify their selection."
+description: "Group scenarios that should run together and verify their selection."
 ---
 
-A suite groups test cases you want to run together. For example, a bookstore might keep its home page checks in a suite called **Storefront**.
+A suite groups test scenarios you want to run together. For example, a bookstore might keep its home page checks in a suite called **Storefront**.
 
 ## Create a suite
 
@@ -17,11 +17,13 @@ Create a suite named "Checkout smoke" in module "Checkout"
 
 Chat answers: Created the test suite “Checkout smoke”.
 
-## Attach a case
+<span id="attach-a-case"></span>
 
-Attach the case before you [start a Journey](/getting-started/quick-start/#before-you-start-a-journey). Once the project has a Journey, existing cases are locked.
+## Attach a scenario
 
-Edit an existing [test case](/build-tests/test-cases/). Under **Test Suites**, select the suite, continue to the flow and save. Check the scenario count in the suite list. A draft does not count as a runnable case.
+Attach the scenario before you [start a Journey](/getting-started/quick-start/#before-you-start-a-journey). Once the project has a Journey, existing scenarios and suites are locked. Put new tests in a new suite.
+
+Edit an existing [test scenario](/build-tests/test-cases/). Under **Test Suites**, select the suite, continue to the flow and save. Check the scenario count in the suite list. A draft does not count as a runnable scenario.
 
 To add several at once from Chat, put each name in quotes:
 
@@ -35,7 +37,7 @@ Use a suite for tests that belong to one feature. Use a [tag](/build-tests/tags/
 
 ## Inspect the selection
 
-Open **Create run → By Test Suites**. Expand the suite and confirm the intended cases. When a case belongs to multiple suites and a tag selection is ambiguous, choose the suite explicitly. [See the selection dialog](/run-and-analyze/test-runs/).
+Open **Create run → By Test Suites**. Expand the suite and confirm the intended scenarios. When a scenario belongs to multiple suites and a tag selection is ambiguous, choose the suite explicitly. [See the selection dialog](/run-and-analyze/test-runs/).
 
 ## Next step
 
